@@ -1,0 +1,10 @@
+"feature","vif"
+"high_freq_quant",1.4726583970119
+"mild_hedging_quant",1.76271798989211
+"social_pos_cue",1.17917125269281
+"neg_distress_cue",1.60860370930878
+"log_word_count",1.1126294591693
+"char_per_word",1.15942876730921
+"bge_intensity_axis",1.97664807383042
+"bge_valence_axis",2.06568929773137
+"bge_emb_netload",1.04325795709948

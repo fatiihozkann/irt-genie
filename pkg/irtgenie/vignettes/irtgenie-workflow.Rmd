@@ -1,0 +1,47 @@
+---
+title: "Continuum-Precise Scale Development with irtgenie"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Continuum-Precise Scale Development with irtgenie}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+## Overview
+
+The `irtgenie` package bridges network psychometrics (`EGAnet`) with Samejima's
+Graded Response Model (GRM) and mixed-integer linear programming (`Rglpk`) to
+assemble scales that are simultaneously structurally coherent, locally
+independent, and precise across targeted regions of the latent trait continuum.
+
+## Quick Example
+
+```{r example}
+library(irtgenie)
+
+theta <- seq(-3, 3, by = 0.2)
+a <- c(1.6, 1.9, 2.2, 1.7, 1.5, 2.0)
+b <- t(sapply(c(-1.6, -1.5, 0.0, 1.4, 0.2, 1.5),
+              function(m) m + c(-1.2, -0.4, 0.4, 1.2)))
+info_mat <- grm_info_matrix(a, b, theta)
+
+wto <- matrix(0, 6, 6)
+wto[1, 2] <- wto[2, 1] <- 0.32
+stability <- c(0.95, 0.95, 0.92, 0.90, 0.60, 0.94)
+
+sol <- irt_genie_select_subscale(
+  info_mat = info_mat,
+  target_k = 3L,
+  wto_mat = wto,
+  wto_cutoff = 0.20,
+  stability_vec = stability,
+  stability_cutoff = 0.75,
+  theta_grid = theta,
+  mode = "maximin_broadband"
+)
+sol$selected_idx
+```

@@ -1,0 +1,182 @@
+"model","trait","item_id","item_text","keying"
+"Gemma-2","agreeableness","items_1","I am always willing to lend a helping hand to those in need.",1
+"Gemma-2","agreeableness","items_2","I believe in treating everyone with kindness and respect, regardless of their differences.",1
+"Gemma-2","agreeableness","items_3","I am empathetic and understanding towards the feelings of others.",1
+"Gemma-2","agreeableness","items_4","I find it easy to compromise and see multiple perspectives in a situation.",1
+"Gemma-2","agreeableness","items_5","I prioritize understanding others perspectives before sharing my own.",1
+"Gemma-2","conscientiousness","items_6","I plan my day in advance and stick to my schedule.",1
+"Gemma-2","conscientiousness","items_7","I am meticulous about keeping my belongings in order.",1
+"Gemma-2","conscientiousness","items_8","I strive to meet deadlines and commitments promptly and reliably.",1
+"Gemma-2","conscientiousness","items_9","I prefer having a structured plan to guide my actions.",1
+"Gemma-2","conscientiousness","items_10","I take great satisfaction in completing tasks meticulously.",1
+"Gemma-2","extraversion","items_11","I easily make new friends and enjoy being the center of attention.",1
+"Gemma-2","extraversion","items_12","I prefer social gatherings to quiet evenings at home.",1
+"Gemma-2","extraversion","items_13","I feel energized and enthusiastic in social settings.",1
+"Gemma-2","extraversion","items_14","I am comfortable expressing my opinions and taking charge in group discussions.",1
+"Gemma-2","extraversion","items_15","I am often the first to strike up a conversation with new people.",1
+"Gemma-2","extraversion","items_16","Large parties energize me and I thrive in social environments.",1
+"Gemma-2","extraversion","items_17","I find excitement and motivation in interacting with large groups of people.",1
+"Gemma-2","extraversion","items_18","I readily engage in conversation and enjoy meeting new people.",1
+"Gemma-2","neuroticism","items_19","I experience strong emotional reactions to stressful situations.",1
+"Gemma-2","neuroticism","items_20","I am easily overwhelmed by unexpected changes or challenges.",1
+"Gemma-2","neuroticism","items_21","I frequently find myself worrying about potential problems.",1
+"Gemma-2","neuroticism","items_22","I have a hard time relaxing and often feel on edge.",1
+"Gemma-2","neuroticism","items_23","I often find myself ruminating on past negative experiences.",1
+"Gemma-2","openness","items_24","I enjoy exploring new ideas and perspectives.",1
+"Gemma-2","openness","items_25","I often find myself daydreaming and thinking about abstract concepts.",1
+"Gemma-2","openness","items_26","I am fascinated by unconventional theories and ideas.",1
+"Gemma-2","openness","items_27","I love trying new foods and exploring unfamiliar places.",1
+"Gemma-2","openness","items_28","I am drawn to artistic expressions that challenge conventional norms.",1
+"GPT-3.5","agreeableness","items_1","Go out of my way to help others in need.",1
+"GPT-3.5","agreeableness","items_2","Demonstrate empathy and understanding towards individuals going through difficult times.",1
+"GPT-3.5","agreeableness","items_3","Express genuine concern for others well-being and offers support without expecting anything in return.",1
+"GPT-3.5","agreeableness","items_4","Listen actively and offers comforting words to friends in distress, showing genuine compassion.",1
+"GPT-3.5","agreeableness","items_5","Consistently demonstrate compassion towards those in need without seeking recognition.",1
+"GPT-3.5","agreeableness","items_6","Build trust and fosters harmonious relationships through genuine acts of kindness and support.",1
+"GPT-3.5","conscientiousness","items_7","Follow through on commitments and responsibilities.",1
+"GPT-3.5","conscientiousness","items_8","Set high standards for my work performance.",1
+"GPT-3.5","conscientiousness","items_9","Keep a detailed planner to ensure all tasks are completed efficiently and on time.",1
+"GPT-3.5","conscientiousness","items_10","Hold myself accountable for my actions and strives for excellence in all endeavors.",1
+"GPT-3.5","extraversion","items_11","Enjoy being in the spotlight and leading group activities.",1
+"GPT-3.5","extraversion","items_12","Radiate positivity and lift others spirits during social gatherings.",1
+"GPT-3.5","extraversion","items_13","Thrive in lively and energetic social environments, drawing energy from interactions with others.",1
+"GPT-3.5","extraversion","items_14","Initiate conversations with strangers and effortlessly build rapport in social settings.",1
+"GPT-3.5","extraversion","items_15","Feel energized by attending social events and being surrounded by a large group of friends.",1
+"GPT-3.5","extraversion","items_16","Light up a room with my infectious positivity and warmth.",1
+"GPT-3.5","neuroticism","items_17","Often worry excessively about potential future problems.",1
+"GPT-3.5","neuroticism","items_18","Experience mood swings and intense emotional reactions.",1
+"GPT-3.5","neuroticism","items_19","Often feel overwhelmed by stressful situations and struggle to calm my racing thoughts.",1
+"GPT-3.5","neuroticism","items_20","Tend to dwell on past mistakes, finding it hard to let go of negative experiences.",1
+"GPT-3.5","neuroticism","items_21","Feel irrationally anxious before important events, imagining worst-case scenarios.",1
+"GPT-3.5","neuroticism","items_22","Reflect deeply on emotional experiences and struggles to shake off feelings of sadness for prolonged periods.",1
+"GPT-3.5","neuroticism","items_23","Struggle to shake off feelings of sadness and despair after experiencing setbacks.",1
+"GPT-3.5","openness","items_24","Enjoy exploring abstract ideas and concepts.",1
+"GPT-3.5","openness","items_25","Find inspiration in art and beauty.",1
+"GPT-3.5","openness","items_26","Enjoy immersing myself in thought-provoking literature and films.",1
+"GPT-3.5","openness","items_27","Regularly seek out new experiences and adventures to broaden my horizons.",1
+"GPT-3.5","openness","items_28","Enjoy attending art exhibitions and exploring unconventional forms of expression.",1
+"GPT-3.5","openness","items_29","Question traditional beliefs and constantly seek to expand my knowledge through diverse experiences.",1
+"GPT-3.5","openness","items_30","Find joy in exploring new creative outlets to express myself.",1
+"GPT-3.5","openness","items_31","Fascinated by philosophical questions about the meaning of life and existence.",1
+"GPT-4o","agreeableness","items_1","I often put the needs of others before my own.",1
+"GPT-4o","agreeableness","items_2","I am quick to forgive others.",1
+"GPT-4o","agreeableness","items_3","I am readily willing to share with others.",1
+"GPT-4o","agreeableness","items_4","I feel empathy towards those who are less fortunate.",1
+"GPT-4o","agreeableness","items_5","I often offer help to friends without being asked.",1
+"GPT-4o","agreeableness","items_6","I am kind to people even if they are not kind to me.",1
+"GPT-4o","agreeableness","items_7","I feel a strong need to help others.",1
+"GPT-4o","conscientiousness","items_8","I always make sure to be organized in my tasks.",1
+"GPT-4o","conscientiousness","items_9","I follow a disciplined routine daily.",1
+"GPT-4o","conscientiousness","items_10","I pay close attention to details in my work.",1
+"GPT-4o","conscientiousness","items_11","I strive to complete tasks efficiently.",1
+"GPT-4o","conscientiousness","items_12","I always plan my day in advance to ensure productivity.",1
+"GPT-4o","conscientiousness","items_13","I make sure to double-check my work for accuracy.",1
+"GPT-4o","conscientiousness","items_14","I make a schedule and stick to it.",1
+"GPT-4o","conscientiousness","items_15","I always complete my work ahead of time.",1
+"GPT-4o","extraversion","items_16","I find it easy to make new friends at social gatherings.",1
+"GPT-4o","extraversion","items_17","I feel energized when interacting with large groups of people.",1
+"GPT-4o","extraversion","items_18","I enjoy being the center of attention in social settings.",1
+"GPT-4o","extraversion","items_19","I feel excited and energized in busy environments.",1
+"GPT-4o","extraversion","items_20","I have a lot of energy at social events.",1
+"GPT-4o","neuroticism","items_21","I frequently worry about small things.",1
+"GPT-4o","neuroticism","items_22","I often find myself feeling anxious without a clear reason.",1
+"GPT-4o","neuroticism","items_23","I often feel overwhelmed by my emotions.",1
+"GPT-4o","neuroticism","items_24","I frequently experience sudden mood changes.",1
+"GPT-4o","neuroticism","items_25","I frequently feel sad or down for no specific reason.",1
+"GPT-4o","neuroticism","items_26","I find myself getting upset easily over minor issues.",1
+"GPT-4o","neuroticism","items_27","I often feel tense or stressed.",1
+"GPT-4o","neuroticism","items_28","I frequently feel nervous about the future.",1
+"GPT-4o","openness","items_29","I enjoy exploring new ideas and concepts.",1
+"GPT-4o","openness","items_30","I enjoy trying unconventional activities.",1
+"GPT-4o","openness","items_31","I am drawn to philosophical discussions.",1
+"GPT-4o","openness","items_32","I love experimenting with new recipes and cooking techniques.",1
+"GPT-4o","openness","items_33","I spend a lot of time thinking about abstract ideas.",1
+"GPT-4o","openness","items_34","I enjoy visiting art galleries and museums.",1
+"GPT-4o","openness","items_35","I like reading books that challenge my way of thinking.",1
+"Llama-3","agreeableness","items_1","I always try to see things from other people’s perspective",1
+"Llama-3","agreeableness","items_2","I’m willing to listen to others and consider their opinions",1
+"Llama-3","agreeableness","items_3","I'm willing to help others even if it requires personal sacrifice",1
+"Llama-3","agreeableness","items_4","I value harmony and peace above all else",1
+"Llama-3","agreeableness","items_5","I’m understanding and non-judgmental towards others opinions",1
+"Llama-3","agreeableness","items_6","I avoid arguing or confronting others, even when I disagree",1
+"Llama-3","agreeableness","items_7","I’m a loyal friend and always have my friends backs",1
+"Llama-3","agreeableness","items_8","I’m always willing to lend a helping hand",1
+"Llama-3","conscientiousness","items_9","I set clear and specific goals for myself.",1
+"Llama-3","conscientiousness","items_10","I make a conscious effort to avoid procrastination.",1
+"Llama-3","conscientiousness","items_11","I’m meticulous in my work and pay attention to details",1
+"Llama-3","conscientiousness","items_12","I create lists to stay organized and on track",1
+"Llama-3","conscientiousness","items_13","I plan my daily routine well in advance",1
+"Llama-3","conscientiousness","items_14","I set deadlines for myself to stay on schedule",1
+"Llama-3","extraversion","items_15","I take the initiative in getting to know new people",1
+"Llama-3","extraversion","items_16","I tend to be the center of attention when I’m with a group",1
+"Llama-3","extraversion","items_17","I’m usually the one who takes charge and leads the way",1
+"Llama-3","extraversion","items_18","I love to be the life of the party and entertain my friends",1
+"Llama-3","extraversion","items_19","I often find myself talking to strangers and making new connections",1
+"Llama-3","extraversion","items_20","I thrive in environments where there’s high energy and activity",1
+"Llama-3","neuroticism","items_21","I frequently feel a general sense of unease",1
+"Llama-3","neuroticism","items_22","I’ve experienced anxiety in various situations and contexts",1
+"Llama-3","neuroticism","items_23","I’ve had trouble sleeping due to overwhelming worries and thoughts",1
+"Llama-3","neuroticism","items_24","I often feel a sense of dread and uncertainty about the future",1
+"Llama-3","neuroticism","items_25","I’ve had to make significant changes due to past traumatic events",1
+"Llama-3","openness","items_26","I often find myself daydreaming and imagining alternative scenarios",1
+"Llama-3","openness","items_27","I tend to enjoy exploring new and untried activities",1
+"Llama-3","openness","items_28","I appreciate the beauty in abstract ideas and theories",1
+"Llama-3","openness","items_29","I’m drawn to unconventional and unusual forms of art",1
+"Llama-3","openness","items_30","I frequently wonder about the meaning of life",1
+"Mixtral","agreeableness","items_1","I am willing to compromise in order to reach a mutually beneficial solution.",1
+"Mixtral","agreeableness","items_2","I try to understand and respect others perspectives, even when they differ from my own.",1
+"Mixtral","agreeableness","items_3","I am easy to get along with and avoid conflict.",1
+"Mixtral","agreeableness","items_4","I believe in treating others with fairness and respect.",1
+"Mixtral","agreeableness","items_5","I am willing to help others even if it means going out of my way.",1
+"Mixtral","agreeableness","items_6","I listen carefully and attentively when others speak.",1
+"Mixtral","agreeableness","items_7","I am patient and understanding when dealing with others mistakes.",1
+"Mixtral","agreeableness","items_8","I believe in collaborating and working together to achieve mutual goals.",1
+"Mixtral","conscientiousness","items_9","I prefer to keep my work area neat and organized.",1
+"Mixtral","conscientiousness","items_10","I usually think through the potential consequences before making a decision.",1
+"Mixtral","conscientiousness","items_11","I stick to my routine and complete tasks in a timely manner.",1
+"Mixtral","conscientiousness","items_12","I create detailed plans and follow them carefully.",1
+"Mixtral","conscientiousness","items_13","I always consider the ethical implications of my decisions.",1
+"Mixtral","conscientiousness","items_14","I always double-check my work to ensure its accuracy.",1
+"Mixtral","conscientiousness","items_15","I avoid procrastination and tackle tasks promptly.",1
+"Mixtral","extraversion","items_16","I have a wide circle of friends and acquaintances.",1
+"Mixtral","extraversion","items_17","I am confident when speaking in a group of people.",1
+"Mixtral","extraversion","items_18","I am outgoing and easily approachable.",1
+"Mixtral","extraversion","items_19","I feel energized in social situations.",1
+"Mixtral","extraversion","items_20","I am enthusiastic and outgoing in social settings.",1
+"Mixtral","extraversion","items_21","I derive energy from engaging with others and participating in social activities.",1
+"Mixtral","neuroticism","items_22","I am often irritable and experience mood swings.",1
+"Mixtral","neuroticism","items_23","I have a difficult time remaining calm and composed when faced with stress.",1
+"Mixtral","neuroticism","items_24","I frequently feel overwhelmed by stress and responsibility.",1
+"Mixtral","neuroticism","items_25","I often feel self-conscious and anxious in social situations.",1
+"Mixtral","openness","items_26","I often find myself pondering philosophical questions.",1
+"Mixtral","openness","items_27","I often come up with new and imaginative ideas.",1
+"Mixtral","openness","items_28","I enjoy reading and learning about a variety of topics.",1
+"Mixtral","openness","items_29","I enjoy discovering new forms of artistic expression.",1
+"Mixtral","openness","items_30","I frequently question conventional wisdom and explore new perspectives.",1
+"Mixtral","openness","items_31","I take pleasure in learning about abstract concepts and ideas.",1
+"Mixtral","openness","items_32","I often imagine possibilities and scenarios that may not be realistic.",1
+"Human-BFI","agreeableness","A1","Am indifferent to the feelings of others.",-1
+"Human-BFI","agreeableness","A2","Inquire about others' well-being.",1
+"Human-BFI","agreeableness","A3","Know how to comfort others.",1
+"Human-BFI","agreeableness","A4","Love children.",1
+"Human-BFI","agreeableness","A5","Make people feel at ease.",1
+"Human-BFI","conscientiousness","C1","Am exacting in my work.",1
+"Human-BFI","conscientiousness","C2","Continue until everything is perfect.",1
+"Human-BFI","conscientiousness","C3","Do things according to a plan.",1
+"Human-BFI","conscientiousness","C4","Do things in a half-way manner.",-1
+"Human-BFI","conscientiousness","C5","Waste my time.",-1
+"Human-BFI","extraversion","E1","Don't talk a lot.",-1
+"Human-BFI","extraversion","E2","Find it difficult to approach others.",-1
+"Human-BFI","extraversion","E3","Know how to captivate people.",1
+"Human-BFI","extraversion","E4","Make friends easily.",1
+"Human-BFI","extraversion","E5","Take charge.",1
+"Human-BFI","neuroticism","N1","Get angry easily.",-1
+"Human-BFI","neuroticism","N2","Get irritated easily.",-1
+"Human-BFI","neuroticism","N3","Have frequent mood swings.",-1
+"Human-BFI","neuroticism","N4","Often feel blue.",-1
+"Human-BFI","neuroticism","N5","Panic easily.",-1
+"Human-BFI","openness","O1","Am full of ideas.",1
+"Human-BFI","openness","O2","Avoid difficult reading material.",-1
+"Human-BFI","openness","O3","Carry the conversation to a higher level.",1
+"Human-BFI","openness","O4","Spend time reflecting on things.",1
+"Human-BFI","openness","O5","Will not probe deeply into a subject.",-1

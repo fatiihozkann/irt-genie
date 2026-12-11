@@ -1,0 +1,9 @@
+"domain","prompt_condition","target_tier","pred_a","pred_b_mean","bge_emb_netload"
+"AIAnxiety","Continuum-Stratified","high_theta",1.95180824479042,-0.599924623890496,1.29497349483182
+"BigFive","Continuum-Stratified","high_theta",1.76959280872067,-0.867792031689619,1.13984299781215
+"AIAnxiety","Continuum-Stratified","low_theta",1.95547508455888,-0.646663037824027,1.59093157048861
+"BigFive","Continuum-Stratified","low_theta",1.80882953932898,-0.856964152063592,1.52995773042606
+"AIAnxiety","Continuum-Stratified","mid_theta",1.94574126744345,-0.662701671833745,1.44976407210903
+"BigFive","Continuum-Stratified","mid_theta",1.87195426431163,-0.709615484747057,1.52372590131769
+"AIAnxiety","Standard AI-GENIE","unstratified",1.97949786991109,-0.673718743309758,1.53755303401805
+"BigFive","Standard AI-GENIE","unstratified",1.8453356013126,-0.87211747686211,1.48854041310635

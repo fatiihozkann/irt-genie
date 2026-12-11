@@ -1,0 +1,200 @@
+---
+title: "LLAMA-3"
+author: "Alexander P. Christensen"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+def.chunk.hook  <- knitr::knit_hooks$get("chunk")
+# Setup code chunk size function
+chunk_size <- function(size){
+  knitr::knit_hooks$set(chunk = function(x, options) {
+  x <- def.chunk.hook(x, options)
+  paste0("\n \\", size,"\n\n", x, "\n\n \\normalfont")
+})
+}
+```
+
+## Load Packages and Data
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load packages
+library(readxl); library(EGAnet); library(igraph)
+
+# Load data
+data <- as.data.frame(read_excel("./data/llama-3_RAW.xlsx"))
+
+# Obtain item labels
+labels <- data[1, grepl("item", colnames(data))]
+labels <- sub(".*- ", "", labels)
+
+# Remove label row from data
+data <- data[-1,]
+```
+
+## Demographics
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Age
+cat("Age\n")
+data$age <- as.numeric(data$age)
+cat(
+  round(
+    c(
+      mean = mean(data$age, na.rm = TRUE),
+      sd = sd(data$age, na.rm = TRUE),
+      min = min(data$age, na.rm = TRUE),
+      max = max(data$age, na.rm = TRUE)
+    ), 3
+  )
+)
+
+# Race/ethnicity
+cat("\nRace/ethnicity\n")
+
+# Print race
+table(data$race)
+
+# Print race with other
+table(data$race_other)
+
+# Print hispanic
+table(data$hispanic)
+
+# Gender
+cat("\nGender Identity\n")
+table(data$gender)
+
+```
+
+## Data Wrangling and Cleaning
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Only completed
+keep <- data$Finished == "True" & # ensure finished 
+!is.na(data$Q11) & # missing Prolific ID
+data$consent == "I consent to participate in this study" # ensure consent
+
+# Get items
+items <- data[keep, grepl("item", colnames(data))]
+
+# Apply across items
+ordinal <- apply(items, 1:2, function(x){
+
+  switch(
+    x,
+    "Strongly disagree" = 1,
+    "Disagree" = 2,
+    "Neither agree nor disagree" = 3,
+    "Agree" = 4,
+    "Strongly agree" = 5,
+    NA
+  )
+
+})
+
+# Check for straight line responding
+zero_sd <- apply(ordinal, 1, sd, na.rm = TRUE) != 0
+
+# Get max straight line
+max_straight <- apply(ordinal, 1, function(x){
+  max(
+    sum(x == 1, na.rm = TRUE), sum(x == 2, na.rm = TRUE),
+    sum(x == 3, na.rm = TRUE), sum(x == 4, na.rm = TRUE),
+    sum(x == 5, na.rm = TRUE)
+  ) / ncol(items)
+})
+
+# Keep responses with fewer than 95% of the same values
+# Rough equivalence to straight line responding
+keep <- zero_sd & max_straight < 0.95
+
+# Final data
+final <- ordinal[keep,]
+```
+
+## Unique Variable Analysis
+
+```{r, echo = TRUE, eval = FALSE, comment = NA, warning = FALSE, message = FALSE}
+UVA(final, key = labels)
+```
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+chunk_size("tiny")
+
+cat(
+"Variable pairs with wTO > 0.30 (large-to-very large redundancy)
+
+                                                     node_i                                                              node_j   wto
+ I tend to be the center of attention when I’m with a group         I love to be the life of the party and entertain my friends 0.370
+        I take the initiative in getting to know new people I often find myself talking to strangers and making new connections 0.357
+     I appreciate the beauty in abstract ideas and theories                I’m drawn to unconventional and unusual forms of art 0.309
+
+----
+
+Variable pairs with wTO > 0.25 (moderate-to-large redundancy)
+
+                                                            node_i                                                         node_j   wto
+                       I frequently feel a general sense of unease I often feel a sense of dread and uncertainty about the future 0.297
+ I'm willing to help others even if it requires personal sacrifice                      I’m always willing to lend a helping hand 0.288
+
+----
+
+Variable pairs with wTO > 0.20 (small-to-moderate redundancy)
+
+                                                     node_i                                                       node_j   wto
+                 I set clear and specific goals for myself.               I set deadlines for myself to stay on schedule 0.221
+              I create lists to stay organized and on track               I set deadlines for myself to stay on schedule 0.216
+                    I plan my daily routine well in advance               I set deadlines for myself to stay on schedule 0.213
+ I always try to see things from other people’s perspective I’m understanding and non-judgmental towards others opinions 0.201"
+)
+```
+
+## Bootstrap Exploratory Graph Analysis
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+chunk_size("normalsize")
+```
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE, fig.height = 6, fig.width = 12, fig.align = "center", fig.pos = "H", dpi = 600}
+# Perform Bootstrap Exploratory Graph Analysis
+boot_llama <- bootEGA(
+  final, type = "resampling", seed = 42,
+  legend.names = c(
+    "Agreeableness", "Conscientiousness",
+    "Extraversion", "Neuroticism",
+    "Openness to\nExperience"
+  ), node.size = 6, label.size = 4
+)
+
+# Save results
+save(boot_llama, file = "./boot_llama.RData")
+
+# Print results
+boot_llama
+```
+
+\large
+
+Based on TEFI, Walktrap produces the better fit (-37.758) over the Louvain (-35.742).
+
+## Normalized Mutual Information
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load in surveys
+survey <- read.csv("./llama-3_big-five.csv")
+
+# Print NMIs
+c(
+  theoretical = compare(
+    as.numeric(factor(survey$characteristic)),
+    boot_llama$EGA$wc, method = "nmi"
+  ),
+  ai_genie = compare(
+    as.numeric(factor(survey$empirical)),
+    boot_llama$EGA$wc, method = "nmi"
+  )
+)
+```

@@ -1,0 +1,220 @@
+---
+title: "Gemma-2"
+author: ""
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+def.chunk.hook  <- knitr::knit_hooks$get("chunk")
+# Setup code chunk size function
+chunk_size <- function(size){
+  knitr::knit_hooks$set(chunk = function(x, options) {
+  x <- def.chunk.hook(x, options)
+  paste0("\n \\", size,"\n\n", x, "\n\n \\normalfont")
+})
+}
+```
+
+## Load Packages and Data
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load packages
+library(readxl); library(EGAnet); library(igraph)
+
+# Load data
+data <- as.data.frame(read_excel("./data/gemma-2_RAW.xlsx"))
+
+# Obtain item labels
+labels <- data[1, grepl("item", colnames(data))]
+labels <- sub(".*- ", "", labels)
+
+# Remove label row from data
+data <- data[-1,]
+```
+
+## Demographics
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Age
+cat("Age\n")
+data$age <- as.numeric(data$age)
+cat(
+  round(
+    c(
+      mean = mean(data$age, na.rm = TRUE),
+      sd = sd(data$age, na.rm = TRUE),
+      min = min(data$age, na.rm = TRUE),
+      max = max(data$age, na.rm = TRUE)
+    ), 3
+  )
+)
+
+# Race/ethnicity
+cat("\nRace/ethnicity\n")
+data$race[
+  grepl("black", tolower(data$race_other)) | 
+  grepl("african american", tolower(data$race_other)) |
+  grepl("african amrican", tolower(data$race_other))  |
+  grepl("african america", tolower(data$race_other))  |
+  grepl("africa american", tolower(data$race_other))  |
+  grepl("africanamerican", tolower(data$race_other))  |
+  grepl("afro american", tolower(data$race_other))
+] <- "Black/African American"
+
+data$race_other[
+  grepl("black", tolower(data$race_other)) | 
+  grepl("african american", tolower(data$race_other)) |
+  grepl("african amrican", tolower(data$race_other))  |
+  grepl("african america", tolower(data$race_other))  |
+  grepl("africa american", tolower(data$race_other))  |
+  grepl("africanamerican", tolower(data$race_other))  |
+  grepl("afro american", tolower(data$race_other))
+] <- NA
+
+# Print race
+table(data$race)
+
+# Print race with other
+table(data$race_other)
+
+# Print hispanic
+table(data$hispanic)
+
+# Gender
+cat("\nGender Identity\n")
+table(data$gender)
+
+```
+
+## Data Wrangling and Cleaning
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Only completed
+keep <- data$Finished == "True" & # ensure finished 
+!is.na(data$Q11) & # missing Prolific ID
+data$consent == "I consent to participate in this study" # ensure consent
+
+# Get items
+items <- data[keep, grepl("item", colnames(data))]
+
+# Apply across items
+ordinal <- apply(items, 1:2, function(x){
+
+  switch(
+    x,
+    "Strongly disagree" = 1,
+    "Disagree" = 2,
+    "Neither agree nor disagree" = 3,
+    "Agree" = 4,
+    "Strongly agree" = 5,
+    NA
+  )
+
+})
+
+# Check for straight line responding
+zero_sd <- apply(ordinal, 1, sd, na.rm = TRUE) != 0
+
+# Get max straight line
+max_straight <- apply(ordinal, 1, function(x){
+  max(
+    sum(x == 1, na.rm = TRUE), sum(x == 2, na.rm = TRUE),
+    sum(x == 3, na.rm = TRUE), sum(x == 4, na.rm = TRUE),
+    sum(x == 5, na.rm = TRUE)
+  ) / ncol(items)
+})
+
+# Keep responses with fewer than 95% of the same values
+# Rough equivalence to straight line responding
+keep <- zero_sd & max_straight < 0.95
+
+# Final data
+final <- ordinal[keep,]
+```
+
+## Unique Variable Analysis
+
+```{r, echo = TRUE, eval = FALSE, comment = NA, warning = FALSE, message = FALSE}
+UVA(final, key = labels)
+```
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+chunk_size("tiny")
+
+cat(
+"Variable pairs with wTO > 0.30 (large-to-very large redundancy)
+
+----
+
+Variable pairs with wTO > 0.25 (moderate-to-large redundancy)
+
+                                                      node_i                                                         node_j   wto
+          I plan my day in advance and stick to my schedule.         I prefer having a structured plan to guide my actions. 0.297
+       I feel energized and enthusiastic in social settings. Large parties energize me and I thrive in social environments. 0.270
+ I frequently find myself worrying about potential problems.   I often find myself ruminating on past negative experiences. 0.266
+
+----
+
+Variable pairs with wTO > 0.20 (small-to-moderate redundancy)
+
+                                                                                     node_i                                                                       node_j   wto
+ I believe in treating everyone with kindness and respect, regardless of their differences.            I am empathetic and understanding towards the feelings of others. 0.248
+                                              I enjoy exploring new ideas and perspectives.                        I am fascinated by unconventional theories and ideas. 0.241
+                           I experience strong emotional reactions to stressful situations.                 I am easily overwhelmed by unexpected changes or challenges. 0.239
+                                      I am meticulous about keeping my belongings in order.                  I take great satisfaction in completing tasks meticulously. 0.237
+                                              I enjoy exploring new ideas and perspectives.                     I love trying new foods and exploring unfamiliar places. 0.237
+                             Large parties energize me and I thrive in social environments. I find excitement and motivation in interacting with large groups of people. 0.231
+                          I am often the first to strike up a conversation with new people.               I readily engage in conversation and enjoy meeting new people. 0.231
+                                I frequently find myself worrying about potential problems.                          I have a hard time relaxing and often feel on edge. 0.212
+                               I am always willing to lend a helping hand to those in need.            I am empathetic and understanding towards the feelings of others. 0.209"
+)
+```
+
+## Bootstrap Exploratory Graph Analysis
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+chunk_size("normalsize")
+```
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE, fig.height = 6, fig.width = 12, fig.align = "center", fig.pos = "H", dpi = 600}
+# Perform Bootstrap Exploratory Graph Analysis
+boot_gemma <- bootEGA(
+  final, type = "resampling", seed = 42,
+  legend.names = c(
+    "Agreeableness", "Conscientiousness",
+    "Extraversion", "Neuroticism",
+    "Openness to\nExperience"
+  ), node.size = 6, label.size = 4
+)
+
+# Save results
+save(boot_gemma, file = "./boot_gemma.RData")
+
+# Print results
+boot_gemma
+```
+
+\large
+
+Walktrap and Louvain produces the solution.
+
+## Normalized Mutual Information
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load in surveys
+survey <- read.csv("./gemma-2_big-five.csv")
+
+# Print NMIs
+c(
+  theoretical = compare(
+    as.numeric(factor(survey$characteristic)),
+    boot_gemma$EGA$wc, method = "nmi"
+  ),
+  ai_genie = compare(
+    as.numeric(factor(survey$empirical)),
+    boot_gemma$EGA$wc, method = "nmi"
+  )
+)
+```

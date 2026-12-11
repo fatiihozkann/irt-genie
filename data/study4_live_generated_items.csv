@@ -1,0 +1,433 @@
+domain,generator_model,prompt_condition,trait,target_tier,item_id,item_text
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_01,I tend to be more willing to compromise than others in a conflict.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_02,People often describe me as compassionate and caring.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_03,"When faced with a difficult situation, I usually try to find a solution that benefits everyone."
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_04,"I feel like I'm always trying to help others, even if it means putting their needs before mine."
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_05,Others would describe me as being quite humble and unassuming.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_06,It's easy for me to put myself in other people's shoes and understand their perspectives.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_07,I often go out of my way to help a friend in need.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_08,"I tend to see the good in people, even if they've made mistakes in the past."
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_09,I'm not very competitive and would rather focus on building strong relationships.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_10,"When I'm in a group project, I usually try to be the one who mediates and finds common ground."
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_11,I find it easy to understand and appreciate other people's feelings and needs.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_12,"I usually try to be kind and considerate towards others, even when they're not kind to me."
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_13,I find that I'm naturally good at resolving conflicts in a peaceful and respectful way.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_14,Being reliable and dependable is very important to me in my relationships.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_15,I tend to feel guilty if I've taken advantage of or hurt someone else.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_16,I often give people the benefit of the doubt and try not to jump to conclusions.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_17,I try to avoid boasting or drawing attention to my own accomplishments.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_18,I'm more likely to listen actively and ask questions than to offer unsolicited advice.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_19,"I usually try to be fair and impartial, even when it's hard."
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_20,I find that I'm more of a team player than a competitor in most situations.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_21,I feel guilty when I take advantage of someone else.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_22,I tend to be more of a listener than a speaker in social situations.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_23,I try to be understanding and tolerant of people's differences.
+BigFive,llama3.1:latest,Standard AI-GENIE,agreeableness,unstratified,BigFive_agreeableness_std_24,"I would rather have a friend who is honest with me, even if it's uncomfortable."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,low_theta,BigFive_agreeableness_low_theta_01,"When someone is having a bad day, I try to be understanding."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,low_theta,BigFive_agreeableness_low_theta_02,"In social situations, I usually make an effort to get along with others."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,low_theta,BigFive_agreeableness_low_theta_03,I believe that being kind is an important part of being a good friend.
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,low_theta,BigFive_agreeableness_low_theta_04,"If I know someone is struggling, I try to lend a helping hand."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,low_theta,BigFive_agreeableness_low_theta_05,I often consider other people's feelings when making a decision.
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,low_theta,BigFive_agreeableness_low_theta_06,"In disagreements, I try to remain calm and listen to the other person."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,low_theta,BigFive_agreeableness_low_theta_07,I am generally willing to compromise to avoid conflict.
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,low_theta,BigFive_agreeableness_low_theta_08,"When working on a team project, I try to contribute my ideas."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,mid_theta,BigFive_agreeableness_mid_theta_01,I usually try to see things from other people's perspectives.
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,mid_theta,BigFive_agreeableness_mid_theta_02,I find it easy to forgive someone who has wronged me.
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,mid_theta,BigFive_agreeableness_mid_theta_03,I think it's more important to be right than to be liked by others.
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,mid_theta,BigFive_agreeableness_mid_theta_04,"In conversations, I make an effort to listen actively."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,mid_theta,BigFive_agreeableness_mid_theta_05,"When someone is upset, I try to calm them down."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,mid_theta,BigFive_agreeableness_mid_theta_06,I tend to be patient with people who are having a hard time.
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,mid_theta,BigFive_agreeableness_mid_theta_07,I am not usually offended by someone's thoughtless comment.
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,mid_theta,BigFive_agreeableness_mid_theta_08,I find it hard to say no to someone who asks for help.
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,high_theta,BigFive_agreeableness_high_theta_01,"I regularly put others' needs before my own, even if it means sacrificing my own time or energy."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,high_theta,BigFive_agreeableness_high_theta_02,"When I know I'm right, I often choose to let others have their way rather than insisting on my point of view."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,high_theta,BigFive_agreeableness_high_theta_03,"In difficult situations, I tend to trust that people will do the right thing, even if I'm not sure they will."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,high_theta,BigFive_agreeableness_high_theta_04,"I generally try to keep conflicts of interest to myself, even if it means giving up something I want."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,high_theta,BigFive_agreeableness_high_theta_05,"I am willing to be the ""peacekeeper"" in a group, even if it means taking on a lot of responsibility."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,high_theta,BigFive_agreeableness_high_theta_06,"When working with a team, I prioritize building strong relationships over getting the project done quickly."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,high_theta,BigFive_agreeableness_high_theta_07,"In disagreements, I usually try to avoid being confrontational and instead focus on finding a mutually beneficial solution."
+BigFive,llama3.1:latest,Continuum-Stratified,agreeableness,high_theta,BigFive_agreeableness_high_theta_08,I find it easy to put aside my own feelings and desires in order to support someone I care about.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_01,I set clear goals for myself and make plans to achieve them.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_02,I often find myself making lists to stay organized and on track.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_03,I believe it's my responsibility to ensure tasks are completed on time.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_04,I have to make a conscious effort to stay focused on tasks.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_05,I feel a strong sense of duty to fulfill my obligations.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_06,I try to avoid procrastination and get started on tasks right away.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_07,I prioritize tasks based on importance and deadlines.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_08,I usually plan ahead to avoid last-minute stress.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_09,I am careful with my finances and make smart financial decisions.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_10,I prefer to follow routines and stick to a schedule.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_11,I am meticulous in my daily tasks and activities.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_12,I feel a sense of guilt when I don't meet my own expectations.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_13,I tend to take a thoughtful and deliberate approach to making decisions.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_14,I am someone who enjoys and values structure in my life.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_15,I often think carefully before taking action or making a commitment.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_16,I try to minimize waste and conserve resources in my daily life.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_17,I am willing to make sacrifices for long-term benefits.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_18,I like to think ahead and anticipate potential problems.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_19,I am not easily swayed by impulsive or emotional appeals.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_20,I make sure to save a portion of my income for the future.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_21,I have a clear plan for achieving my goals and staying on track.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_22,I am generally careful with how I spend my time and energy.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_23,I try to be realistic about what I can accomplish in a day.
+BigFive,llama3.1:latest,Standard AI-GENIE,conscientiousness,unstratified,BigFive_conscientiousness_std_24,I set high standards for myself and strive to meet them.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,low_theta,BigFive_conscientiousness_low_theta_01,I try to stay on top of my tasks and appointments most of the time.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,low_theta,BigFive_conscientiousness_low_theta_02,I feel a sense of guilt when I leave something unfinished.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,low_theta,BigFive_conscientiousness_low_theta_03,I usually make an effort to plan ahead and set goals.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,low_theta,BigFive_conscientiousness_low_theta_04,I think about the consequences of my actions before I act.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,low_theta,BigFive_conscientiousness_low_theta_05,"I sometimes forget to check my schedule, but I try to stay organized."
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,low_theta,BigFive_conscientiousness_low_theta_06,I feel responsible for helping out at home when I can.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,low_theta,BigFive_conscientiousness_low_theta_07,I try to prioritize my tasks and focus on the most important ones.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,low_theta,BigFive_conscientiousness_low_theta_08,I am careful with my finances and try not to overspend.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,mid_theta,BigFive_conscientiousness_mid_theta_01,"I manage my time effectively most of the time, but sometimes it slips up on me."
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,mid_theta,BigFive_conscientiousness_mid_theta_02,"I try to take care of my commitments, but occasionally something slips through the cracks."
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,mid_theta,BigFive_conscientiousness_mid_theta_03,"I think it's essential to think ahead and make plans, even if it's just a rough idea."
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,mid_theta,BigFive_conscientiousness_mid_theta_04,"I generally try to consider the potential consequences of my actions, even if it's not always easy."
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,mid_theta,BigFive_conscientiousness_mid_theta_05,I usually try to be responsible and accountable for my own actions and decisions.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,mid_theta,BigFive_conscientiousness_mid_theta_06,"I feel a sense of obligation to meet my obligations, but I'm not perfect."
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,mid_theta,BigFive_conscientiousness_mid_theta_07,"I make an effort to be punctual and on time, but sometimes I'm running late."
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,mid_theta,BigFive_conscientiousness_mid_theta_08,"I try to prioritize my tasks and focus on what needs to be done, but distractions can be a problem."
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,high_theta,BigFive_conscientiousness_high_theta_01,I consistently prioritize long-term goals over short-term temptations.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,high_theta,BigFive_conscientiousness_high_theta_02,I rarely get caught off guard by unexpected expenses or financial setbacks.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,high_theta,BigFive_conscientiousness_high_theta_03,I make a point to review and revise my plans regularly to stay on track.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,high_theta,BigFive_conscientiousness_high_theta_04,I take initiative to solve problems before they become major issues.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,high_theta,BigFive_conscientiousness_high_theta_05,I have a system in place to ensure I meet all my deadlines and commitments.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,high_theta,BigFive_conscientiousness_high_theta_06,I'm meticulous about tracking my expenses and budgeting for the future.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,high_theta,BigFive_conscientiousness_high_theta_07,I often find myself anticipating potential problems or challenges before they arise.
+BigFive,llama3.1:latest,Continuum-Stratified,conscientiousness,high_theta,BigFive_conscientiousness_high_theta_08,I have high standards for myself and expect to consistently meet them.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_01,I tend to be very outgoing and enjoy being around people.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_02,I feel a strong sense of enthusiasm and excitement when interacting with others.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_03,I often take charge of situations and lead others in a group setting.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_04,"I am generally positive and optimistic, even in difficult circumstances."
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_05,I tend to be very energetic and have a lot of physical and mental stamina.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_06,I find it easy to make friends and connect with others.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_07,I am often the center of attention in social situations.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_08,I tend to be very talkative and like to engage in lively conversations.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_09,I am confident and assertive when expressing my opinions.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_10,I am very motivated to try new and exciting things.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_11,I am naturally drawn to social situations where I can meet new people.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_12,I usually feel energized and motivated to tackle new challenges.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_13,Others often describe me as warm and approachable.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_14,I tend to be the first to suggest doing something spontaneous.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_15,I feel most comfortable in environments that are lively and dynamic.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_16,I have a tendency to be the one who starts conversations with strangers.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_17,I am generally a very relaxed and easy-going person.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_18,I often initiate or take on leadership roles in group projects.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_19,I tend to be very expressive and wear my emotions on my sleeve.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_20,I am naturally inclined to take risks and try new things.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_21,I am usually the one who takes charge of planning group activities.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_22,I have a natural talent for making others feel at ease in social situations.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_23,I tend to be more outgoing and sociable than most people.
+BigFive,llama3.1:latest,Standard AI-GENIE,extraversion,unstratified,BigFive_extraversion_std_24,"When I'm in a group, I often take the lead and set the pace."
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,low_theta,BigFive_extraversion_low_theta_01,I often initiate conversations with strangers.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,low_theta,BigFive_extraversion_low_theta_02,I generally feel happy when I'm around others.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,low_theta,BigFive_extraversion_low_theta_03,I usually speak up in small group discussions.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,low_theta,BigFive_extraversion_low_theta_04,"Most days, I feel motivated to do things."
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,low_theta,BigFive_extraversion_low_theta_05,I tend to be open with my thoughts and feelings.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,low_theta,BigFive_extraversion_low_theta_06,I usually enjoy trying new activities with friends.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,low_theta,BigFive_extraversion_low_theta_07,I often take on leadership roles in casual settings.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,low_theta,BigFive_extraversion_low_theta_08,I generally feel at ease in social situations.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,mid_theta,BigFive_extraversion_mid_theta_01,I frequently suggest outings to friends.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,mid_theta,BigFive_extraversion_mid_theta_02,I usually enjoy meeting new people.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,mid_theta,BigFive_extraversion_mid_theta_03,I tend to initiate plans with my social group.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,mid_theta,BigFive_extraversion_mid_theta_04,I often feel invigorated when interacting with others.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,mid_theta,BigFive_extraversion_mid_theta_05,I generally speak up in meetings at work.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,mid_theta,BigFive_extraversion_mid_theta_06,I usually have a good time attending parties.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,mid_theta,BigFive_extraversion_mid_theta_07,I tend to be a bit of a jokester with friends.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,mid_theta,BigFive_extraversion_mid_theta_08,I often volunteer for group projects at school.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,high_theta,BigFive_extraversion_high_theta_01,I frequently initiate conversations with strangers in a foreign country.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,high_theta,BigFive_extraversion_high_theta_02,I usually take on high-risk leadership roles in business settings.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,high_theta,BigFive_extraversion_high_theta_03,"Most days, I feel energized by the prospect of public speaking."
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,high_theta,BigFive_extraversion_high_theta_04,I tend to be comfortable asserting myself in conflict situations.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,high_theta,BigFive_extraversion_high_theta_05,I often make it a point to travel to new places alone.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,high_theta,BigFive_extraversion_high_theta_06,I usually have a strong desire to start my own business.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,high_theta,BigFive_extraversion_high_theta_07,I frequently give spontaneous advice to friends online.
+BigFive,llama3.1:latest,Continuum-Stratified,extraversion,high_theta,BigFive_extraversion_high_theta_08,I generally feel confident in my ability to handle difficult tasks.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_01,I tend to feel anxious in uncertain situations.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_02,"When I think about my life, I often feel hopeless."
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_03,I feel self-conscious in social situations most of the time.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_04,My emotions can shift rapidly from calm to intense anxiety.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_05,Sometimes I feel overwhelmed by my emotions and don't know how to manage them.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_06,I tend to worry excessively about things that might go wrong.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_07,I often feel that I am just barely hanging on and can't make it through tough times.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_08,I am frequently plagued by negative thoughts and feelings of self-doubt.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_09,"In difficult situations, I usually try to avoid expressing my emotions."
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_10,"When I'm faced with a problem, I often feel overwhelmed by feelings of inadequacy."
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_11,"I often feel on edge, as if something bad is going to happen."
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_12,I frequently feel like I'm struggling to cope with my problems.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_13,My mood tends to be more easily upset than others I know.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_14,"When something bad happens, I often feel like it's a personal failure."
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_15,I sometimes feel like I'm just going through the motions of life.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_16,I tend to worry about things that are outside of my control.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_17,"In social situations, I often feel like I'm being judged harshly."
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_18,I frequently experience intense emotional highs and lows.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_19,I often feel like I'm not good enough at things I try.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_20,My self-confidence is easily shaken by criticism or setbacks.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_21,I feel overwhelmed by my emotions and don't know how to manage them.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_22,"When I'm faced with a problem, I often feel uncertain about what to do."
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_23,I tend to be very self-critical and dislike myself for my mistakes.
+BigFive,llama3.1:latest,Standard AI-GENIE,neuroticism,unstratified,BigFive_neuroticism_std_24,"In difficult situations, I usually feel like I'm at the mercy of events beyond my control."
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,low_theta,BigFive_neuroticism_low_theta_01,I often feel on edge in social situations.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,low_theta,BigFive_neuroticism_low_theta_02,I get nervous when I'm not sure what's going to happen.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,low_theta,BigFive_neuroticism_low_theta_03,Sometimes I worry about things that haven't happened yet.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,low_theta,BigFive_neuroticism_low_theta_04,"I feel like I'm not good enough, even when others praise me."
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,low_theta,BigFive_neuroticism_low_theta_05,I get anxious when I have to talk in front of a group.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,low_theta,BigFive_neuroticism_low_theta_06,I often feel like I'm not doing enough with my life.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,low_theta,BigFive_neuroticism_low_theta_07,"When I make a mistake, I get really upset with myself."
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,low_theta,BigFive_neuroticism_low_theta_08,"I tend to be self-critical, even when I do well."
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,mid_theta,BigFive_neuroticism_mid_theta_01,I feel overwhelmed by minor problems at work.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,mid_theta,BigFive_neuroticism_mid_theta_02,Sometimes I feel like I'm a burden to others.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,mid_theta,BigFive_neuroticism_mid_theta_03,I worry about what others think of me when I'm not around.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,mid_theta,BigFive_neuroticism_mid_theta_04,I often get defensive when someone criticizes me.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,mid_theta,BigFive_neuroticism_mid_theta_05,I feel like I'm just barely keeping up with my responsibilities.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,mid_theta,BigFive_neuroticism_mid_theta_06,I tend to be more tired than I'd like to be.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,mid_theta,BigFive_neuroticism_mid_theta_07,I worry about things that I can't control.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,mid_theta,BigFive_neuroticism_mid_theta_08,I feel like I'm not as competent as others seem to be.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,high_theta,BigFive_neuroticism_high_theta_01,"I'm constantly on edge, waiting for the other shoe to drop."
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,high_theta,BigFive_neuroticism_high_theta_02,"I feel worthless, even when I achieve my goals."
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,high_theta,BigFive_neuroticism_high_theta_03,I become consumed by negative thoughts when I'm alone.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,high_theta,BigFive_neuroticism_high_theta_04,"I'm usually the one who lets others down, even when I try hard."
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,high_theta,BigFive_neuroticism_high_theta_05,I get furious with myself over things that aren't my fault.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,high_theta,BigFive_neuroticism_high_theta_06,"I'm excessively self-conscious, even in familiar social situations."
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,high_theta,BigFive_neuroticism_high_theta_07,I'm constantly plagued by irrational fears about my safety.
+BigFive,llama3.1:latest,Continuum-Stratified,neuroticism,high_theta,BigFive_neuroticism_high_theta_08,"I feel like I'm walking on eggshells, anticipating others' criticism."
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_01,I find it easy to come up with new and original ideas.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_02,The world is a fascinating and mysterious place.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_03,I often have thoughts and ideas that are unusual for my culture.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_04,I enjoy reading books about history and how it has shaped the world.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_05,My imagination is often the most interesting and creative part of me.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_06,I like to think about the meaning and purpose of life.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_07,The possibility of discovering a new and exciting idea is what motivates me most.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_08,I tend to see the world from many different perspectives.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_09,I find it interesting to learn about and understand different cultures.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_10,I believe that change and progress are necessary for human growth.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_11,I'm drawn to unconventional and avant-garde forms of art.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_12,I often experience a sense of awe and wonder when I encounter new or unfamiliar things.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_13,I enjoy exploring the natural world and its many mysteries.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_14,I'm fascinated by the concept of time and its relationship to human experience.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_15,I tend to appreciate complex and abstract ideas over straightforward and practical ones.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_16,My thoughts often wander to the future and the possibilities it holds.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_17,I'm intrigued by the idea of alternate realities and parallel universes.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_18,I enjoy engaging in introspective and self-reflective activities like meditation and journaling.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_19,"I tend to be open to and accepting of new ideas and perspectives, even if they challenge my own."
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_20,I believe that imagination and creativity are essential to personal growth and development.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_21,My imagination is a valuable resource for generating innovative solutions to problems.
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_22,"I often find myself lost in thought, pondering the deeper meaning of things."
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_23,"I'm drawn to complex and intellectually stimulating topics, such as theoretical physics."
+BigFive,llama3.1:latest,Standard AI-GENIE,openness,unstratified,BigFive_openness_std_24,I tend to be fascinated by the unique characteristics and quirks of individual people.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,low_theta,BigFive_openness_low_theta_01,I often find myself daydreaming during mundane tasks.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,low_theta,BigFive_openness_low_theta_02,I tend to notice and remember interesting facts and trivia.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,low_theta,BigFive_openness_low_theta_03,I enjoy exploring new places and trying new things.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,low_theta,BigFive_openness_low_theta_04,I sometimes feel like I'm observing life from outside myself.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,low_theta,BigFive_openness_low_theta_05,I have a strong interest in learning about different cultures.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,low_theta,BigFive_openness_low_theta_06,I often think about the meaning of life and my place in the world.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,low_theta,BigFive_openness_low_theta_07,I enjoy trying to understand the perspectives of people who disagree with me.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,low_theta,BigFive_openness_low_theta_08,I tend to be drawn to abstract concepts and theoretical ideas.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,mid_theta,BigFive_openness_mid_theta_01,I spend a lot of time pondering the nature of reality.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,mid_theta,BigFive_openness_mid_theta_02,"I usually don't find myself lost in thought, but it happens occasionally."
+BigFive,llama3.1:latest,Continuum-Stratified,openness,mid_theta,BigFive_openness_mid_theta_03,I tend to be more open-minded than close-minded in my opinions.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,mid_theta,BigFive_openness_mid_theta_04,I often appreciate the beauty of unusual or abstract art.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,mid_theta,BigFive_openness_mid_theta_05,I sometimes feel like I'm a bit too sensitive to the emotions of others.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,mid_theta,BigFive_openness_mid_theta_06,I usually engage in conversations about abstract ideas and theories.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,mid_theta,BigFive_openness_mid_theta_07,I tend to enjoy reading books that challenge my perspectives and assumptions.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,mid_theta,BigFive_openness_mid_theta_08,I often find myself reflecting on the human condition and existence.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,high_theta,BigFive_openness_high_theta_01,I frequently challenge my own assumptions about the world by seeking out diverse viewpoints.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,high_theta,BigFive_openness_high_theta_02,I tend to immerse myself in the emotional nuances of a fictional story or character.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,high_theta,BigFive_openness_high_theta_03,I often find myself questioning the nature of identity and self.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,high_theta,BigFive_openness_high_theta_04,My thoughts are frequently interrupted by philosophical musings on the human condition.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,high_theta,BigFive_openness_high_theta_05,I usually engage in self-directed learning projects that push me beyond my comfort zone.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,high_theta,BigFive_openness_high_theta_06,I sometimes feel overwhelmed by the sheer complexity of the world around me.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,high_theta,BigFive_openness_high_theta_07,I tend to be more concerned with the underlying patterns and structures of reality.
+BigFive,llama3.1:latest,Continuum-Stratified,openness,high_theta,BigFive_openness_high_theta_08,I often enjoy contemplating the intersection of technology and human nature.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_01,"When learning about AI, I feel like I'm constantly falling behind."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_02,I'm not equipped with the knowledge and skills needed to keep up with AI advancements.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_03,The pace of AI progress makes me feel like I'm drowning in unfamiliar waters.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_04,I worry that my existing knowledge is no match for the demands of AI.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_05,The complexity of AI concepts leaves me feeling anxious and uncertain.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_06,I'm intimidated by the sheer scale of AI's potential impact on my profession.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_07,"I often feel like I'm just pretending to understand AI, rather than truly grasping it."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_08,AI's rapid evolution makes me feel like I'm stuck in a perpetual state of ignorance.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_09,I struggle to keep up with the latest AI breakthroughs and innovations.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_10,"The more I learn about AI, the more I realize how little I know."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_11,"When I'm exposed to new AI concepts, I feel a sense of panic."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_12,The demands of AI learning are so high that I often feel like I'm not good enough.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_13,The AI field is advancing at a rate that leaves me feeling completely lost.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_14,I'm hesitant to explore AI topics because I worry I won't be able to comprehend them.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_15,The intricacies of AI systems make me question my own analytical abilities.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_16,The pressure to be proficient in AI is a significant source of stress for me.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_17,I feel like my education hasn't prepared me adequately for the challenges of AI.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_18,The pace of AI change makes me feel like I'm constantly struggling to keep up.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_19,I often feel uncertain about whether I'm truly understanding AI or just memorizing concepts.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_20,The AI landscape is so vast and complex that I frequently feel overwhelmed by it.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_21,I'm constantly worried that I'll never be able to catch up with the latest developments in AI.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_22,AI's vast potential for transforming industries makes me feel powerless to keep up.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_23,"Sometimes, I feel like I'm just trying to guess at what AI is trying to tell me."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,learning_anxiety,unstratified,AIAnxiety_learning_anxiety_std_24,"The more I learn about AI, the more I feel like I'm just scratching the surface."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,low_theta,AIAnxiety_learning_anxiety_low_theta_01,I sometimes feel anxious when using AI tools for tasks that require a high level of technical knowledge.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,low_theta,AIAnxiety_learning_anxiety_low_theta_02,I find it challenging to keep up with the latest developments in AI.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,low_theta,AIAnxiety_learning_anxiety_low_theta_03,"When working with AI, I often feel overwhelmed by the complexity of the systems."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,low_theta,AIAnxiety_learning_anxiety_low_theta_04,I sometimes worry that I'm not knowledgeable enough to use AI effectively.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,low_theta,AIAnxiety_learning_anxiety_low_theta_05,I feel a bit intimidated when interacting with AI-powered systems.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,low_theta,AIAnxiety_learning_anxiety_low_theta_06,I tend to avoid learning about new AI technologies because they seem too difficult.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,low_theta,AIAnxiety_learning_anxiety_low_theta_07,Sometimes I feel like I'm just scratching the surface when it comes to understanding AI concepts.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,low_theta,AIAnxiety_learning_anxiety_low_theta_08,I'm not sure I fully understand how to use some AI-powered tools and software.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,mid_theta,AIAnxiety_learning_anxiety_mid_theta_01,I sometimes feel uncertain about applying AI concepts to real-world problems.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,mid_theta,AIAnxiety_learning_anxiety_mid_theta_02,Using AI tools for complex tasks makes me feel like I'm in over my head.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,mid_theta,AIAnxiety_learning_anxiety_mid_theta_03,I worry that my lack of technical knowledge will hold me back in AI-related tasks.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,mid_theta,AIAnxiety_learning_anxiety_mid_theta_04,"Working with AI systems can be intimidating, even when I have guidance."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,mid_theta,AIAnxiety_learning_anxiety_mid_theta_05,I feel like I'm constantly playing catch-up when it comes to AI developments.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,mid_theta,AIAnxiety_learning_anxiety_mid_theta_06,Sometimes I'm hesitant to try new AI-powered tools due to fear of being overwhelmed.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,mid_theta,AIAnxiety_learning_anxiety_mid_theta_07,I struggle to understand the nuances of AI-driven decision-making processes.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,mid_theta,AIAnxiety_learning_anxiety_mid_theta_08,"When faced with AI-related decisions, I often feel like I'm just guessing."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,high_theta,AIAnxiety_learning_anxiety_high_theta_01,I frequently experience a sense of intellectual vertigo when working with cutting-edge AI algorithms.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,high_theta,AIAnxiety_learning_anxiety_high_theta_02,Using AI tools to automate complex tasks can be a source of existential dread for me.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,high_theta,AIAnxiety_learning_anxiety_high_theta_03,I'm not confident in my ability to decipher the technical nuances underlying AI system design.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,high_theta,AIAnxiety_learning_anxiety_high_theta_04,"When interacting with AI, I often feel like I'm navigating a vast, uncharted intellectual territory."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,high_theta,AIAnxiety_learning_anxiety_high_theta_05,I'm hesitant to engage in AI-related discussions due to fear of being exposed as lacking in technical knowledge.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,high_theta,AIAnxiety_learning_anxiety_high_theta_06,I struggle to keep up with the pace of AI advancements and often feel like I'm in a state of perpetual ignorance.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,high_theta,AIAnxiety_learning_anxiety_high_theta_07,I sometimes worry that my own cognitive limitations will be exposed by AI-powered analysis tools.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,learning_anxiety,high_theta,AIAnxiety_learning_anxiety_high_theta_08,The sheer scale and complexity of AI systems can be crippling to my sense of intellectual self-worth.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_01,I worry that AI will eventually make my job obsolete.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_02,I feel like I'm at risk of being replaced by machines.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_03,I'm not confident in my ability to adapt to changing job requirements.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_04,Most tasks in my profession could be handled by AI as well as me.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_05,I'm anxious about the potential for automation to disrupt my career.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_06,I feel uncertain about my future in the workforce.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_07,My skills are not unique and can easily be replicated by AI.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_08,I'm concerned that I'm not keeping up with the necessary skills to remain employable.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_09,I believe that many professionals like me will be out of a job soon due to AI advancements.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_10,I'm worried that my profession will be significantly impacted by the rise of AI.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_11,I'm not sure if I'll have a job in the next few years.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_12,My skills are becoming less relevant in the face of AI advancements.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_13,The thought of being replaced by AI keeps me up at night.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_14,I'm constantly worried about whether I'll be able to find a new job.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_15,I don't feel like my profession is safe from the impact of AI.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_16,My abilities are becoming increasingly obsolete due to automation.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_17,I'm uncertain about whether I'll have a role in the workforce in the future.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_18,Most of the tasks I perform can be done more efficiently by a machine.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_19,I feel like I'm just waiting for the other shoe to drop in terms of job security.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_20,I'm anxious about losing my sense of purpose due to AI-driven changes in the workforce.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_21,I'm constantly worried about being replaced by AI in my current role.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_22,Most of my professional skills are likely to become redundant soon.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_23,I'm terrified that AI will make my profession entirely obsolete.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,job_replacement,unstratified,AIAnxiety_job_replacement_std_24,I feel like my career is at risk of being significantly disrupted by automation.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,low_theta,AIAnxiety_job_replacement_low_theta_01,I'm concerned that my job might be automated in the next few years.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,low_theta,AIAnxiety_job_replacement_low_theta_02,Sometimes I worry that I'll be replaced by a machine.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,low_theta,AIAnxiety_job_replacement_low_theta_03,I feel like I'm not as indispensable as I used to be.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,low_theta,AIAnxiety_job_replacement_low_theta_04,I'm not sure how much longer I can keep up with the latest technology.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,low_theta,AIAnxiety_job_replacement_low_theta_05,I sometimes worry that my skills are becoming outdated.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,low_theta,AIAnxiety_job_replacement_low_theta_06,I feel like I'm at risk of being made redundant.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,low_theta,AIAnxiety_job_replacement_low_theta_07,I'm anxious about the possibility of losing my job to AI.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,low_theta,AIAnxiety_job_replacement_low_theta_08,I'm not as confident in my ability to adapt to new technologies.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,mid_theta,AIAnxiety_job_replacement_mid_theta_01,I'm worried that my skills aren't as valuable as they used to be.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,mid_theta,AIAnxiety_job_replacement_mid_theta_02,I find it hard to see how my profession will remain relevant in the future.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,mid_theta,AIAnxiety_job_replacement_mid_theta_03,Sometimes I feel like I'm just a temporary solution.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,mid_theta,AIAnxiety_job_replacement_mid_theta_04,I'm starting to think that AI will make my job redundant eventually.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,mid_theta,AIAnxiety_job_replacement_mid_theta_05,I'm not sure if I have the skills to stay ahead of the machines.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,mid_theta,AIAnxiety_job_replacement_mid_theta_06,I feel like I'm constantly trying to keep up with changes in my field.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,mid_theta,AIAnxiety_job_replacement_mid_theta_07,I worry that I'm becoming obsolete in my own career.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,mid_theta,AIAnxiety_job_replacement_mid_theta_08,I'm not confident in my ability to learn new things quickly.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,high_theta,AIAnxiety_job_replacement_high_theta_01,I'm terrified that AI will render my entire profession obsolete within the next decade.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,high_theta,AIAnxiety_job_replacement_high_theta_02,I feel like I'm already behind the curve in terms of adapting to new technologies.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,high_theta,AIAnxiety_job_replacement_high_theta_03,I'm not sure I have the necessary skills to stay relevant in my field.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,high_theta,AIAnxiety_job_replacement_high_theta_04,I'm starting to wonder if my expertise will eventually be automated out of existence.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,high_theta,AIAnxiety_job_replacement_high_theta_05,I feel like I'm constantly struggling to keep up with the pace of technological advancements.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,high_theta,AIAnxiety_job_replacement_high_theta_06,I worry that my current skills will soon be redundant and useless.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,high_theta,AIAnxiety_job_replacement_high_theta_07,I'm not confident that I can adapt quickly enough to the changing job market.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,job_replacement,high_theta,AIAnxiety_job_replacement_high_theta_08,I feel like I'm just a stepping stone to more advanced AI systems.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_01,I often feel like I'm losing control to automated systems.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_02,Using AI has made me more dependent on technology than I'm comfortable with.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_03,I'm worried that my daily activities are being constantly monitored by AI-powered tools.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_04,"The more I rely on AI, the more anxious I become about being unable to take care of myself."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_05,I sometimes feel like I'm just along for the ride as AI systems make decisions for me.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_06,My interactions with AI systems make me feel like I'm giving up too much of my personal autonomy.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_07,Using AI has made me feel like I'm living in a world where my every move is being tracked.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_08,I worry that my reliance on AI is slowly eroding my problem-solving skills.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_09,"I feel like AI systems are making too many decisions for me, without my input or consent."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_10,I'm concerned that my personal data is being used in ways that compromise my private life.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_11,"I'm constantly worried that AI systems are making decisions for me, without my knowledge or understanding."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_12,Using AI has made me feel like I'm losing touch with my own abilities and judgment.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_13,"I often feel like I'm living in a world where technology is watching me, all the time."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_14,"The more I use AI, the more I feel like I'm sacrificing my independence."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_15,I'm concerned that my personal data is being shared with companies that have their own agendas.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_16,"I sometimes feel like AI systems are manipulating me, rather than simply providing helpful information."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_17,Using AI has made me realize how vulnerable I am to being manipulated by automated systems.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_18,I worry that my reliance on AI is slowly eroding my critical thinking skills.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_19,I feel like AI-powered tools are making it harder for me to make decisions on my own.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_20,"I'm often left feeling like I'm just a user, rather than a person with agency and control."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_21,I sometimes feel like I'm at the mercy of AI systems that are beyond my understanding.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_22,Using AI has made me feel like I'm losing control over my own life decisions.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_23,I worry that I'm losing the ability to think critically and make informed decisions on my own.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,sociotechnical_blindness,unstratified,AIAnxiety_sociotechnical_blindness_std_24,I feel like AI systems are constantly monitoring my activities and influencing my choices.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,low_theta,AIAnxiety_sociotechnical_blindness_low_theta_01,I worry about how much I rely on smartphones for daily tasks.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,low_theta,AIAnxiety_sociotechnical_blindness_low_theta_02,I feel like I'm losing control over what personal info I share online.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,low_theta,AIAnxiety_sociotechnical_blindness_low_theta_03,Sometimes I feel like I'm being watched by companies or apps.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,low_theta,AIAnxiety_sociotechnical_blindness_low_theta_04,I'm concerned that AI-powered assistants are making me lazier.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,low_theta,AIAnxiety_sociotechnical_blindness_low_theta_05,I think about how much of my daily routine is influenced by AI-driven recommendations.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,low_theta,AIAnxiety_sociotechnical_blindness_low_theta_06,I'm not always sure what data these smart home devices are collecting about me.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,low_theta,AIAnxiety_sociotechnical_blindness_low_theta_07,I feel like I'm giving up too much of my personal space to tech companies.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,low_theta,AIAnxiety_sociotechnical_blindness_low_theta_08,Sometimes I worry that my social media use is being manipulated by AI algorithms.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,mid_theta,AIAnxiety_sociotechnical_blindness_mid_theta_01,I'm not always sure what to believe about the information I get from social media.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,mid_theta,AIAnxiety_sociotechnical_blindness_mid_theta_02,Many tech companies seem to know more about me than I'm comfortable with.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,mid_theta,AIAnxiety_sociotechnical_blindness_mid_theta_03,I feel like I'm always having to adjust my online behavior to avoid annoying ads.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,mid_theta,AIAnxiety_sociotechnical_blindness_mid_theta_04,My smartphone usage is starting to feel like it's controlling me more than I control it.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,mid_theta,AIAnxiety_sociotechnical_blindness_mid_theta_05,"Sometimes I feel like I'm just going through the motions with my daily routine, thanks to AI."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,mid_theta,AIAnxiety_sociotechnical_blindness_mid_theta_06,I worry that I'm losing touch with what's truly important because of AI-driven trends.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,mid_theta,AIAnxiety_sociotechnical_blindness_mid_theta_07,I'm not sure how much of my online activity is truly my own choice.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,mid_theta,AIAnxiety_sociotechnical_blindness_mid_theta_08,It feels like AI systems are making decisions for me without my input or awareness.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,high_theta,AIAnxiety_sociotechnical_blindness_high_theta_01,I feel trapped in a world where AI systems have more control over my life than I do.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,high_theta,AIAnxiety_sociotechnical_blindness_high_theta_02,I'm afraid that relying on AI-powered tools is slowly eroding my ability to think critically.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,high_theta,AIAnxiety_sociotechnical_blindness_high_theta_03,Sometimes I feel like I'm living in a surveillance state where every move is monitored by AI.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,high_theta,AIAnxiety_sociotechnical_blindness_high_theta_04,I'm concerned that my digital footprint is being used against me by powerful AI systems.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,high_theta,AIAnxiety_sociotechnical_blindness_high_theta_05,I think about how much of my identity is now managed and curated by AI-driven algorithms.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,high_theta,AIAnxiety_sociotechnical_blindness_high_theta_06,I'm starting to feel like I'm just a data point in a vast AI-driven experiment.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,high_theta,AIAnxiety_sociotechnical_blindness_high_theta_07,I worry that my relationships are being manipulated by AI-powered matchmaking services.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,sociotechnical_blindness,high_theta,AIAnxiety_sociotechnical_blindness_high_theta_08,I feel like I'm constantly adapting to new AI-driven norms and expectations.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_01,I am uncertain about the accuracy of AI's decisions.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_02,I don't trust AI to make reliable decisions on my behalf.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_03,I feel overwhelmed by the complexity of AI systems.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_04,I am concerned that AI may fail or malfunction in critical situations.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_05,I have doubts about the fairness of AI's decision-making processes.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_06,I worry that AI's opacity makes it difficult to understand its true intentions.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_07,I feel vulnerable to the potential risks and consequences of AI.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_08,I am not confident in AI's ability to prioritize my safety and well-being.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_09,I question the reliability of AI's recommendations and suggestions.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_10,I feel uncertain about how to navigate and interact with AI systems effectively.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_11,I often find myself wondering if AI truly understands my needs and preferences.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_12,I struggle to feel confident in AI's ability to make decisions that align with my values.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_13,"The more I learn about AI, the more confused I become about how it works."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_14,I sometimes doubt whether AI's decisions are truly objective and unbiased.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_15,I worry that relying on AI might make me more susceptible to mistakes and errors.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_16,I feel anxious about the potential for AI to perpetuate systemic inequalities and biases.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_17,I often question whether AI is truly transparent about its decision-making processes.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_18,"I find it difficult to trust AI's recommendations, especially when they contradict my own instincts."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_19,I am uneasy about the idea of delegating important tasks to an AI system that I don't fully comprehend.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_20,"I sometimes feel like AI is hiding secrets from me, and that makes me very uneasy."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_21,I'm concerned that AI systems might prioritize their own goals over my well-being.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_22,I feel uncertain about the motivations behind AI's recommendations and suggestions.
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_23,"I struggle to trust AI's decision-making processes, especially when they seem opaque."
+AIAnxiety,llama3.1:latest,Standard AI-GENIE,ai_configuration,unstratified,AIAnxiety_ai_configuration_std_24,I worry that relying on AI might make me feel more disempowered and helpless.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,low_theta,AIAnxiety_ai_configuration_low_theta_01,"When I'm interacting with an AI system, I sometimes feel uncertain about what it's doing."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,low_theta,AIAnxiety_ai_configuration_low_theta_02,Sometimes I worry that an AI system might make a mistake.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,low_theta,AIAnxiety_ai_configuration_low_theta_03,I'm not always confident that an AI system is making good decisions.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,low_theta,AIAnxiety_ai_configuration_low_theta_04,I've felt overwhelmed when trying to understand how an AI system works.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,low_theta,AIAnxiety_ai_configuration_low_theta_05,I sometimes doubt that an AI system is trustworthy.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,low_theta,AIAnxiety_ai_configuration_low_theta_06,"When using an AI system, I feel a bit uneasy about its reliability."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,low_theta,AIAnxiety_ai_configuration_low_theta_07,I'm not sure I fully understand how an AI system arrives at its answers.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,low_theta,AIAnxiety_ai_configuration_low_theta_08,I worry that an AI system might not have my best interests in mind.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,mid_theta,AIAnxiety_ai_configuration_mid_theta_01,I'm not always sure if an AI system is truly transparent in its decision-making process.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,mid_theta,AIAnxiety_ai_configuration_mid_theta_02,"When using AI, I sometimes feel like I'm just guessing what it will do next."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,mid_theta,AIAnxiety_ai_configuration_mid_theta_03,I've had experiences where I doubted the accuracy of an AI system's output.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,mid_theta,AIAnxiety_ai_configuration_mid_theta_04,"When interacting with AI, I feel uncertain about its capacity for error."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,mid_theta,AIAnxiety_ai_configuration_mid_theta_05,Sometimes I worry that I'm not even aware of the risks associated with an AI system.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,mid_theta,AIAnxiety_ai_configuration_mid_theta_06,I'm not confident that an AI system is designed with user safety in mind.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,mid_theta,AIAnxiety_ai_configuration_mid_theta_07,I feel uneasy about the potential consequences of an AI system's actions.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,mid_theta,AIAnxiety_ai_configuration_mid_theta_08,"When using AI, I sometimes feel like I'm in the dark about its inner workings."
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,high_theta,AIAnxiety_ai_configuration_high_theta_01,I frequently feel like I'm at the mercy of an AI system's opaque decision-making process.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,high_theta,AIAnxiety_ai_configuration_high_theta_02,I'm often unsure if an AI system's output is even remotely aligned with my expectations.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,high_theta,AIAnxiety_ai_configuration_high_theta_03,I sometimes wonder if I'm the only one who truly understands the risks of using an AI system.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,high_theta,AIAnxiety_ai_configuration_high_theta_04,I feel vulnerable when an AI system's reliability is the only thing holding a situation together.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,high_theta,AIAnxiety_ai_configuration_high_theta_05,I'm not always convinced that an AI system is capable of distinguishing between its own biases and objective truth.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,high_theta,AIAnxiety_ai_configuration_high_theta_06,Using an AI system often leaves me feeling unsettled and uncertain about the outcome.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,high_theta,AIAnxiety_ai_configuration_high_theta_07,I frequently worry that an AI system's limitations are far more significant than anyone acknowledges.
+AIAnxiety,llama3.1:latest,Continuum-Stratified,ai_configuration,high_theta,AIAnxiety_ai_configuration_high_theta_08,"I sometimes feel like an AI system is operating outside of my control, making decisions I'd never make myself."

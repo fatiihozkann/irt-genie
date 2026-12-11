@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{parskip}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\begin{document}
+
+\noindent Fatih Ozkan, Ph.D.\\
+Department of Behavioral and Social Sciences\\
+Tilman J. Fertitta Family College of Medicine\\
+University of Houston\\
+Houston, TX, USA\\
+Email: \texttt{fozkan@uh.edu}
+
+\vspace{0.8em}
+\noindent December 3, 2026
+
+\vspace{0.8em}
+\noindent Dr.\ Erin M.\ Buchanan and Dr.\ Dora Matzke\\
+Co-Editors-in-Chief\\
+\textit{Behavior Research Methods}\\
+Psychonomic Society / Springer Nature
+
+\vspace{0.8em}
+\noindent RE: Manuscript Submission: \textit{From Structural Validity to Continuum Precision in Generative Psychometrics: Network-Constrained In-Silico Item Response Theory and Optimal Scale Assembly (IRT-GENIE)}
+
+\vspace{0.6em}
+\noindent Dear Dr.\ Buchanan and Dr.\ Matzke,
+
+Please accept the enclosed manuscript, \textit{``From Structural Validity to Continuum Precision in Generative Psychometrics: Network-Constrained In-Silico Item Response Theory and Optimal Scale Assembly (IRT-GENIE),''} for consideration as an original methodological article and software contribution in \textit{Behavior Research Methods}.
+
+Building on Russell-Lasalandra, Christensen, and Golino (2026) in \textit{Behavior Research Methods}, this paper examines how embedding-based network pipelines (EGA, UVA, and bootEGA) behave across the latent trait continuum. Because correlation networks standardize item vectors and attenuate extreme items relative to the cluster centroid, structurally coherent scales can still lose substantial precision in the trait tails.
+
+Auditing Graded Response Model (GRM) parameters across AI-GENIE's Big Five datasets ($N = 4{,}979$ after fixing a case-sensitivity script bug that dropped $10{,}755$ ``Strongly Disagree'' responses) against \texttt{psych::bfi} ($N = 2{,}794$), Study~1 shows that empirical EGA loadings track discrimination ($r = 0.816$) rather than location ($r = 0.311$) and correlate negatively with threshold span ($r = -0.589$). Study~2 predicts positive, strictly ordered GRM parameters from open-weight \texttt{BAAI/bge-base-en-v1.5} embeddings, VIF-screened lexical cues, and optional temperature-zero local \texttt{Llama 3.1} and \texttt{Mistral} ratings. In five-fold leave-one-LLM-out cross-validation ($K = 156$, checked on $K = 154$ un-imputed items), predicted locations correlate at $r = 0.765$ ($\rho = 0.805$; $r = 0.778$ with LLM judges), while $0$-$1$ mixed-integer linear programming (MILP) nearly halves empirical redundancy pairs ($\mathrm{wTO} \ge 0.25$) on held-out short forms relative to greedy UVA.
+
+Across $100$ Monte Carlo replications (Study~3), pairing continuum-stratified pools with MILP raises broadband minimax information over $[-2, +2]$ from $1.70$ to $3.38$ and cuts upper-tail RMSE from $0.633$ to $0.511$ ($0.442$ under cutoff targeting). Study~4 evaluates $432$ freshly generated local \texttt{Llama 3.1 8B} items across the Big Five and four-factor AI Anxiety, confirming calibrator-free high-$\theta$ attenuation and positive cross-architecture (\texttt{MiniLM-384}) surrogate lift. All methods are implemented in the open-source R package \texttt{irtgenie} (v0.1.0; $20/20$ tests passing) with full reproduction scripts.
+
+This manuscript is original, unpublished, and not under consideration elsewhere. Blinded peer-review materials (manuscript and anonymized code archive) and unblinded declarations accompany the submission. Thank you for considering this submission for \textit{Behavior Research Methods}.
+
+\vspace{0.8em}
+\noindent Sincerely,
+
+\vspace{1.2em}
+\noindent Fatih Ozkan, Ph.D.\\
+Department of Behavioral and Social Sciences\\
+Tilman J. Fertitta Family College of Medicine\\
+University of Houston
+
+\end{document}

@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\linespread{1.15}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\bibliographystyle{apalike}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+\usepackage{microtype}
+\usepackage{listings}
+\lstset{
+  language=R,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!55!black}\bfseries,
+  commentstyle=\color{gray!70!black}\itshape,
+  stringstyle=\color{teal!55!black},
+  breaklines=true,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!40},
+  showstringspaces=false,
+  columns=fullflexible
+}
+
+\graphicspath{{figures/}}
+
+\title{\textbf{From Structural Validity to Continuum Precision in Generative Psychometrics: Network-Constrained In-Silico Item Response Theory and Optimal Scale Assembly (IRT-GENIE)}}
+
+\author{Fatih Ozkan, Ph.D.\\
+\small Department of Behavioral and Social Sciences\\
+\small Tilman J.\ Fertitta Family College of Medicine, University of Houston, Houston, TX, USA\\
+\small Correspondence: \texttt{fozkan@uh.edu}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automated scale-development pipelines such as AI-GENIE \citep{russell2026aigenie} screen LLM items with Exploratory Graph Analysis (EGA), Unique Variable Analysis (UVA), and bootstrapped EGA (bootEGA), yet ignore Item Response Theory (IRT) precision across the latent continuum ($\theta$). Auditing Graded Response Model (GRM) parameters in AI-GENIE's Big Five data (five LLMs, $N = 4{,}979$, $K = 156$) and \texttt{psych::bfi} ($25$ items, $N = 2{,}794$), we find that empirical EGA loadings track discrimination ($r = 0.816$) but align weakly with location ($r = 0.311$) and negatively with threshold span ($r = -0.589$). Vector standardization and centroid attenuation leave steep tail precision losses. IRT-GENIE predicts positive, strictly ordered GRM parameters in silico from open-weight \texttt{BGE-base} embeddings, lexical cues, and optional local LLM judges. A $0$-$1$ mixed-integer linear program (MILP) then maximizes broadband or cutoff-targeted Fisher information under EGA, UVA, and bootEGA constraints. In five-fold leave-one-LLM-out cross-validation, predictions tracked empirical locations ($r = 0.765$, or $0.778$ with judges, vs.\ $-0.212$ for EGA loadings) and information shapes ($\bar{r} = 0.917$ to $0.921$). MILP nearly halved empirical redundancy pairs ($\mathrm{wTO} \ge 0.25$) on held-out short forms relative to greedy UVA and raised minimax information from $1.70$ to $3.38$ across $100$ Monte Carlo replications with continuum-stratified pools. Local \texttt{Llama 3.1} generation ($K = 432$ Big Five and AI Anxiety items) confirmed high-$\theta$ attenuation and in-silico minimax gains before human validation. Methods are implemented in the \texttt{irtgenie} R package.
+\end{abstract}
+
+\noindent\textbf{Keywords:} generative psychometrics, item response theory, graded response model, exploratory graph analysis, optimal test assembly, mixed-integer linear programming, large language models
+
+\section{Introduction}
+
+Psychological scale items need to capture a construct clearly while distinguishing respondents across different trait levels \citep{boateng2018best,devellis2021scale}. Classical scale development starts with an item pool two to five times larger than the target instrument, then relies on expert review and human piloting to trim weak candidates \citep{boateng2018best,kyriazos2018}. Transformer language models and dense text embeddings have accelerated the front end of this process, opening a line of research often called generative psychometrics \citep{fyffe2024transforming,gotz2023algorithm,hommel2022transformer,russell2026aigenie,wulff2025nhb}.
+
+A prominent example is AI-GENIE (Automatic Item Generation and Validation with Network-Integrated Evaluation; \citealp{russell2026aigenie,russell2026tutorial}), which screens LLM-generated items with network psychometrics before human data collection. Candidate items are mapped into a dense embedding matrix and transposed so that embedding dimensions act as observations and items act as variables. Unique Variable Analysis (UVA; \citealp{christensen2023uva}) iteratively prunes redundant item pairs using weighted topological overlap, Exploratory Graph Analysis (EGA; \citealp{golino2017ega,golino2020investigating}) estimates dimensionality, and bootstrapped EGA (bootEGA; \citealp{christensen2021bootega}) removes items with unstable community assignments. In simulations, AI-GENIE recovers underlying factor structures, and across five U.S.\ validation samples ($N = 4{,}964$ reported after exclusions), its Big Five scales achieved stronger confirmatory factor fit than the traditional Big Five Inventory \citep{russell2026aigenie}. Subsequent work has reduced embedding redundancy through adaptive prompting \citep{russell2026prompt} and paired AI-GENIE with expert review to measure trust in health AI \citep{kopka2025taigha}.
+
+Structural coherence, non-redundancy, and internal consistency are necessary targets \citep{christensen2020structural}, but they do not guarantee uniform precision across a trait. LLM-generated items often read well and satisfy factor-analytic fit criteria while performing poorly under Item Response Theory (IRT) models \citep{cummins2026looks}, a limitation also noted by \citet{russell2026aigenie}. The evidence is not one-sided. In a small between-subjects study, \citet{angelelli2025human} fit a Bayesian Graded Response Model (GRM) to two ChatGPT versions of the Body Awareness Questionnaire. Reliability matched the original, but item orderings and dimensional structure did not. The closely adapted version spread its information more widely, and was slightly more informative at the extremes of the latent trait. Recent text-based psychometric models have predicted item difficulty \citep{alkhuzaey2024review,ulitzsch2025using}, inter-item correlations \citep{hernandez2023aiip,hommel2025correlations}, pseudo-discrimination \citep{guenole2024pseudo}, and social desirability \citep{hommel2023desirability}. A separate line of work calibrates items by having LLMs answer them as synthetic respondents; item parameters estimated this way can correlate highly with human calibrations, although LLM respondents show narrower trait distributions than people \citep{liu2025llm}. Parallel work on short-form construction has used embeddings to cluster items and broaden semantic coverage \citep{jung2025shortform} or applied metaheuristics such as genetic algorithms and Ant Colony Optimization \citep{leite2008aco,olaru2015methods} to select item subsets. None of these approaches, however, integrates text-predicted polytomous IRT information directly with network psychometric constraints.
+
+This article shows why correlation-based embedding networks miss item location along the latent continuum and introduces IRT-GENIE to add continuum-wide precision to generative scale assembly. Section~2 formalizes how standardization and correlation attenuation \citep{ferguson1941difficulty,muthen1985likert} penalize extreme thresholds in EGA and greedy UVA, then pairs monotonicity-preserving ridge calibration of GRM parameters with network-constrained mixed-integer linear programming (MILP; \citealp{vanderlinden2005optimal}). Study~1 audits AI-GENIE's five Big Five Prolific datasets (restoring $15$ respondents lost to a case-sensitivity script error) against human \texttt{psych::bfi} benchmarks to quantify empirical tail precision losses. Study~2 evaluates out-of-LLM in-silico GRM calibration and fixed-length MILP assembly on held-out human data, and Study~3 tests unstratified versus continuum-stratified item pools in a Monte Carlo simulation. Study~4 and Section~7 demonstrate the accompanying \texttt{irtgenie} R package end to end on freshly generated local \texttt{Llama 3.1} pools for the Big Five and the Artificial Intelligence Anxiety Scale \citep{wang2022aias}.
+
+\section{Methodological Framework: IRT-GENIE}
+
+\subsection{Samejima's (1969) Logistic Graded Response Model and Fisher Information}
+
+Let $\theta \in \mathbb{R}$ denote a respondent's latent trait level on an inventory of $P$ polytomous items $j = 1, \dots, P$ scored in ordered categories $y \in \{1, \dots, C\}$. For five-point Likert scales, $C = 5$ and each item has $M = C - 1 = 4$ category boundaries. Under the logistic GRM, the cumulative probability of responding in category $m + 1$ or higher ($m = 1, \dots, M$) is
+\begin{equation}
+    P^*_{jm}(\theta) = \Pr(Y_j \ge m + 1 \mid \theta) = \frac{1}{1 + \exp\!\bigl[-a_j(\theta - b_{jm})\bigr]},
+    \label{eq:grm_cum}
+\end{equation}
+with boundary conditions $P^*_{j0}(\theta) = 1$ and $P^*_{j,M+1}(\theta) = 0$, discrimination $a_j > 0$, and strictly ordered thresholds $b_{j1} < b_{j2} < \dots < b_{jM}$. Category response probabilities follow as $P_{jk}(\theta) = P^*_{j,k-1}(\theta) - P^*_{jk}(\theta)$ for $k = 1, \dots, C$.
+
+Because $\partial P^*_{jm}(\theta) / \partial \theta = a_j P^*_{jm}(\theta)\bigl[1 - P^*_{jm}(\theta)\bigr]$, item $j$ provides Fisher information
+\begin{equation}
+    I_j(\theta) = a_j^2 \sum_{k=1}^{C} \frac{\Bigl[P^*_{j,k-1}(\theta)\bigl(1 - P^*_{j,k-1}(\theta)\bigr) - P^*_{jk}(\theta)\bigl(1 - P^*_{jk}(\theta)\bigr)\Bigr]^2}{P_{jk}(\theta)}.
+    \label{eq:fisher_info}
+\end{equation}
+Discrimination $a_j^2$ scales the height of $I_j(\theta)$, whereas the thresholds $\{b_{jm}\}_{m=1}^M$ govern where along $\theta$ that precision concentrates. Two items sharing $a_j = 2.0$ with mean locations $\bar{b}_j = -1.5$ versus $+1.2$ yield starkly different precision at $\theta = -2.0$ or $\theta = +2.0$. Under local independence, the Test Information Function (TIF) of a selected subset $\mathcal{S} \subseteq \{1, \dots, P\}$ sums item contributions, $I_{\mathcal{S}}(\theta) = \sum_{j \in \mathcal{S}} I_j(\theta)$, with asymptotic conditional standard error $\mathrm{SE}_{\mathcal{S}}(\theta) = I_{\mathcal{S}}(\theta)^{-1/2}$.
+
+\subsection{Why Network Embeddings Miss Item Location}
+
+In AI-GENIE \citep{russell2026aigenie}, candidate items are encoded in an embedding matrix $\mathbf{E} \in \mathbb{R}^{D \times P}$ with dimensions as rows and items as columns. Regularized Gaussian Graphical Models such as \texttt{EBICglasso} or \texttt{TMFG} \citep{massara2016tmfg} in \texttt{EGAnet} \citep{golino2017ega} are then estimated from the $P \times P$ inter-item correlation matrix $\mathbf{R}$. Our in-silico pipeline uses \texttt{TMFG} with \texttt{walktrap} community detection and dimension-resampling \texttt{bootEGA}. Standardized network loadings $\ell_{jc}$ on community $c$ \citep{christensen2020structural} are summarized by each item's dominant magnitude $\ell_j^{\text{emb}} = \max_c |\ell_{jc}|$, computed separately within each inventory or candidate pool without pooling across folds.
+
+Inter-item correlations discard threshold location for three connected reasons. In empirical response matrices $\mathbf{Y} \in \mathbb{R}^{N \times P}$, computing $\mathbf{R}$ standardizes every column to zero mean and unit variance across the $N$ respondents, stripping out mean endorsement (up to floor and ceiling truncation) and with it $\bar{b}_j$. A parallel invariance holds in L2-normalized embedding spaces ($\|\mathbf{e}_j\|_2 = 1$). There, $\bar{b}_j$ does not shift all coordinates of $\mathbf{e}_j$ uniformly; instead, it is reflected in projections onto semantic subspaces encoding behavioral intensity or social desirability in $\mathbb{R}^D$. Because inner products in $\mathbf{R}$ are invariant to global orthogonal rotations of $\mathbb{R}^D$ and capture only pairwise angles between $\mathbf{e}_j$ and $\mathbf{e}_{j'}$, signed position along an intensity or valence axis disappears from $\mathbf{R}$, $\mathrm{wTO}_{ij}$, and $\ell_{jc}$.
+
+Correlation attenuation compounds this blind spot. Up to metric scaling ($D = 1.702$ linking normal-ogive loadings to the $D = 1.0$ logistic metric in \texttt{mirt}; \citealp{samejima1969grm}), factor loadings $\lambda_{jc}$ map monotonically onto discrimination via $a_j \approx D\,\lambda_{jc} / \sqrt{1 - \lambda_{jc}^2}$ in Equation~(\ref{eq:grm_cum}), so $\ell_{jc}$ primarily tracks $a_j$. Items located far from a trait's centroid ($\lvert \bar{b}_j - \mu_c \rvert \gg 0$) exhibit attenuated correlations with moderate items \citep{ferguson1941difficulty,muthen1985likert}. Central items consequently earn larger $\ell_{jc}$ and higher \texttt{bootEGA} stability, biasing network screening against the tails. Greedy redundancy pruning in \texttt{reduce\_redundancy\_uva()} can worsen that loss: for each pair with $\mathrm{wTO}_{ij} \ge 0.20$, the algorithm drops whichever item has greater cumulative overlap across the pool before evaluating trait coverage. When two overlapping items sit in a sparse tail region and a non-redundant neighbor could be dropped instead, greedy pruning locks in weaker tail precision.
+
+\subsection{Module 1: Predicting GRM Parameters From Embeddings, Lexical Cues, and LLM Judges}
+
+To calibrate items in silico before human testing, IRT-GENIE represents each candidate item $j$ with a feature vector $\mathbf{x}_j$ combining semantic embeddings, network centrality, psycholinguistic cues, and optional local LLM ratings. The semantic block consists of L2-normalized sentence embeddings $\mathbf{e}_j \in \mathbb{R}^D$ from an open-weight encoder (\texttt{BAAI/\allowbreak bge-base-en-v1.5}, $D = 768$, or \texttt{all-MiniLM-L6-v2}, $D = 384$; \citealp{reimers2019sbert,xiao2024cpack}), paired with the dominant within-pool embedding EGA loading $\ell^{\text{emb}}_{j} = \max_c |\ell_{jc}|$ (unscaled for pool size and thus conditional on $P$).
+
+Because cosine neighborhoods obscure intensity and polarity, \texttt{extract\_\allowbreak lexical\_\allowbreak intensity\_\allowbreak cues()} appends eight \emph{a priori} psycholinguistic and anchor-projection predictors without outcome-based selection ($9$ non-embedding cues together with $\ell^{\text{emb}}_j$). Four lexicon counts tally high-intensity words ($n = 17$, e.g., \textit{always, constantly, never, extremely, overwhelmed, thrive}), mild qualifiers ($n = 13$, e.g., \textit{sometimes, occasionally, somewhat, slightly, tend}), positive-valence terms ($n = 24$, e.g., \textit{kind, organized, curious, energized}), and negative-valence or distress terms ($n = 21$, e.g., \textit{not, anxious, worry, stressed, dread}), supplemented by log word count and characters per word. Two semantic-axis scores project $\mathbf{e}_j$ onto bipolar anchor differences via $\mathbf{e}_j^\top (\mathbf{e}_{\text{hi}} - \mathbf{e}_{\text{lo}})/\|\mathbf{e}_{\text{hi}} - \mathbf{e}_{\text{lo}}\|_2$, using five intensity pairs (e.g., \textit{``This completely and constantly describes me in every situation''} vs.\ \textit{``This only slightly or occasionally applies to me in mild situations''}) and three desirability-versus-distress pairs. Optionally, $\mathbf{x}_j$ includes temperature-zero JSON ratings from local open-weight LLMs (\texttt{Llama 3.1 8B} and \texttt{Mistral 7B}): expected U.S.\ adult endorsement $\hat{p}_j \in [0.01, 0.99]$, entered as $-\log[\hat{p}_j / (1 - \hat{p}_j)]$ so harder items map to higher $\bar{b}_j$, along with clarity ($1$ to $9$) and extremity ($1$ to $9$).
+
+Predicting raw GRM thresholds directly can violate positivity or monotonicity. We instead predict unconstrained targets,
+\begin{equation}
+    y^{(a)}_j = \log(a_j), \qquad
+    y^{(\bar{b})}_j = \frac{1}{M}\sum_{m=1}^{M} b_{jm}, \qquad
+    y^{(\Delta_m)}_j = \log(b_{j,m+1} - b_{jm}) \quad (m = 1, \dots, M - 1),
+    \label{eq:reparam}
+\end{equation}
+fitting $M + 1$ ridge regressions (\texttt{glmnet}, $\alpha = 0$; \citealp{friedman2010glmnet}) tuned via five-fold cross-validation (\texttt{lambda.min}) with predictors standardized strictly on training-fold moments and training outcomes floored at $a_j \ge 0.10$ and $b_{j,m+1} - b_{jm} \ge 0.05$. Under uniform shrinkage (\texttt{penalty.factor = 1}), the $D = 768$ embedding coordinates carry roughly $85$ times more aggregate prior variance than the $9$ network and lexical cues; \texttt{irtgenie} therefore also implements differential block penalization (\texttt{cue\_\allowbreak cols}, \texttt{cue\_\allowbreak penalty}) and post-hoc within-subscale dispersion restoration (\texttt{subscale\_\allowbreak vec}, \texttt{target\_\allowbreak within\_\allowbreak sd}), evaluated in Studies~2 to 4. Exponentiating and clamping $\hat{a}_j = \exp(\hat{y}^{(a)}_j) \in [0.35, 4.50]$ and $\widehat{\Delta}_{jm} = \exp(\hat{y}^{(\Delta_m)}_j) \in [0.15, 3.00]$ guarantees positive discriminations and strictly ordered thresholds via
+\begin{equation}
+    \hat{b}_{j1} = \hat{y}^{(\bar{b})}_j - \frac{1}{M}\sum_{r=1}^{M-1}(M - r)\,\widehat{\Delta}_{jr}, \qquad
+    \hat{b}_{j,m+1} = \hat{b}_{jm} + \widehat{\Delta}_{jm},
+    \label{eq:reconstruct}
+\end{equation}
+which preserves $\frac{1}{M}\sum_{m=1}^M \hat{b}_{jm} = \hat{y}^{(\bar{b})}_j$ even when extreme spacings are clamped. Valence cues mainly anchor mean locations across traits (Section~4), whereas intensity quantifiers, embeddings, and LLM endorsement logits drive within-trait ordering. Substituting $\hat{a}_j$ and $\hat{\mathbf{b}}_j$ into Equation~(\ref{eq:fisher_info}) yields the predicted information matrix $\widehat{\mathbf{I}} \in \mathbb{R}_{\ge 0}^{P \times Q}$ across quadrature points $\theta_q$ ($q = 1, \dots, Q$; default $[-3.0, +3.0]$ in $\Delta\theta = 0.1$ steps, $Q = 61$).
+
+Unlike discrimination $a_j$, mean location $\bar{b}_j$ is identified only relative to the calibration population and response scale. Predicted locations $\hat{\bar{b}}_j$ inherit our training metric (five-point Likert items in U.S.\ adults); applications to other response formats or populations should recalibrate $\hat{\bar{b}}_j$ against domain-matched anchors or use it solely for relative within-trait ordering.
+
+\subsection{Module 2: Joint Network-Constrained MILP Optimal Assembly}
+
+To replace greedy pruning with globally optimal subset selection, we formulate assembly for each candidate subscale $\mathcal{C}_c$ as a $0$-$1$ mixed-integer linear program \citep{vanderlinden2005optimal} solved via \texttt{Rglpk}:
+\begin{align}
+    \max_{\mathbf{z} \in \{0,1\}^{|\mathcal{C}_c|},\; \eta \ge 0} \quad & \lambda_{\text{maximin}}\,\eta + (1 - \lambda_{\text{maximin}})\sum_{q=1}^{Q} w(\theta_q)\sum_{j \in \mathcal{C}_c} \widehat{I}_j(\theta_q)\,z_j
+    \label{eq:milp_obj} \\
+    \text{subject to} \quad & \sum_{j \in \mathcal{C}_c} z_j = K_c, \label{eq:milp_quota} \\
+    & z_j = 0 \quad \forall j \in \mathcal{C}_c \text{ with } \mathrm{Stability}^{\text{bootEGA}}_j < \tau_{\text{stab}}, \label{eq:milp_stab} \\
+    & z_i + z_j \le 1 \quad \forall i < j \in \mathcal{C}_c \text{ with } \mathrm{wTO}_{ij} \ge \tau_{\text{wTO}}, \label{eq:milp_uva} \\
+    & \sum_{j \in \mathcal{C}_c} \widehat{I}_j(\theta_q)\,z_j - \eta \ge 0 \quad \forall q \in \mathcal{Q}_{\text{act}}. \label{eq:milp_floor}
+\end{align}
+Here $z_j \in \{0, 1\}$ indicates whether item $j \in \mathcal{C}_c$ is selected toward the target length $K_c$ in Equation~(\ref{eq:milp_quota}). The parameter $\lambda_{\text{maximin}}$ trades off the minimax floor $\eta \ge 0$, enforced over active grid points $\mathcal{Q}_{\text{act}} \subseteq \{1, \dots, Q\}$ in Equation~(\ref{eq:milp_floor}), against weighted mean predicted information $\widehat{I}_j(\theta_q)$ over priority region $\mathcal{Q}_w \subseteq \{1, \dots, Q\}$ using normalized weights $w(\theta_q) = \tilde{w}(\theta_q) / \sum_{r=1}^Q \tilde{w}(\theta_r)$. Equation~(\ref{eq:milp_stab}) drops unstable candidates below the bootEGA threshold $\tau_{\text{stab}}$ ($0.75$ by default). Equation~(\ref{eq:milp_uva}) enforces an independent-set constraint across UVA pairs with $\mathrm{wTO}_{ij} \ge \tau_{\text{wTO}}$ ($0.20$ by default), letting the solver retain whichever member of an overlapping pair better complements continuum precision across $\theta$. Solving separately per prompt-intended subscale $\mathcal{C}_c$ guarantees facet quotas; cross-subscale redundancy ($\mathrm{wTO}_{ij}$ for $i \in \mathcal{C}_c, j \in \mathcal{C}_{c'}$) is not constrained directly, though pools can be pre-filtered for semantic facet alignment.
+
+In broadband assembly (\texttt{Broadband Maximin}), both $\mathcal{Q}_w$ and $\mathcal{Q}_{\text{act}}$ span $[-2.0, +2.0]$, with unnormalized weights $\tilde{w}(\theta_q) = 1.0$ inside $\mathcal{Q}_w$ and $0.15$ outside for edge tie-breaking. Our empirical and simulation studies use $\lambda_{\text{maximin}} = 0.75$, whereas the \texttt{irtgenie} package defaults to $\lambda_{\text{maximin}} = 0.70$. For elevated-trait screeners (\texttt{Cutoff-Targeted}), we set $\mathcal{Q}_{\text{act}} = [+1.2, +2.4]$ and $\mathcal{Q}_w = [+1.0, +2.5]$ (reflected to $[-2.4, -1.2]$ and $[-2.5, -1.0]$ for lower-tail screeners), weighting $\mathcal{Q}_w$ at $\tilde{w}(\theta_q) = 1.0$ versus $0.05$ elsewhere.
+
+Two deterministic fallbacks guarantee feasibility in small pools. When fewer than $K_c$ items meet $\mathrm{Stability}^{\text{bootEGA}}_j \ge \tau_{\text{stab}}$, eligibility expands to the top $K_c$ items by stability. When the maximum independent set under Equations~(\ref{eq:milp_quota}) to (\ref{eq:milp_uva}) is smaller than $K_c$, $\tau_{\text{wTO}}$ increments by $0.02$ up to $0.60$ before relaxing Equation~(\ref{eq:milp_uva}), falling back to weighted-information ranking only if the linear solver fails to converge.
+
+\section{Study 1: Empirical Parametric Audit of AI-GENIE (\texorpdfstring{$N = 4{,}979$}{N = 4,979})}
+
+\subsection{Data Hygiene and Analytic Protocol}
+
+We audited the five raw Qualtrics files from the AI-GENIE OSF repository (\url{https://osf.io/zcytb/}; \citealp{russell2026aigenie}): \texttt{Gemma-2} ($K = 28$), \texttt{GPT-3.5} ($K = 31$), \texttt{GPT-4o} ($K = 35$), \texttt{Llama-3} ($K = 30$), and \texttt{Mixtral} ($K = 32$), for $K = 156$ items total. In the published R Markdown validation scripts, \texttt{switch()} expected \texttt{"Strongly disagree"} while the raw Excel exports recorded \texttt{"Strongly Disagree"}, turning $10{,}755$ category-$1$ responses into missing values. AI-GENIE's in-silico selection code was unaffected. Case-insensitive matching (\texttt{tolower(trimws())}) restored categories $1$ to $5$ and yielded $N = 4{,}979$ respondents ($n = 992$ to $1{,}000$ per survey) under the authors' inclusion criteria (consent, full completion, within-person $\mathrm{SD} > 0$, and modal response $< 95\%$).
+
+We fit unidimensional Samejima GRMs to all $25$ subscales ($5$ Big Five traits $\times$ $5$ LLMs) via full-information maximum likelihood in \texttt{mirt} \citep{chalmers2012mirt}, dropping respondents who marked ``Not Applicable'' on every subscale item. Two Mixtral items, \textit{``I listen carefully and attentively when others speak.''} (Agreeableness) and \textit{``I always double-check my work to ensure its accuracy.''} (Conscientiousness), drew zero ``Strongly Disagree'' endorsements across $992$ respondents; Study~1 summarizes their $3$ estimable thresholds ($b_{\text{span}} = b_3 - b_1$). We also re-ran \texttt{EGA} and $500$-draw \texttt{bootEGA} on the repaired $N = 4{,}979$ data with each survey's original community algorithm (\texttt{louvain} for \texttt{GPT-3.5}; \texttt{walktrap} for the other four LLMs).
+
+For comparison, we fit the same GRM to the $25$ Big Five items in \texttt{psych::bfi} ($N = 2{,}794$ analytic respondents completing at least $20$ of $25$ items among $2{,}800$ records; $6$-point Likert scale, $M = 5$ thresholds, reverse-keyed items recoded beforehand).\footnote{Partitioning \texttt{psych::bfi} by keying direction showed that positively keyed items averaged $\bar{b} = -1.224$ ($\mathrm{Mean}\,b_{\min} = -3.20$), whereas reverse-keyed items (after recoding) averaged $\bar{b} = -0.643$ ($\mathrm{Mean}\,b_{\min} = -2.44$). Reverse-keyed items therefore shifted thresholds upward toward the upper tail on socially desirable traits, while the 6-point response format ($M = 5$ vs.\ $M = 4$ boundaries) further widened per-item threshold support relative to 5-point AI-GENIE scales.} Over $\theta \in [-3, +3]$, we computed per-item Fisher information $I(\theta)/K$, conditional $\mathrm{SE}(\theta) = I(\theta)^{-1/2}$, marginal reliability, and the normal-population share $\theta \sim \mathcal{N}(0, 1)$ reaching local reliability $r_{xx}(\theta) = I(\theta)/[I(\theta) + 1] \ge 0.80$ ($I(\theta) \ge 4.0$).
+
+\subsection{Results: Asymmetric Tail Blindness and Structural-Parametric Decoupling}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_tif_tail_blindness.pdf}
+    \caption{Empirical GRM per-item Fisher information curves $I(\theta)/K$ across the Big Five traits for the five AI-GENIE LLM inventories ($N = 4{,}979$ total) versus the human-authored \texttt{psych::bfi} benchmark ($N = 2{,}794$ analytic respondents). Dotted vertical lines mark $\theta = \pm 1.5$. AI-GENIE scales show sharp central peaks on Extraversion and Neuroticism with steep tail drop-offs, and marked upper-tail loss on Agreeableness, Conscientiousness, and Openness.}
+    \label{fig:study1_tif}
+\end{figure}
+
+Table~\ref{tab:study1_traits} and Figure~\ref{fig:study1_tif} summarize the GRM estimates. AI-GENIE inventories averaged higher discrimination ($\bar{a} = 1.78$ to $2.10$) and marginal reliability ($r_{xx} = 0.810$ to $0.862$) than \texttt{Human-BFI} ($\bar{a} = 1.61$, $r_{xx} = 0.781$), reflecting longer subscales ($5.6$ to $7.0$ items vs.\ $5.0$) and uniform keying. Across $\theta$, however, precision showed \emph{asymmetric tail blindness}.
+
+Extraversion and Neuroticism lost lower-tail precision. AI-GENIE Extraversion had the highest discrimination ($\bar{a} = 2.549$) and central location ($\bar{b} = +0.096$; $\mathrm{Mean}\,b_{\min} = -2.114$ vs.\ $-3.357$ in \texttt{Human-BFI}). Per-item information reached $1.889$ over $|\theta| \le 1$, over twice \texttt{Human-BFI} ($0.862$), then fell $68.6\%$ to $0.594$ at $\theta \le -1.5$, below \texttt{Human-BFI} ($0.686$). Neuroticism behaved similarly ($1.605$ at $|\theta| \le 1$ vs.\ $0.659$ at $\theta \le -1.5$, below \texttt{Human-BFI}'s $0.788$; see Footnote~1 on keying and 6-point scaling).
+
+Agreeableness, Conscientiousness, and Openness showed upper-tail compression instead because AI-GENIE generated exclusively positive, socially desirable statements, pulling mean thresholds negative ($\bar{b} = -1.710$, $-1.284$, and $-1.093$). Upper-tail information ($\theta \ge 1.5$) was low for Agreeableness ($\bar{I} = 0.183$) and Openness ($\bar{I} = 0.239$), near \texttt{Human-BFI} ($0.194$, $0.222$), and lower than \texttt{Human-BFI} on Conscientiousness ($0.271$ vs.\ $0.328$). Standardizing length to $5$ items via $\mathrm{SE}_5(\theta) = [5\bar{I}(\theta)]^{-1/2}$ removes length confounds. GPT-4o's raw $93.5\%$ coverage at $I(\theta) \ge 4.0$ ($r_{xx}(\theta) \ge 0.80$, $\mathrm{SE}(\theta) \le 0.50$), aided by $K_c = 7$ to $8$ items on Agreeableness, Conscientiousness, Neuroticism, and Openness, fell to $56.3\%$ at $K_c = 5$ ($\mathrm{SE}_5(+2) = 0.636$), against $44.8\%$ for \texttt{Human-BFI} ($\mathrm{SE}_5(+2) = 0.772$) and $37.9\%$ for Gemma-2. At $K_c = 5$, Gemma-2 covered $0\%$ at $r_{xx} \ge 0.80$ on Agreeableness, Conscientiousness, and Openness, versus $85.6\%$ on Conscientiousness and $58.7\%$ on Openness at $r_{xx} \ge 0.70$.
+
+\begin{table}[t]
+\centering
+\caption{Study 1: Empirical GRM Parameter and Information Summary Across Big Five Traits ($N = 4{,}979$ AI-GENIE vs.\ $N = 2{,}794$ Human BFI)}
+\label{tab:study1_traits}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccccc}
+\toprule
+Trait & Source & Mean $a$ & Mean $\bar{b}$ & Mean $b_{\min}$ & Mean $b_{\max}$ & $\bar{I}_{\text{low}}$ & $\bar{I}_{\text{mid}}$ & $\bar{I}_{\text{high}}$ & $\mathrm{SE}(-2)$ & $\mathrm{SE}(0)$ & $\mathrm{SE}(+2)$ \\
+\midrule
+Agreeableness     & AI-GENIE (5-LLM) & 1.698 & $-1.710$ & $-5.104$ & 0.751 & 0.881 & 0.722 & 0.183 & 0.427 & 0.466 & 0.861 \\
+                  & Human-BFI        & 1.597 & $-1.342$ & $-4.468$ & 0.728 & 0.820 & 0.810 & 0.194 & 0.474 & 0.502 & 0.939 \\
+Conscientiousness & AI-GENIE (5-LLM) & 1.651 & $-1.284$ & $-5.793$ & 0.982 & 0.753 & 0.798 & 0.271 & 0.465 & 0.472 & 0.804 \\
+                  & Human-BFI        & 1.512 & $-0.858$ & $-3.225$ & 1.252 & 0.676 & 0.695 & 0.328 & 0.533 & 0.535 & 0.713 \\
+Extraversion      & AI-GENIE (5-LLM) & 2.549 & $+0.096$ & $-2.114$ & 1.529 & 0.594 & 1.889 & 0.754 & 0.494 & 0.292 & 0.434 \\
+                  & Human-BFI        & 1.647 & $-0.661$ & $-3.357$ & 1.232 & 0.686 & 0.862 & 0.336 & 0.503 & 0.479 & 0.706 \\
+Neuroticism       & AI-GENIE (5-LLM) & 2.343 & $-0.142$ & $-2.325$ & 1.244 & 0.659 & 1.605 & 0.517 & 0.475 & 0.334 & 0.547 \\
+                  & Human-BFI        & 2.091 & $-0.331$ & $-2.517$ & 1.247 & 0.788 & 1.488 & 0.412 & 0.441 & 0.361 & 0.636 \\
+Openness          & AI-GENIE (5-LLM) & 1.539 & $-1.093$ & $-4.388$ & 1.025 & 0.708 & 0.702 & 0.239 & 0.469 & 0.488 & 0.757 \\
+                  & Human-BFI        & 1.227 & $-1.533$ & $-5.595$ & 0.927 & 0.495 & 0.475 & 0.222 & 0.629 & 0.646 & 0.868 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+{\footnotesize \textit{Note.} AI-GENIE entries average across the 5 LLM subscales per trait ($\mathrm{Mean}\,b_{\min}$ averages subscale minima; extreme item-level $b_1$ reached $-8.467$ in Agreeableness and $-7.570$ in Conscientiousness from items with $< 0.2\%$ Category-1 endorsement; for single-subscale \texttt{Human-BFI}, $\mathrm{Mean}\,b_{\min}$ and $\mathrm{Mean}\,b_{\max}$ report the subscale minimum $b_{j1}$ and maximum $b_{j5}$). Length-standardized 5-item $\mathrm{SE}_5(+2)$: AI-GENIE ($0.987$ A, $0.840$ C, $0.479$ E, $0.575$ N, $0.844$ O). $\bar{I}_{\text{low}}$, $\bar{I}_{\text{mid}}$, and $\bar{I}_{\text{high}}$ denote mean per-item Fisher information $I(\theta)/K$ over $\theta \le -1.5$, $|\theta| \le 1.0$, and $\theta \ge 1.5$. Model-level averages (mean $a$, $\bar{b}$, $r_{xx}$, $\ge 0.80$ unstandardized / 5-item coverage): Gemma-2 ($1.955, -0.842, 0.810, 38.4\% / 37.9\%$), GPT-3.5 ($2.102, -0.810, 0.841, 74.6\% / 69.9\%$), GPT-4o ($2.004, -0.623, 0.862, 93.5\% / 56.3\%$), Llama-3 ($1.781, -0.837, 0.823, 74.5\% / 54.5\%$), Mixtral ($1.938, -1.021, 0.839, 90.8\% / 43.0\%$), Human-BFI ($1.615, -0.945, 0.781, 44.8\% / 44.8\%$, 6-point format).}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_structural_parametric_paradox.pdf}
+    \caption{The structural-parametric paradox across all $K = 156$ empirical AI-GENIE items (repaired $N = 4{,}979$ sample). Standardized empirical EGA network loadings strongly predict GRM item discrimination $a_j$ ($r = +0.816$, Panel~A), correlate weakly with mean threshold location $\bar{b}_j$ ($r = +0.311$, Panel~B), and correlate negatively with threshold span $b_{\max} - b_{\min}$ ($r = -0.589$, Panel~C).}
+    \label{fig:study1_paradox}
+\end{figure}
+
+Figure~\ref{fig:study1_paradox} and Table~\ref{tab:study1_corr} test Section~2.2 across all $K = 156$ items. Restoring the $10{,}755$ category-$1$ responses left empirical EGA loadings close to the OSF objects ($r = 0.944$; mean $0.439$ vs.\ $0.431$) but altered \texttt{bootEGA} stabilities ($r = 0.503$; maximum shift $= 0.836$). Across the $N = 4{,}979$ sample, empirical EGA loadings tracked GRM discrimination ($r = 0.816$), correlated weakly with mean location ($r = 0.311$), and correlated \emph{negatively} with threshold span ($r = -0.589$). Before data collection, in-silico \texttt{BAAI/\allowbreak bge-base-en-v1.5} EGA loadings showed the same split against human parameters ($r_a = 0.346$, $r_{\bar{b}} = 0.125$, $r_{\text{span}} = -0.175$). Dropping the two zero-floor Mixtral items ($K = 154$) gave nearly identical estimates for empirical EGA ($r_a = 0.815$, $r_{\bar{b}} = 0.308$, $r_{\text{span}} = -0.601$) and in-silico \texttt{BGE-768} ($r_a = 0.338$, $r_{\bar{b}} = 0.119$, $r_{\text{span}} = -0.182$). In-silico \texttt{BGE-768} \texttt{bootEGA} stability equaled $1.000$ ($\mathrm{SD} = 0$) across all $156$ items because all had cleared AI-GENIE's $\mathrm{stability} \ge 0.75$ filter before Prolific fielding.
+
+\begin{table}[t]
+\centering
+\caption{Study 1: Correlations of Structural Network Metrics with Empirical Human GRM Parameters ($K = 156$ AI-GENIE Items)}
+\label{tab:study1_corr}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Network Predictor & $r$ with GRM $a_j$ & $r$ with Mean $\bar{b}_j$ & $r$ with Span $(b_{\max} - b_{\min})$ \\
+\midrule
+Empirical EGA Network Loading ($N = 4{,}979$) & $+0.816$ & $+0.311$ & $-0.589$ \\
+In-Silico \texttt{BGE-768} EGA Loading    & $+0.346$ & $+0.125$ & $-0.175$ \\
+In-Silico \texttt{MiniLM-384} EGA Loading & $+0.255$ & $+0.053$ & $-0.103$ \\
+Empirical bootEGA Item Stability ($N = 4{,}979$) & $+0.317$ & $+0.159$ & $-0.256$ \\
+In-Silico \texttt{BGE-768} bootEGA Stability & \multicolumn{3}{c}{\textit{Constant ($1.000$ across all $156$ post-AI-GENIE items; $\mathrm{SD} = 0$)}} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+{\footnotesize \textit{Note.} Sensitivity correlations across the $K = 154$ items with complete 5-category boundaries match within $\le 0.038$ ($0.815, +0.308, -0.601$ for Empirical EGA; $0.309, +0.154, -0.294$ for Empirical bootEGA). Span is $b_4 - b_1$ for $154$ items and $b_3 - b_1$ for the two zero-floor Mixtral items.}
+\end{table}
+
+\section{Study 2: Leave-One-LLM-Out In-Silico Calibration and Short-Form Assembly}
+
+\subsection{Design: Strict Out-of-LLM Validation}
+
+Study~2 evaluated text-only GRM calibration (Part~2A) and short-form assembly (Part~2B) across the five Prolific surveys. To prevent same-survey leakage, five-fold Leave-One-LLM-Out Cross-Validation (LOSO-CV) predicted all items from LLM $m$ using ridge models trained solely on the other four LLMs ($\sim 125$ of $K = 156$ items per fold). For the two Mixtral items lacking category-$1$ responses, Study~1 used only their three estimable boundaries ($b_{\text{span}} = b_3 - b_1$), whereas Study~2 aligned those boundaries to $(2|3, 3|4, 4|5)$ and imputed $(1|2)$ from that subscale's pre-split mean $(b_2 - b_1)$ spacing. Because imputation shifted $\bar{b}_j$ by up to $0.85$ logits on those two items and used minor pre-split spacing information during training, all evaluation information curves were scored against un-imputed \texttt{mirt} objects, and a $K = 154$ check dropped both items.
+
+Part~2A compared eight ridge models. M1 used in-silico \texttt{MiniLM-384} and \texttt{BGE-768} EGA loadings alone, while M2 added six lexical extremity, hedging, and valence counts plus two \texttt{BGE} anchor projections ($9$ features, maximum $\mathrm{VIF} = 2.07$). Without embeddings, M2b paired \texttt{BGE} loading with four $T = 0.0$ ratings from local \texttt{Mistral 7B} and \texttt{Llama 3.1 8B} (queried in construct-grouped JSON batches of up to $6$ items with single-item fallback): each judge's negative-logit U.S.\ adult endorsement $-\log[\hat{p}_j / (1 - \hat{p}_j)]$ plus mean extremity and clarity ($5$ features). Among embedding models, M3 combined $384$-dimensional \texttt{all-MiniLM-L6-v2} vectors with the $9$ \texttt{MiniLM} cues (maximum cue $\mathrm{VIF} = 2.24$). M4 paired all $768$ \texttt{BAAI/\allowbreak bge-base-en-v1.5} dimensions with the $9$ cues; two ablations compressed \texttt{BGE-base} to $24$ training-fold singular vectors before ridge regression (M4-SVD24) or rescaled $\hat{\bar{b}}_j$ dispersion to match training-fold threshold variance (M4-VM). Hybrid M5 combined all $768$ \texttt{BGE-768} dimensions, $9$ cues, and $4$ judge features ($781$ features; maximum cue $\mathrm{VIF} = 2.71$ across the $13$ cues).
+
+To separate between-trait valence shifts from within-trait item ordering, we evaluated overall Pearson and Spearman correlations alongside within-trait correlations ($r_{a,\text{within}}$, $r_{\bar{b},\text{within}}$) demeaned by training-fold trait means, and tested lighter $L_2$ cue penalties (M4-BW, M5-BW; \texttt{cue\_\allowbreak penalty} $= 0.08$). For M2b and M5, construct-grouped batching can induce mild relative anchoring, and $T = 0.0$ Ollama builds vary slightly across quantizations. Although \texttt{Llama 3.1 8B} shares lineage with \texttt{Llama-3} in one fold, lineage-free \texttt{Mistral 7B} ratings alone beat the dual-judge score on that held-out \texttt{Llama-3} fold ($r_{\bar{b}} = 0.529$ vs.\ $0.466$).
+
+Part~2B paired held-out M4 LOSO-CV predictions $\widehat{\mathbf{I}}(\theta)$ with in-silico \texttt{BGE-768} UVA and \texttt{bootEGA} diagnostics to keep assembly deterministic without runtime LLM calls, plus a sensitivity check using M5 predictions. For each LLM, we assembled $K_c = 3$ forms ($15$-item BFI-XS equivalents across all $25$ subscales) and $K_c = 4$ forms ($20$-item scales across the $23$ subscales with $P_c \ge 5$, omitting four-item \texttt{GPT-3.5} Conscientiousness and \texttt{Mixtral} Neuroticism). In-silico \texttt{BGE-768} UVA flagged $44$ redundant pairs ($\mathrm{wTO}_{\text{BGE}} \ge 0.20$) across the $25$ subscales.
+
+Six selectors were evaluated against held-out Prolific GRM curves and empirical human $\mathrm{wTO}$ matrices. Random-Within-EGA averaged $50$ random draws per subscale. Standard AI-GENIE applied greedy embedding UVA keeping at least $K_c$ items, filtered via \texttt{bootEGA} at $\tau_{\text{stab}} = 0.75$ (falling back to top-stability items when fewer than $K_c$ passed), and ranked survivors by $\ell_j^{\text{emb}}$. An ablation, MILP-NetLoad (No GRM), maximized $\ell_j^{\text{emb}}$ under the MILP graph and stability constraints to separate optimization from GRM calibration. IRT-GENIE Broadband solved the MILP with $\lambda_{\text{maximin}} = 0.75$ over $[-2, +2]$, while IRT-GENIE Tail-Targeted targeted each trait's weaker tail ($[-2.5, -1.0]$ for Extraversion and Neuroticism; $[+1.0, +2.5]$ for Agreeableness, Conscientiousness, and Openness). Empirical Oracle MILP optimized true human $I_{\text{emp}}(\theta)$ under empirical $\mathrm{wTO}$.
+
+\subsection{Results: Out-of-Sample Calibration and Held-Out Short-Form Performance}
+
+\begin{table}[t]
+\centering
+\caption{Study 2A: Five-Fold Leave-One-LLM-Out Cross-Validation (LOSO-CV) Accuracy ($K = 156$ Items)}
+\label{tab:study2_loso}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+Calibrator Model & $r_a$ & $r_{a,\text{within}}$ & $\mathrm{RMSE}_a$ & $r_{\bar{b}}$ & $r_{\bar{b},\text{within}}$ & $\rho_{\bar{b}}$ & $\mathrm{RMSE}_{\bar{b}}$ & $r_{b_1}$ & $r_{b_4}$ & $\overline{r}_{\text{info}}$ \\
+\midrule
+M1: EGA NetLoad Only                      & 0.303 & 0.193 & 0.732 & $-0.212$ & 0.010 & $-0.165$ & 0.928 & $-0.066$ & $-0.094$ & 0.796 \\
+M2: Lexical + Semantic Axes + NetLoad     & 0.130 & 0.072 & 0.771 & $+0.245$ & 0.024 & $+0.227$ & 0.890 & $+0.250$ & $-0.077$ & 0.824 \\
+M2b: Zero-Shot LLM Judge + NetLoad        & 0.109 & 0.102 & 0.764 & $+0.419$ & 0.157 & $+0.412$ & 0.831 & $+0.260$ & $+0.500$ & 0.821 \\
+M3: \texttt{MiniLM-384} Full Ridge + Cues & \textbf{0.550} & \textbf{0.292} & \textbf{0.645} & $+0.747$ & 0.289 & $+0.788$ & 0.633 & $+0.689$ & $+0.449$ & 0.898 \\
+M4-SVD24: \texttt{BGE-768} (SVD-24) + Cues & 0.481 & 0.205 & 0.679 & $+0.735$ & 0.316 & $+0.780$ & 0.625 & $+0.672$ & $+0.420$ & 0.905 \\
+M4: \texttt{BGE-768} Full Ridge + Cues    & 0.521 & 0.240 & 0.657 & $+0.765$ & 0.367 & $+0.805$ & 0.595 & $+0.689$ & $+0.472$ & 0.917 \\
+M5: Hybrid \texttt{BGE-768} + Cues + LLM Judge & 0.524 & 0.241 & 0.656 & \textbf{+0.778} & \textbf{0.395} & \textbf{+0.818} & \textbf{0.581} & \textbf{+0.692} & \textbf{+0.521} & \textbf{0.921} \\
+M4-VM: \texttt{BGE-768} Full Ridge (Var-Matched) & 0.521 & 0.240 & 0.657 & $+0.732$ & 0.321 & $+0.779$ & 0.645 & $+0.673$ & $+0.436$ & 0.909 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+{\footnotesize \textit{Note.} $r_{a,\text{within}}$ and $r_{\bar{b},\text{within}}$ denote Pearson correlations computed after subtracting the training-fold trait mean. $\overline{r}_{\text{info}}$ denotes mean pointwise Pearson correlation between predicted $\widehat{I}_j(\theta)$ and empirical human $I_j(\theta)$ across $\theta \in [-3, +3]$.}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig3_loso_calibration_accuracy.pdf}
+    \caption{Study 2A five-fold LOSO-CV calibration accuracy using the top-performing Hybrid calibrator (\texttt{BGE-768} full ridge plus lexical cues and zero-temperature \texttt{Llama 3.1}/\texttt{Mistral} psychometric judges, Model~M5, $K = 156$ items). Dashed lines indicate identity ($y = x$).}
+    \label{fig:study2_loso}
+\end{figure}
+
+Table~\ref{tab:study2_loso} and Figure~\ref{fig:study2_loso} report LOSO-CV accuracy. Embedding EGA network loadings alone (M1) failed to recover threshold location ($r_{\bar{b}} = -0.212$, $r_{\bar{b},\text{within}} = 0.010$). Without embeddings, zero-shot LLM judges plus EGA loading (M2b) beat lexical cues on mean and upper-tail thresholds ($r_{\bar{b}} = 0.419$, $r_{b_4} = 0.500$, $r_{\bar{b},\text{within}} = 0.157$), yet both trailed regularized embeddings by a wide margin. Full \texttt{MiniLM-384} ridge (M3) gave the best discrimination accuracy ($r_a = 0.550$, $r_{a,\text{within}} = 0.292$). This asymmetry, with locations recovered more accurately than discriminations, matches \citet{johnson2026predicting}, who found that text-embedding methods reproduced GRM thresholds for social-emotional items far better than discrimination parameters. For location and curve shape, \texttt{BGE-768} ridge with cues (M4) reached $r_{\bar{b}} = 0.765$, $\rho_{\bar{b}} = 0.805$, and $\mathrm{RMSE}_{\bar{b}} = 0.595$, with $r_{\bar{b},\text{within}} = 0.367$ and $\overline{r}_{\text{info}} = 0.917$. Adding local LLM judges in M5 raised $r_{\bar{b}}$ by $+0.013$ to $0.778$ ($\rho_{\bar{b}} = 0.818$, $\mathrm{RMSE}_{\bar{b}} = 0.581$, $r_{\bar{b},\text{within}} = 0.395$) and topped boundary and curve recovery ($r_{b_1} = 0.692$, $r_{b_4} = 0.521$, $\overline{r}_{\text{info}} = 0.921$).
+
+Sensitivity checks supported uniform ridge shrinkage as our default. Dropping the two zero-floor Mixtral items ($K = 154$) moved every metric within $0.024$ of Table~\ref{tab:study2_loso}: M4 gave $r_a = 0.513$, $r_{\bar{b}} = 0.756$ ($\rho_{\bar{b}} = 0.801$, $\mathrm{RMSE}_{\bar{b}} = 0.601$), and $r_{\bar{b},\text{within}} = 0.343$, while M5 gave $r_a = 0.517$, $r_{\bar{b}} = 0.769$ ($\rho_{\bar{b}} = 0.813$, $\mathrm{RMSE}_{\bar{b}} = 0.588$), $r_{\bar{b},\text{within}} = 0.372$, $r_{b_4} = 0.518$, and $\overline{r}_{\text{info}} = 0.920$. Lowering the cue penalty (\texttt{cue\_\allowbreak penalty} $= 0.08$) nudged $r_a$ up ($0.545$ for M4-BW; $0.548$ for M5-BW) and lifted M5-BW $r_{b_4}$ to $0.611$, but forced heavier shrinkage on the $768$ embedding weights. That compressed predicted location spread ($\mathrm{SD}[\hat{\bar{b}}_j] = 0.353$ to $0.354$ vs.\ $0.624$ to $0.629$ under uniform $L_2$) and cut $r_{\bar{b},\text{within}}$ to $0.153$ to $0.207$. Variance matching (M4-VM) also hurt held-out accuracy, so \texttt{irtgenie} uses uniform $L_2$ penalties by default and leaves \texttt{cue\_\allowbreak penalty} optional.
+
+\begin{table}[t]
+\centering
+\caption{Study 2B: Held-Out Prolific Short-Form Assembly Evaluated on Empirical Human Responses}
+\label{tab:study2_assembly}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Form Length & Assembly Method & $\min_{|\theta|\le 2} I_{\text{emp}}$ & $\bar{I}_{\text{def}}$ & $\int I_{\text{emp}} \phi(\theta) d\theta$ & $\max_{|\theta|\le 2}\mathrm{SE}$ & $\mathrm{SE}_{\text{def}}$ & $\max \mathrm{wTO}_{\text{emp}}$ & Pairs $\mathrm{wTO}_{\text{emp}} \ge 0.25$ \\
+\midrule
+\multirow{6}{*}{$K_c = 3$ ($25$ subscales)}
+ & Random-Within-EGA       & 1.19 & 1.94 & 3.23 & 1.017 & 0.819 & 0.196 & 0.254 \\
+ & Standard AI-GENIE       & 1.24 & \textbf{2.05} & 3.48 & \textbf{0.969} & \textbf{0.774} & 0.195 & 0.360 \\
+ & MILP-NetLoad (No GRM)   & 1.22 & 2.03 & 3.44 & 0.976 & 0.782 & 0.187 & \textbf{0.120} \\
+ & IRT-GENIE Broadband     & 1.26 & 2.01 & 3.36 & 0.983 & 0.804 & 0.198 & 0.200 \\
+ & IRT-GENIE Tail-Targeted & \textbf{1.28} & 2.02 & 3.05 & 0.971 & 0.793 & \textbf{0.179} & 0.200 \\
+ & Oracle MILP (Empirical) & 1.47 & 2.21 & 3.61 & 0.892 & 0.741 & 0.184 & 0.000 \\
+\midrule
+\multirow{6}{*}{$K_c = 4$ ($23$ subscales)}
+ & Random-Within-EGA       & 1.62 & 2.60 & 4.32 & 0.854 & 0.696 & 0.230 & 0.427 \\
+ & Standard AI-GENIE       & 1.64 & 2.68 & 4.61 & 0.840 & \textbf{0.678} & 0.252 & 0.565 \\
+ & MILP-NetLoad (No GRM)   & 1.66 & 2.68 & 4.36 & 0.836 & 0.680 & 0.206 & \textbf{0.217} \\
+ & IRT-GENIE Broadband     & 1.68 & \textbf{2.71} & 4.38 & 0.837 & 0.684 & 0.218 & 0.348 \\
+ & IRT-GENIE Tail-Targeted & \textbf{1.73} & 2.63 & 4.05 & \textbf{0.828} & 0.685 & \textbf{0.197} & 0.261 \\
+ & Oracle MILP (Empirical) & 1.85 & 2.77 & 4.53 & 0.783 & 0.653 & 0.200 & 0.087 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+{\footnotesize \textit{Note.} Boldface indicates best performance among non-oracle in-silico methods. $\bar{I}_{\text{def}}$ and $\mathrm{SE}_{\text{def}}$ evaluate the empirically deficient tail ($[-2.5, -1.0]$ for Extraversion/Neuroticism; $[+1.0, +2.5]$ for Agreeableness/Conscientiousness/Openness). Across subscales, between-subscale standard errors span $0.11$ to $0.12$ ($K_c = 3$) and $0.15$ to $0.17$ ($K_c = 4$) for $\min I_{\text{emp}}$, $0.22$ to $0.23$ and $0.27$ to $0.31$ for $\bar{I}_{\text{def}}$, and $0.05$ to $0.11$ and $0.06$ to $0.14$ for $\mathrm{wTO}_{\text{emp}} \ge 0.25$ pairs.}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig4_empirical_shortform_gains.pdf}
+    \caption{Study 2B held-out Prolific short-form evaluation ($K_c = 3$ and $K_c = 4$ items/trait; error bars show $\pm 1$ SE across subscales). Joint MILP selection cuts empirical human redundancy ($\mathrm{wTO} \ge 0.25$), while the narrow range of the pre-pruned unstratified pools bounds absolute minimax gains.}
+    \label{fig:study2_assembly}
+\end{figure}
+
+Table~\ref{tab:study2_assembly} and Figure~\ref{fig:study2_assembly} summarize held-out short-form performance. Joint MILP selection cut empirical local-dependence violations ($\mathrm{wTO}_{\text{emp}} \ge 0.25$) sharply relative to greedy UVA. Mean violations at $K_c = 3$ fell from $0.360$ under Standard AI-GENIE to $0.120$ for \texttt{MILP-NetLoad} and $0.200$ for both IRT-GENIE modes. At $K_c = 4$, \texttt{MILP-NetLoad} ($0.217$) and IRT-GENIE Tail-Targeted ($0.261$, $\max \mathrm{wTO}_{\text{emp}} = 0.197$) had fewer than half the violations of Standard AI-GENIE ($0.565$, $\max \mathrm{wTO}_{\text{emp}} = 0.252$). Comparing \texttt{MILP-NetLoad (No GRM)} with IRT-GENIE separates the two mechanisms: MILP graph constraints cut local dependence, whereas raising the minimax floor ($1.22$ to $1.28$ at $K_c = 3$; $1.66$ to $1.73$ at $K_c = 4$) requires the predicted GRM curves $\widehat{\mathbf{I}}(\theta)$. Only $2$ of $48$ broadband runs ($25$ at $K_c = 3$, $23$ at $K_c = 4$) relaxed $\tau_{\text{wTO}}$ above $0.20$. Substituting M5 for M4 gave nearly identical forms ($K_c = 3$ Tail-Targeted minimax $1.30$ vs.\ $1.28$, with $0.240$ vs.\ $0.200$ violations; $K_c = 4$ identical at $1.73$ and $0.261$), making M4 sufficient without runtime LLM calls.
+
+Standard AI-GENIE edged out IRT-GENIE Tail-Targeted on mean deficient-tail information $\bar{I}_{\text{def}}$ ($2.05$ vs.\ $2.02$ at $K_c = 3$; $2.68$ vs.\ $2.63$ at $K_c = 4$) only by keeping high-loading pairs without enforcing simultaneous pairwise $\mathrm{wTO}_{\text{BGE}}$ limits. Even so, absolute minimax gains over Standard AI-GENIE were modest ($1.24$ to $1.28$ at $K_c = 3$; $1.64$ to $1.73$ at $K_c = 4$), and Empirical Oracle MILP reached only $1.47$ and $1.85$. Because the $156$ Prolific items came from unstratified prompts pre-pruned to $4$ to $8$ items per subscale, item selection alone cannot recover tail precision when tail items are missing from the pool. Study~3 tests that pool bottleneck directly.
+
+\section{Study 3: Monte Carlo Simulation Across Pool Regimes}
+
+\subsection{Simulation Design}
+
+Study~3 evaluates optimal assembly across $R = 100$ Monte Carlo replications per pool regime. Each replication simulates $N = 1{,}000$ respondents ($\boldsymbol{\theta} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_5)$) on a five-factor, 5-category GRM and scores analytical EAP estimates via $\mathrm{RMSE}(\hat{\theta})$ across low ($\theta \le -1.5$), middle ($|\theta| \le 1.0$), and high ($\theta \ge 1.5$) strata.
+
+Each candidate pool contains $P = 100$ items ($20$ per factor). Twelve items per factor are clean single-factor indicators with $a_j \sim \mathrm{Unif}(1.30, 2.50)$ and threshold spacings $\Delta_{jm} \sim \mathrm{Unif}(0.65, 1.05)$. Six items form three locally dependent doublet pairs matching locations $\bar{b}_j$ and thresholds within $\mathcal{N}(0, 0.08^2)$ and $\mathcal{N}(0, 0.06^2)$ while sharing doublet variance that induces $\mathrm{wTO} > 0.25$. The remaining two items have lower discrimination $a_j \sim \mathrm{Unif}(0.85, 1.30)$ and cross-load onto adjacent factor $(f \bmod 5) + 1$. Item embeddings are $D = 512$-dimensional unit vectors $\mathbf{e}_j = \mathbf{v}_j / \|\mathbf{v}_j\|_2$ generated from
+\[
+\mathbf{v}_j = \lambda_{\text{fac}, j}\,\mathbf{u}_{\text{fac}, f} + 0.65\,\mathbf{u}_{\text{dbl}, d(j)}\,\mathbb{I}(\text{doublet}_j) + 0.25\left(\frac{\bar{b}_j}{2.0}\right)\mathbf{u}_{\text{int}} + \boldsymbol{\varepsilon}_j, \quad \boldsymbol{\varepsilon}_j \sim \mathcal{N}(\mathbf{0}, 0.032^2 \mathbf{I}_{512}),
+\]
+where $\{\mathbf{u}_{\text{fac}, f}\}$ form an orthonormal basis $\mathbf{U}_{\text{fac}} \in \mathbb{R}^{512 \times 5}$, $\mathbf{u}_{\text{int}} \perp \mathbf{U}_{\text{fac}}$ ($\|\mathbf{u}_{\text{int}}\|_2 = 1$) defines the semantic intensity axis, $\{\mathbf{u}_{\text{dbl}, d}\}_{d=1}^{15}$ are unit doublet vectors, $\mathbb{I}(\text{doublet}_j)$ marks doublet membership, and $\lambda_{\text{fac}, j} = \mathrm{clip}\bigl(0.45 + \allowbreak 0.16(a_j - 1.3) - \allowbreak 0.08|\bar{b}_j - \mu_f|,\allowbreak\, 0.30,\allowbreak\, 0.85\bigr)$. Cross-loading items replace $\lambda_{\text{fac}, j}\,\mathbf{u}_{\text{fac}, f}$ with $0.42\,\mathbf{u}_{\text{fac}, f} + \allowbreak 0.38\,\mathbf{u}_{\text{fac}, (f \bmod 5) + 1}$.
+
+We crossed two pool location regimes. The Unstratified Skewed pool matched Study~1's desirability skew by drawing $\bar{b}_j \sim \mathcal{N}(\mu_f,\allowbreak 0.42^2)$ around $\boldsymbol{\mu} = (-1.3,\allowbreak -1.0,\allowbreak +0.2,\allowbreak -0.1,\allowbreak -0.9)$, whereas the Continuum-Stratified pool spanned five levels $\{-1.75,\allowbreak -0.90,\allowbreak 0.00,\allowbreak +0.90,\allowbreak +1.75\}$ with $\mathrm{Unif}(-0.25,\allowbreak +0.25)$ jitter, a finer grid than Study~4's three prompt tiers. Stratified embedding EGA loadings correlated negatively with extremity around $\mu_f$ (mean $r(\ell_j^{\text{emb}},\allowbreak |\bar{b}_j - \mu_f|) = -0.426$). Network diagnostics used \texttt{EGA(\allowbreak model = "TMFG")}, \texttt{UVA(\allowbreak cut.off = 0.20)}, and $30$-draw dimension-resampling \texttt{\allowbreak bootEGA}.
+
+Predicted GRM parameters matched Study~2A's aggregate calibration accuracy ($r_a \approx 0.55$, $r_{\bar{b}} \approx 0.76$):
+\[
+\hat{a}_j = \mathrm{clip}\bigl(0.55 a_j + 0.45 \bar{a} + \mathcal{N}(0, 0.34^2),\, 0.5,\, 4.0\bigr), \quad \hat{\bar{b}}_j = 0.74 \bar{b}_j + 0.26 \bar{\mu}_b + \mathcal{N}(0, 0.42^2),
+\]
+with spacings $\widehat{\Delta}_{jm} = \max\bigl(\Delta_{jm} + \mathcal{N}(0, 0.10^2),\, 0.25\bigr)$ centered on $\hat{\bar{b}}_j$. Standard AI-GENIE, IRT-GENIE Broadband, IRT-GENIE High-Cutoff ($\mathcal{Q}_{\text{act}} = [1.2, 2.4]$), and Oracle IRT-GENIE each selected $K_f = 6$ items per factor ($30$ items total) for evaluation on simulated responses.
+
+\subsection{Results: Joint Gains and Trade-Offs Across Pool Regimes}
+
+\begin{table}[t]
+\centering
+\caption{Study 3: Monte Carlo Performance Across Pool Regimes ($R = 100$ Replications, $N = 1{,}000$ Respondents)}
+\label{tab:study3_mc}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+Pool Regime & Selection Method & $\min_{|\theta|\le 2} I(\theta)$ & $\bar{I}_{[1.25, 2.50]}$ & $\bar{b}$ Range & Doublets & Unstable & $\mathrm{RMSE}_{\text{low}}$ & $\mathrm{RMSE}_{\text{mid}}$ & $\mathrm{RMSE}_{\text{high}}$ \\
+\midrule
+\multirow{4}{*}{Unstratified Skewed}
+ & Standard AI-GENIE     & 1.70 (0.20) & 2.46 (0.26) & 0.908 (0.122) & 0.00 & 0.12 (0.33) & \textbf{0.429} (0.021) & \textbf{0.354} (0.009) & 0.633 (0.032) \\
+ & IRT-GENIE Broadband   & \textbf{1.97} (0.19) & 2.79 (0.25) & \textbf{0.994} (0.149) & 0.00 & 0.28 (0.53) & 0.461 (0.024) & 0.357 (0.008) & 0.594 (0.030) \\
+ & IRT-GENIE High-Cutoff & 1.81 (0.21) & \textbf{2.91} (0.27) & 0.957 (0.142) & 0.00 & 0.48 (0.66) & 0.484 (0.024) & 0.365 (0.009) & \textbf{0.593} (0.030) \\
+ & Oracle IRT-GENIE      & 2.43 (0.17) & 2.96 (0.18) & 0.886 (0.140) & 0.00 & 0.03 (0.17) & 0.434 (0.019) & 0.341 (0.007) & 0.561 (0.028) \\
+\midrule
+\multirow{4}{*}{Continuum-Stratified}
+ & Standard AI-GENIE     & 2.65 (0.39) & 3.34 (0.48) & 2.561 (0.305) & 0.00 & 0.47 (0.72) & \textbf{0.473} (0.026) & \textbf{0.358} (0.010) & 0.561 (0.036) \\
+ & IRT-GENIE Broadband   & \textbf{3.38} (0.24) & 4.13 (0.40) & \textbf{3.179} (0.234) & 0.00 & \textbf{0.09} (0.32) & 0.517 (0.027) & 0.361 (0.008) & 0.511 (0.028) \\
+ & IRT-GENIE High-Cutoff & 1.18 (0.29) & \textbf{6.20} (0.43) & 1.780 (0.233) & 0.00 & 0.23 (0.49) & 0.726 (0.053) & 0.388 (0.011) & \textbf{0.442} (0.022) \\
+ & Oracle IRT-GENIE      & 4.27 (0.18) & 4.58 (0.16) & 3.052 (0.246) & 0.00 & 0.00 (0.00) & 0.482 (0.022) & 0.342 (0.008) & 0.482 (0.019) \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+{\footnotesize \textit{Note.} Parentheses report SD across $100$ replications ($\mathrm{SD} = 0.00$ for Doublets in every cell). EGA dimensional recovery across pools: Unstratified $\mathrm{NMI} = 0.919$, $\mathrm{ARI} = 0.906$; Continuum-Stratified $\mathrm{NMI} = 0.907$, $\mathrm{ARI} = 0.889$. Boldface marks best non-oracle result per regime.}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig5_monte_carlo_performance.pdf}
+    \caption{Study 3 Monte Carlo distributions ($R = 100$ replications) across unstratified skewed and continuum-stratified candidate pools. Pairing continuum-stratified generation with IRT-GENIE Broadband nearly doubles minimax information ($1.70 \to 3.38$), whereas IRT-GENIE High-Cutoff achieves $6.20$ mean information in $[1.25, 2.50]$ and cuts upper-tail scoring RMSE from $0.633$ to $0.442$.}
+    \label{fig:study3_mc}
+\end{figure}
+
+As shown in Table~\ref{tab:study3_mc} and Figure~\ref{fig:study3_mc}, Continuum-Stratified pools paired with IRT-GENIE Broadband raised minimax information to $3.38$ ($+98.8\%$ over unstratified and $+27.5\%$ over stratified Standard AI-GENIE) and widened threshold coverage to $3.179$ logits. Middle-trait accuracy stayed intact ($\mathrm{RMSE}_{\text{mid}} = 0.361$ vs.\ $0.358$), upper-tail error fell to $\mathrm{RMSE}_{\text{high}} = 0.511$, and scales averaged zero doublets and $0.09$ cross-loading items.
+
+Neither component achieved broadband coverage on its own. On Unstratified Skewed pools, IRT-GENIE Broadband raised minimax information from $1.70$ to $1.97$ ($+15.9\%$) and lowered $\mathrm{RMSE}_{\text{high}}$ from $0.633$ to $0.594$, yet even Oracle assembly hit a ceiling at $2.43$ without upper-tail candidates. Chasing scarce upper-tail predictions under noisy $\hat{\bar{b}}_j$ also admitted slightly more cross-loading items past $\tau_{\text{stab}} = 0.75$ ($0.28$ Broadband and $0.48$ High-Cutoff vs.\ $0.12$ Standard AI-GENIE). Conversely, applying Standard AI-GENIE to Continuum-Stratified pools yielded only $2.65$ minimax information ($\mathrm{SD} = 0.39$) and raised cross-loading selections to $0.47$ per scale, as extremity attenuation pushed clean extreme items ($\overline{|\bar{b}_j|} = 1.083$) below moderately centered cross-loaders ($\overline{|\bar{b}_j|} = 1.037$) clearing $\tau_{\text{stab}} = 0.75$.
+
+For upper-tail screening ($\theta \in [1.25, 2.50]$), IRT-GENIE High-Cutoff reached $\bar{I}_{[1.25, 2.50]} = 6.20$ ($1.86\times$ stratified and $2.52\times$ unstratified Standard AI-GENIE) and cut $\mathrm{RMSE}_{\text{high}}$ to $0.442$, beating the broadband Oracle ($0.482$). Focusing items in the upper tail traded off broadband minimax information ($1.18$) and lower-tail error ($\mathrm{RMSE}_{\text{low}} = 0.726$).
+
+\textit{Sensitivity to realistic within-trait signal and ridge shrinkage.} An auxiliary Continuum-Stratified simulation ($R = 50$) calibrated predictions to Study~2A's within-trait correlations ($r_{a,\text{within}} \approx 0.25$, $r_{\bar{b},\text{within}} \approx 0.38$) under $70\%$ Ridge shrinkage, testing raw shrunk estimates and SD restoration (\texttt{target\_within\_sd} $= 0.65$). Upper-tail screening gains over Standard AI-GENIE held across specifications: $\bar{I}_{[1.25, 2.50]}$ reached $4.49$ for shrunk Broadband, $4.57$ for SD-restored Broadband, and $4.57$ for High-Cutoff compared with $3.26$ for AI-GENIE, widening $\bar{b}$ range ($3.03$ vs.\ $2.64$) and cutting $\mathrm{RMSE}_{\text{high}}$ from $0.571$ to $0.509$ to $0.515$. Broadband minimax dipped slightly below AI-GENIE ($2.46$ shrunk and $2.37$ SD-restored vs.\ $2.62$; $\mathrm{RMSE}_{\text{low}} = 0.610$ to $0.624$ vs.\ $0.479$): under modest within-trait signal ($\approx 0.38$) and heavy shrinkage, unconstrained MILP favors moderate and upper items without explicit tier-balance constraints.
+
+\section{Study 4: End-to-End Live Open-Weight Generation on the Big Five and AI Anxiety}
+
+\subsection{Live Generation Design: Big Five and Novel Construct Generalization}
+
+Study~4 tested IRT-GENIE on items authored from scratch by a local open-weight LLM (\texttt{Llama 3.1 8B}, temperature $= 0.8$). Alongside the five Big Five traits, we assessed cross-domain generalization on the four-factor Artificial Intelligence Anxiety Scale (AIAS; \citealp{wang2022aias}), a construct absent from Study~1 training.
+
+Two adaptive non-repetition protocols generated $24$ items per subscale ($432$ total: $240$ Big Five, $192$ AI Anxiety). Standard AI-GENIE prompting followed \citet{russell2026aigenie} without difficulty targets. Continuum-Stratified prompting (\texttt{build\_\allowbreak continuum\_\allowbreak stratified\_\allowbreak prompt}) split identical facet descriptors into three $8$-item tiers: \textit{low\_theta} ($\theta \approx -1.5$, everyday behaviors endorsed by $80\%$ to $85\%$ of adults without intense quantifiers), \textit{mid\_theta} ($\theta \approx 0.0$, moderately specific behaviors at roughly $50\%$ endorsement), and \textit{high\_theta} ($\theta \approx +1.5$, rarer manifestations at $15\%$ to $20\%$ endorsement). Descriptors were identical across protocols for the Big Five (Agreeableness: \textit{cooperative, compassionate, trustworthy, humble}; Conscientiousness: \textit{organized, responsible, disciplined, prudent}; Extraversion: \textit{friendly, positive, assertive, energetic}; Neuroticism: \textit{anxious, depressed, insecure, emotional}; Openness: \textit{creative, perceptual, curious, philosophical}) and AIAS (Learning Anxiety: \textit{overwhelmed, inadequacy, intimidated}; Job Replacement: \textit{threatened, replaceable, insecure}; Sociotechnical Blindness: \textit{powerless, overly dependent, surveilled}; AI Configuration: \textit{distrustful, uncertain, vulnerable}).
+
+Items were embedded offline with \texttt{BAAI/\allowbreak bge-base-en-v1.5} and \texttt{all-\allowbreak MiniLM-\allowbreak L6-v2}. Full domain pools ($240$ and $192$ items) underwent \texttt{EGA(model = "TMFG")}, \texttt{UVA(cut.off = 0.20)}, and $100$-draw \texttt{bootEGA} before slicing into $24$-item subscales for MILP assembly ($K_c = 5$ per subscale: $25$-item Big Five and $20$-item AIAS forms, without an automated facet-margin gate). We evaluated calibrator-free embedding and facet-alignment diagnostics, Study~2A Model~M4 (and M4-BW+SD) predicted information curves ($\widehat{I}(\theta)$), and a split-surrogate check scoring \texttt{BGE-768} selections on an unseen \texttt{MiniLM-384} calibrator (Model~M3).
+
+\subsection{Results: Calibrator-Free Extremity Attenuation and Pre-Piloting Information Gains}
+
+Calibrator-free diagnostics replicated extremity attenuation on freshly generated text. Across unpruned Continuum-Stratified pools, mean standardized EGA loadings ($\ell^{\text{emb}}_j$) declined monotonically across \textit{low\_theta}, \textit{mid\_theta}, and \textit{high\_theta} tiers on both the Big Five ($1.53$, $1.52$, $1.14$) and AI Anxiety ($1.59$, $1.45$, $1.29$). Unpruned EGA community recovery was lower under Continuum-Stratified than Standard prompting (Big Five: $\mathrm{NMI}$ $0.465$ vs.\ $0.519$, $\mathrm{ARI}$ $0.298$ vs.\ $0.429$; AI Anxiety: $\mathrm{NMI}$ $0.342$ vs.\ $0.446$, $\mathrm{ARI}$ $0.173$ vs.\ $0.350$), as were zero-shot \texttt{BGE-768} facet-margin pass rates measuring target-over-competing facet cosine similarity (Big Five: $73.3\%$ vs.\ $78.3\%$; AI Anxiety: $59.4\%$ vs.\ $66.7\%$). Text inspection pointed to two causes: \textit{high\_theta} prompts elicited strong affective wording shared across facets, and \texttt{Llama 3.1 8B} at temperature $0.8$ occasionally drifted off facet (e.g., Extraversion \textit{low\_theta} items ``I tend to be open with my thoughts and feelings'' and ``Most days, I feel motivated to do things'').
+
+Selecting $K_c = 5$ items per subscale from the Continuum-Stratified Big Five pool gave IRT-GENIE Broadband higher facet-margin alignment ($76\%$ vs.\ $60\%$) and EGA recovery ($\mathrm{NMI} = 0.427$ Broadband and $0.471$ High-Cutoff vs.\ $0.286$ Standard AI-GENIE; Unstratified Broadband recovered five dimensions at $\mathrm{NMI} = 0.810$, $\mathrm{ARI} = 0.702$). On AI Anxiety, facets merged into one to three clusters post-selection (Stratified $\mathrm{NMI} = 0.435$ Broadband vs.\ $0.543$ Standard AI-GENIE; one cluster under Standard prompting and Stratified High-Cutoff). Because \textit{high\_theta} items carried weaker loadings, Standard AI-GENIE under-selected upper-tier items from Continuum-Stratified pools (Table~\ref{tab:study4_summary}), picking $48\% / 40\% / 12\%$ (\textit{low}/\textit{mid}/\textit{high}) on Big Five versus $28\% / 48\% / 24\%$ for Broadband, and $40\% / 35\% / 25\%$ on AI Anxiety versus $25\% / 45\% / 30\%$ (Broadband) and $15\% / 50\% / 35\%$ (High-Cutoff).
+
+\begin{table}[t]
+\centering
+\caption{Study 4: End-to-End Live \texttt{Llama 3.1} Generation Evaluation ($432$ Candidate Items, $K_c = 5$/Subscale; In-Silico Surrogate Metrics)}
+\label{tab:study4_summary}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcccccc}
+\toprule
+Domain & Prompt Protocol & Selector & $\min_{|\theta|\le 2}\widehat{I}$ & $\bar{I}_{[-2.5,-1.0]}$ & $\bar{I}_{[1.25,2.50]}$ & $\hat{\bar{b}}$ Span & $\max\mathrm{wTO}_{\text{emb}}$ & Tier Mix (L/M/H \%) \\
+\midrule
+\multirow{5}{*}{Big Five ($5 \times 24$)}
+ & Standard AI-GENIE      & Standard AI-GENIE     & 2.05 & 5.06 & 2.47 & 0.875 & 0.097 & -- \\
+ & Standard AI-GENIE      & IRT-GENIE Broadband   & 3.20 & 4.76 & 3.50 & 0.357 & 0.114 & -- \\
+ & Continuum-Stratified   & Standard AI-GENIE     & 2.42 & 4.62 & 2.79 & \textbf{1.045} & 0.120 & 48 / 40 / 12 \\
+ & Continuum-Stratified   & IRT-GENIE Broadband   & \textbf{3.43} & 4.96 & 3.80 & 0.594 & \textbf{0.097} & 28 / 48 / 24 \\
+ & Continuum-Stratified   & IRT-GENIE High-Cutoff & 3.32 & 4.80 & \textbf{3.80} & 0.510 & 0.105 & 28 / 48 / 24 \\
+\midrule
+\multirow{5}{*}{AI Anxiety ($4 \times 24$)}
+ & Standard AI-GENIE      & Standard AI-GENIE     & 2.07 & 5.31 & 2.57 & \textbf{0.714} & \textbf{0.097} & -- \\
+ & Standard AI-GENIE      & IRT-GENIE Broadband   & 2.88 & \textbf{5.91} & 3.54 & 0.303 & 0.141 & -- \\
+ & Continuum-Stratified   & Standard AI-GENIE     & 2.38 & 5.51 & 2.92 & 0.625 & 0.100 & 40 / 35 / 25 \\
+ & Continuum-Stratified   & IRT-GENIE Broadband   & 3.04 & 5.70 & \textbf{3.63} & 0.277 & 0.127 & 25 / 45 / 30 \\
+ & Continuum-Stratified   & IRT-GENIE High-Cutoff & \textbf{3.05} & 5.51 & 3.60 & 0.261 & 0.111 & 15 / 50 / 35 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.3em}
+{\footnotesize \textit{Note.} All conditions yielded $0$ redundant selected pairs ($\mathrm{wTO}_{\text{emb}} \ge 0.20$). Information metrics are in-silico surrogate predictions ($\widehat{I}$) from Study~2A's Model~M4 calibrator without new human responses; AI Anxiety metrics represent unvalidated cross-construct extrapolation subject to Ridge shrinkage. L/M/H denotes prompt-tier composition (\textit{low\_theta}/\textit{mid\_theta}/\textit{high\_theta}) under Continuum-Stratified prompting.}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig6_study4_live_generation.pdf}
+    \caption{Study 4 live \texttt{Llama 3.1} generation across the Big Five and AI Anxiety ($432$ items, $K_c = 5$/subscale). Panels show in-silico predicted Test Information Functions under the M4 surrogate, minimax information floors across protocols, and continuum-stratified tier selection shares.}
+    \label{fig:study4_live}
+\end{figure}
+
+In the M4 surrogate metrics (Table~\ref{tab:study4_summary}, Figure~\ref{fig:study4_live}), most of the predicted minimax jump came from Broadband MILP on unstratified pools (Big Five: $2.05$ to $3.20$; AI Anxiety: $2.07$ to $2.88$), driven by higher predicted $\hat{a}_j$ ($M = 2.07$ vs.\ $1.87$ on Big Five; $2.21$ vs.\ $2.09$ on AI Anxiety) and exclusion of mild thresholds ($\hat{\bar{b}}_j < -0.50$). Continuum-Stratified prompting nudged M4 minimax to $3.43$ and $3.04$ while shifting items out of \textit{low\_theta}. At the same time, $L_2$ ridge shrinkage pulled $\hat{\bar{b}}_j$ toward Study~1's negative grand mean ($M \approx -0.83$), compressing or inverting tier means (Big Five Stratified: $-0.857$ \textit{low\_theta}, $-0.710$ \textit{mid\_theta}, $-0.868$ \textit{high\_theta}; AI Anxiety: $-0.647$, $-0.663$, $-0.600$). With all $\hat{\bar{b}}_j$ well below $[+1.25, +2.50]$, Broadband and High-Cutoff picked nearly identical upper-tail sets ranked by $\hat{a}_j$ ($\bar{I}_{[1.25, 2.50]} = 3.80$ and $28\% / 48\% / 24\%$ mixes on Big Five; $3.63$ vs.\ $3.60$ on AI Anxiety).
+
+Block-weighted M4 (\texttt{cue\_\allowbreak penalty} $= 0.08$) with within-subscale SD restoration (\texttt{target\_\allowbreak within\_\allowbreak sd} $= 0.65$; M4-BW+SD) widened stratified Big Five $\hat{\bar{b}}_j$ spans from $0.510$ to $0.594$ up to $0.756$ to $0.850$, though \texttt{Llama 3.1}'s \textit{mid\_theta} items retained slightly stronger lexical-cue overlap than \textit{high\_theta} ($-0.664$ vs.\ $-1.005$ on Big Five; $-0.753$ vs.\ $-0.756$ on AI Anxiety). To bound single-surrogate optimism (``optimizer's curse'') before human piloting, we scored every \texttt{BGE-768}-selected form on the unseen \texttt{MiniLM-384} calibrator (Model~M3). On Big Five, $\min_{|\theta|\le 2}\widehat{I}_{\text{M3}}$ rose from $2.01$ (Unstratified AI-GENIE) and $2.08$ (Stratified AI-GENIE) to $2.23$ (Unstratified Broadband M4), $2.27$ (Stratified Broadband M4), and $2.29$ (Stratified High-Cutoff M4-BW+SD; $\bar{I}_{\text{M3}, [1.25, 2.50]} = 2.73$ vs.\ $2.47$). On AI Anxiety, $\min_{|\theta|\le 2}\widehat{I}_{\text{M3}}$ rose from $1.88$ and $2.00$ to $2.03$, $2.08$, and $2.10$ ($\bar{I}_{\text{M3}, [1.25, 2.50]} = 2.50$ vs.\ $2.39$). Cross-architecture lift thus sits near $10\%$ to $12\%$, tempering the $47\%$ to $67\%$ single-surrogate M4 lift. Table~\ref{tab:study4_items} lists representative Continuum-Stratified selections under Standard AI-GENIE and IRT-GENIE Broadband (M4) for Extraversion and AI Learning Anxiety, sorted ascending by $\hat{\bar{b}}_j$.
+
+\begin{table}[t]
+\centering
+\caption{Study 4 Example Items: Continuum-Stratified Selections ($K_c = 5$) for Extraversion and AI Learning Anxiety}
+\label{tab:study4_items}
+\scriptsize
+\begin{tabular}{@{}llp{0.52\textwidth}cc@{}}
+\toprule
+Subscale & Selector (Tier) & Live \texttt{Llama 3.1} Item Text & $\hat{a}_j$ & $\hat{\bar{b}}_j$ \\
+\midrule
+\multirow{6}{*}{Extraversion}
+ & AI-GENIE (\textit{low}) & I tend to be open with my thoughts and feelings. & 1.85 & $-1.08$ \\
+ & AI-GENIE (\textit{low}) & I usually enjoy trying new activities with friends. & 1.75 & $-0.63$ \\
+ & AI-GENIE (\textit{mid}) & I tend to initiate plans with my social group. & 2.21 & $+0.16$ \\
+\cmidrule{2-5}
+ & IRT-GENIE (\textit{low}) & I often initiate conversations with strangers. & 1.91 & $-0.15$ \\
+ & IRT-GENIE (\textit{mid}) & I often feel invigorated when interacting with others. & 2.51 & $-0.24$ \\
+ & IRT-GENIE (\textit{high}) & Most days, I feel energized by the prospect of public speaking. & 2.50 & $-0.01$ \\
+\midrule
+\multirow{6}{*}{AI Learning Anx.}
+ & AI-GENIE (\textit{high}) & I'm not confident in my ability to decipher the technical nuances underlying AI system design. & 1.79 & $-0.74$ \\
+ & AI-GENIE (\textit{mid}) & When faced with AI-related decisions, I often feel like I'm just guessing. & 1.93 & $-0.72$ \\
+ & AI-GENIE (\textit{low}) & When working with AI, I often feel overwhelmed by the complexity of the systems. & 1.97 & $-0.54$ \\
+\cmidrule{2-5}
+ & IRT-GENIE (\textit{low}) & I feel a bit intimidated when interacting with AI-powered systems. & 2.27 & $-0.36$ \\
+ & IRT-GENIE (\textit{mid}) & Using AI tools for complex tasks makes me feel like I'm in over my head. & 2.13 & $-0.42$ \\
+ & IRT-GENIE (\textit{high}) & Using AI tools to automate complex tasks can be a source of existential dread for me. & 1.97 & $-0.28$ \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize \textit{Note.} Three representative items (spanning minimum, median, and maximum $\hat{\bar{b}}_j$ or distinct prompt tiers) are shown per $5$-item selection under Continuum-Stratified prompting, ordered ascending by predicted $\hat{\bar{b}}_j$ within each selector (so AI-GENIE's AI Learning Anxiety tiers appear as \textit{high}/\textit{mid}/\textit{low} under Ridge compression).}
+\end{table}
+
+\section{Open-Source Software Implementation: The \texttt{irtgenie} R Package}
+
+The R package \texttt{irtgenie} (v0.1.0) exposes ten functions covering the full workflow. Prompt construction uses \texttt{build\_\allowbreak continuum\_\allowbreak stratified\_\allowbreak prompt}, while \texttt{compute\_\allowbreak vif}, \texttt{compute\_\allowbreak embedding\_\allowbreak network\_\allowbreak features}, and \texttt{extract\_\allowbreak lexical\_\allowbreak intensity\_\allowbreak cues} compute network and psycholinguistic diagnostics. Regularized GRM calibration and Fisher information routines comprise \texttt{fit\_\allowbreak insilico\_\allowbreak irt} (supporting block-weighted penalties via \texttt{cue\_\allowbreak cols} and \texttt{cue\_\allowbreak penalty}), \texttt{predict\_\allowbreak insilico\_\allowbreak irt} (supporting within-subscale dispersion restoration via \texttt{subscale\_\allowbreak vec} and \texttt{target\_\allowbreak within\_\allowbreak sd}), \texttt{grm\_\allowbreak item\_\allowbreak info}, and \texttt{grm\_\allowbreak info\_\allowbreak matrix}. Subscale assembly uses \texttt{irt\_\allowbreak genie\_\allowbreak select\_\allowbreak subscale} and \texttt{aigenie\_\allowbreak baseline\_\allowbreak select\_\allowbreak subscale}.
+
+Unit tests confirmed agreement with \texttt{mirt::iteminfo()} within $< 10^{-12}$, strictly positive discriminations and monotonically ordered thresholds, and exact \texttt{Rglpk} MILP feasibility and optimality across ridge and variance-restoration settings ($20/20$ \texttt{testthat} checks; \texttt{R CMD check} passed with $0$ errors, $0$ warnings, and $0$ notes). \texttt{Rglpk} requires the GNU Linear Programming Kit (\texttt{GLPK}) system library; companion Python scripts handle \texttt{sentence-transformers} embedding extraction and optional Ollama judging. Listing~1 shows an end-to-end pre-piloting call.
+
+\begin{lstlisting}[caption={Executable pre-piloting scale assembly workflow using the \texttt{irtgenie} R package.}]
+library(irtgenie)
+
+# 1. Generate theta-stratified prompts (low, mid, high tiers) for local/API LLM
+prompts <- build_continuum_stratified_prompt(
+  construct_name = "AI Learning Anxiety",
+  attributes = c("overwhelmed", "inadequacy", "intimidated"),
+  items_per_tier = 8L
+)
+
+# 2. Compute in-silico EGA/UVA/bootEGA diagnostics and lexical cues on generated texts
+net  <- compute_embedding_network_features(emb_matrix, uva_cutoff = 0.20, boot_iter = 100L)
+cues <- extract_lexical_intensity_cues(candidate_texts)
+X_candidates <- cbind(t(emb_matrix), as.matrix(cues), net_loading = net$net_loading)
+
+# 3. Calibrate monotonic GRM parameters from training features and predict item info
+cal_fit <- fit_insilico_irt(X_train, a_emp = train$a, b_mat_emp = train_b_mat)
+pred    <- predict_insilico_irt(cal_fit, X_candidates, theta_grid = seq(-3, 3, by = 0.1))
+
+# 4. Solve MILP maximin scale assembly subject to UVA wTO and bootEGA stability
+res <- irt_genie_select_subscale(
+  info_mat = pred$info_mat_hat, target_k = 5L, wto_mat = net$wto_mat,
+  stability_vec = net$stability, theta_grid = seq(-3, 3, by = 0.1),
+  mode = "maximin_broadband", lambda_maximin = 0.75
+)
+\end{lstlisting}
+
+\section{Discussion}
+
+Generative item pipelines reduce early scale-development costs \citep{gotz2023algorithm,russell2026aigenie}, yet structural coherence does not imply continuum precision. Pairwise correlation standardization strips item means and attenuates peripheral items relative to cluster centroids, tying EGA loadings to GRM discrimination ($r = 0.816$) rather than location ($r = 0.311$) or threshold span ($r = -0.589$). Because unprompted LLM pools also cluster near moderate or socially desirable regions, clean factor fit can mask steep tail information loss (see also \citealp{cummins2026looks,russell2026aigenie}).
+
+These results do not imply that LLM-written items are inherently uninformative at the tails. \citet{angelelli2025human} found across small between-subjects samples ($n = 56$, $57$, and $65$ per version) that a closely adapted ChatGPT version of the Body Awareness Questionnaire was slightly more informative than the original at extreme trait levels (total test information $46.3$ vs.\ $42.6$), with the original more precise near the center. Their items, however, were one-to-one rewordings administered without network screening. Our Study~1 tail losses arose in pools that had already passed EGA, UVA, and bootEGA, and they were asymmetric by trait: lower-tail losses on Extraversion and Neuroticism, and upper-tail compression on the three traits whose items were uniformly desirable. Both patterns follow from the mechanisms in Section~2.2, namely correlation attenuation of peripheral items, greedy redundancy pruning, and socially desirable generation, rather than from LLM authorship as such. Study~3 points the same way: once continuum-stratified pools supplied tail candidates, MILP assembly recovered them. The two findings are therefore consistent. LLM generation can produce informative tail items, but correlation-based screening of unstratified pools tends to discard them.
+
+IRT-GENIE addresses both bottlenecks with local open-weight models. Ridge calibration on \texttt{BAAI/\allowbreak bge-base-en-v1.5} embeddings and VIF-screened lexical cues predicts item locations ($r = 0.765$, $\rho = 0.805$) and information shapes ($\overline{r} = 0.917$) without proprietary APIs (cf.\ \citealp{russell2026aigenie}). Deterministic Model~M4 is therefore a practical default at assembly time: adding zero-temperature \texttt{Mistral 7B} and \texttt{Llama 3.1 8B} judges nudged Study~2A out-of-sample correlations ($r = 0.778$, $\rho = 0.818$) without improving held-out Study~2B short forms. Graph-constrained $0$-$1$ MILP cuts empirical local-dependence violations nearly in half compared with greedy sequential UVA pruning, while continuum-stratified prompting supplies the tail candidates missing from unstratified pools that loading-ranked selectors otherwise discard under centroid attenuation. Together they nearly doubled simulated minimax information ($1.70 \to 3.38$) and shifted live \texttt{Llama 3.1} forms toward upper tiers, with unseen \texttt{MiniLM-384} scoring placing cross-architecture lift at $10\%$ to $12\%$ rather than single-surrogate M4's $47\%$ to $67\%$.
+
+\subsection{Limitations and Practical Guidelines}
+
+Predicted thresholds $\hat{\bar{b}}_j$ inherit the latent metric and language of their reference sample (Section~2.3), so non-WEIRD \citep{henrich2010weird} or non-English studies require local anchor data before interpreting absolute locations. Study~1 ($N = 4{,}979$) also used only positively keyed Big Five items; mixed-keyed pools require negation-aware projections, method factors, or mixed-keyed benchmarks such as OpenPsychometrics \texttt{IPIP-50} \citep{wulff2025nhb}.
+
+Regularization trades location spread for stability. Because $L_2$ ridge shrinkage pulls $\hat{\bar{b}}_j$ toward the training mean and compresses tier spacing on new constructs, within-trait rank ordering ($r_{\bar{b},\text{within}} = 0.395$ for M5) is more reliable than raw tail magnitudes even with \texttt{target\_\allowbreak within\_\allowbreak sd} restoration. Auditing MILP selections on an independent embedding architecture helps bound optimizer's curse before fielding items, and prospective human piloting with automated facet-alignment checks remains essential for live Continuum-Stratified pools such as AI Anxiety. Embedding choice matters beyond calibration: \citet{brooks2026reaches} found that AI-GENIE short forms built under different embedding configurations shared a median of only $6$ of $40$ primary items, so the encoder should be reported and audited as part of the measurement design. In-silico GRM calibration and IRT-GENIE assembly remain pre-piloting design aids that complement, rather than replace, empirical IRT calibration, differential item functioning checks, and substantive expert review \citep{boateng2018best,russell2026aigenie}.
+
+\section*{Declarations}
+
+\paragraph{Open Practices Statement.}
+Raw Qualtrics validation data and original cleaning scripts from \citet{russell2026aigenie} are publicly available on the Open Science Framework (\url{https://osf.io/zcytb/}), and the human Big Five benchmark is distributed via \texttt{psych::bfi}. All R package source code (\texttt{irtgenie} v0.1.0), simulation and empirical reproduction scripts, calibration weights, and live-generated candidate item pools will be deposited in an open repository upon publication.
+
+\paragraph{Data and Code Availability.}
+All scripts reproducing Studies~1 to 4 and Figures~1 to 6 alongside the documented \texttt{irtgenie} R package accompany the submission and are available for editorial verification.
+
+\paragraph{Funding.}
+The author received no external financial support for the research, authorship, or publication of this article.
+
+\paragraph{Conflicts of Interest / Competing Interests.}
+The author declares no competing financial or non-financial interests.
+
+\paragraph{Ethics Approval and Consent to Participate.}
+Studies~1 and 2 constitute secondary analyses of publicly available, de-identified datasets (\citealp{russell2026aigenie}; \texttt{psych::bfi}) containing no identifiable private information and are exempt from additional institutional review; Studies~3 and 4 analyze synthetic simulations and locally generated text items with no human participants.
+
+\paragraph{Consent for Publication.}
+Not applicable.
+
+\paragraph{Declaration of Generative AI and AI-Assisted Technologies.}
+Locally hosted open-weight language models (\texttt{Llama 3.1 8B} and \texttt{Mistral 7B} via Ollama) served directly as experimental objects of investigation in Study~2 (zero-shot psychometric judging) and Study~4 (live item pool generation). Generative AI coding and editorial tools assisted with boilerplate code scaffolding and prose refinement; the author independently inspected, mathematically audited, re-executed, and verified all scripts, numerical outputs, statistical claims, and manuscript text and assumes full responsibility for the content of the work.
+
+\bibliography{references}
+
+\end{document}

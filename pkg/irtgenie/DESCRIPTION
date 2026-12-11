@@ -1,0 +1,30 @@
+Package: irtgenie
+Title: Network-Constrained In-Silico Item Response Theory and Optimal Scale Assembly
+Version: 0.1.0
+Authors@R: 
+    person(given = "Fatih", family = "Ozkan", role = c("aut", "cre"),
+           email = "fozkan@uh.edu")
+Description: Bridges network psychometrics (Exploratory Graph Analysis, Unique
+    Variable Analysis, and bootstrap EGA) with Samejima's Graded Response Model
+    (GRM) and mixed-integer linear programming optimal test assembly for
+    generative psychometric scale development. Provides exact GRM Fisher
+    information calculation, regularized monotonic in-silico GRM calibration,
+    continuum-stratified LLM prompt builders, and constrained scale assembly.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 4.1.0)
+Imports:
+    EGAnet,
+    glmnet,
+    Rglpk,
+    stats,
+    utils
+Suggests:
+    testthat (>= 3.0.0),
+    mirt,
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr

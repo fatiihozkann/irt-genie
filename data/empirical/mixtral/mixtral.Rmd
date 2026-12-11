@@ -1,0 +1,197 @@
+---
+title: "Mixtral"
+author: "Alexander P. Christensen"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+def.chunk.hook  <- knitr::knit_hooks$get("chunk")
+# Setup code chunk size function
+chunk_size <- function(size){
+  knitr::knit_hooks$set(chunk = function(x, options) {
+  x <- def.chunk.hook(x, options)
+  paste0("\n \\", size,"\n\n", x, "\n\n \\normalfont")
+})
+}
+```
+
+## Load Packages and Data
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load packages
+library(readxl); library(EGAnet); library(igraph)
+
+# Load data
+data <- as.data.frame(read_excel("./data/mixtral_RAW.xlsx"))
+
+# Obtain item labels
+labels <- data[1, grepl("item", colnames(data))]
+labels <- sub(".*- ", "", labels)
+
+# Remove label row from data
+data <- data[-1,]
+```
+
+## Demographics
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Age
+cat("Age\n")
+data$age <- as.numeric(data$age)
+cat(
+  round(
+    c(
+      mean = mean(data$age, na.rm = TRUE),
+      sd = sd(data$age, na.rm = TRUE),
+      min = min(data$age, na.rm = TRUE),
+      max = max(data$age, na.rm = TRUE)
+    ), 3
+  )
+)
+
+# Race/ethnicity
+cat("\nRace/ethnicity\n")
+
+# Print race
+table(data$race)
+
+# Print race with other
+table(data$race_other)
+
+# Print hispanic
+table(data$hispanic)
+
+# Gender
+cat("\nGender Identity\n")
+table(data$gender)
+
+```
+
+## Data Wrangling and Cleaning
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Only completed
+keep <- data$Finished == "True" & # ensure finished 
+!is.na(data$Q11) & # missing Prolific ID
+data$consent == "I consent to participate in this study" # ensure consent
+
+# Get items
+items <- data[keep, grepl("item", colnames(data))]
+
+# Apply across items
+ordinal <- apply(items, 1:2, function(x){
+
+  switch(
+    x,
+    "Strongly disagree" = 1,
+    "Disagree" = 2,
+    "Neither agree nor disagree" = 3,
+    "Agree" = 4,
+    "Strongly agree" = 5,
+    NA
+  )
+
+})
+
+# Check for straight line responding
+zero_sd <- apply(ordinal, 1, sd, na.rm = TRUE) != 0
+
+# Get max straight line
+max_straight <- apply(ordinal, 1, function(x){
+  max(
+    sum(x == 1, na.rm = TRUE), sum(x == 2, na.rm = TRUE),
+    sum(x == 3, na.rm = TRUE), sum(x == 4, na.rm = TRUE),
+    sum(x == 5, na.rm = TRUE)
+  ) / ncol(items)
+})
+
+# Keep responses with fewer than 95% of the same values
+# Rough equivalence to straight line responding
+keep <- zero_sd & max_straight < 0.95
+
+# Final data
+final <- ordinal[keep,]
+```
+
+## Unique Variable Analysis
+
+```{r, echo = TRUE, eval = FALSE, comment = NA, warning = FALSE, message = FALSE}
+UVA(final, key = labels)
+```
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+chunk_size("tiny")
+
+cat(
+"Variable pairs with wTO > 0.30 (large-to-very large redundancy)
+
+                                 node_i                                                                            node_j  wto
+ I feel energized in social situations. I derive energy from engaging with others and participating in social activities. 0.33
+
+----
+
+Variable pairs with wTO > 0.25 (moderate-to-large redundancy)
+
+                                                                      node_i                                                      node_j   wto
+ I have a difficult time remaining calm and composed when faced with stress. I frequently feel overwhelmed by stress and responsibility. 0.294
+                                      I am outgoing and easily approachable.          I am enthusiastic and outgoing in social settings. 0.281
+                I stick to my routine and complete tasks in a timely manner.          I avoid procrastination and tackle tasks promptly. 0.266
+
+----
+
+Variable pairs with wTO > 0.20 (small-to-moderate redundancy)
+
+                                           node_i                                                                      node_j   wto
+           I feel energized in social situations.                          I am enthusiastic and outgoing in social settings. 0.243
+ I am often irritable and experience mood swings. I have a difficult time remaining calm and composed when faced with stress. 0.235
+ I am often irritable and experience mood swings.                 I frequently feel overwhelmed by stress and responsibility. 0.230"
+)
+```
+
+## Bootstrap Exploratory Graph Analysis
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+chunk_size("normalsize")
+```
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE, fig.height = 6, fig.width = 12, fig.align = "center", fig.pos = "H", dpi = 600}
+# Perform Bootstrap Exploratory Graph Analysis
+boot_mixtral <- bootEGA(
+  final, type = "resampling", seed = 42,
+  # algorithm = "louvain",
+  legend.names = c(
+    "Agreeableness", "Conscientiousness",
+    "Extraversion", "Neuroticism",
+    "Openness to\nExperience"
+  ), node.size = 6, label.size = 4
+)
+
+# Save results
+save(boot_mixtral, file = "./boot_mixtral.RData")
+
+# Print results
+boot_mixtral
+```
+
+Based on TEFI, Louvain gets closer to the theoretical but with worse fit (-39.135) relative to Walktrap (-39.378).
+
+## Normalized Mutual Information
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load in surveys
+survey <- read.csv("./mixtral_big-five.csv")
+
+# Print NMIs
+c(
+  theoretical = compare(
+    as.numeric(factor(survey$characteristic)),
+    boot_mixtral$EGA$wc, method = "nmi"
+  ),
+  ai_genie = compare(
+    as.numeric(factor(survey$empirical)),
+    boot_mixtral$EGA$wc, method = "nmi"
+  )
+)
+```

@@ -1,0 +1,223 @@
+---
+title: "GPT-4o"
+author: "Alexander P. Christensen"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+def.chunk.hook  <- knitr::knit_hooks$get("chunk")
+# Setup code chunk size function
+chunk_size <- function(size){
+  knitr::knit_hooks$set(chunk = function(x, options) {
+  x <- def.chunk.hook(x, options)
+  paste0("\n \\", size,"\n\n", x, "\n\n \\normalfont")
+})
+}
+```
+
+## Load Packages and Data
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load packages
+library(readxl); library(EGAnet); library(igraph)
+
+# Load data
+data <- as.data.frame(read_excel("./data/gpt-4o_RAW.xlsx"))
+
+# Obtain item labels
+labels <- data[1, grepl("item", colnames(data))]
+labels <- sub(".*- ", "", labels)
+
+# Remove label row from data
+data <- data[-1,]
+```
+
+## Demographics
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Age
+cat("Age\n")
+data$age <- as.numeric(data$age)
+cat(
+  round(
+    c(
+      mean = mean(data$age, na.rm = TRUE),
+      sd = sd(data$age, na.rm = TRUE),
+      min = min(data$age, na.rm = TRUE),
+      max = max(data$age, na.rm = TRUE)
+    ), 3
+  )
+)
+
+# Race/ethnicity
+cat("\nRace/ethnicity\n")
+data$race[
+  grepl("black", tolower(data$race_other)) | 
+  grepl("african american", tolower(data$race_other)) |
+  grepl("african amrican", tolower(data$race_other))  |
+  grepl("african america", tolower(data$race_other))  |
+  grepl("africa american", tolower(data$race_other))  |
+  grepl("africanamerican", tolower(data$race_other))  |
+  grepl("afro american", tolower(data$race_other))
+] <- "Black/African American"
+
+data$race_other[
+  grepl("black", tolower(data$race_other)) | 
+  grepl("african american", tolower(data$race_other)) |
+  grepl("african amrican", tolower(data$race_other))  |
+  grepl("african america", tolower(data$race_other))  |
+  grepl("africa american", tolower(data$race_other))  |
+  grepl("africanamerican", tolower(data$race_other))  |
+  grepl("afro american", tolower(data$race_other))
+] <- NA
+
+# Print race
+table(data$race)
+
+# Print race with other
+table(data$race_other)
+
+# Print hispanic
+table(data$hispanic)
+
+# Gender
+cat("\nGender Identity\n")
+table(data$gender)
+
+```
+
+## Data Wrangling and Cleaning
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Only completed
+keep <- data$Finished == "True" & # ensure finished 
+!is.na(data$Q11) & # missing Prolific ID
+data$consent == "I consent to participate in this study" # ensure consent
+
+# Get items
+items <- data[keep, grepl("item", colnames(data))]
+
+# Apply across items
+ordinal <- apply(items, 1:2, function(x){
+
+  switch(
+    x,
+    "Strongly disagree" = 1,
+    "Disagree" = 2,
+    "Neither agree nor disagree" = 3,
+    "Agree" = 4,
+    "Strongly agree" = 5,
+    NA
+  )
+
+})
+
+# Check for straight line responding
+zero_sd <- apply(ordinal, 1, sd, na.rm = TRUE) != 0
+
+# Get max straight line
+max_straight <- apply(ordinal, 1, function(x){
+  max(
+    sum(x == 1, na.rm = TRUE), sum(x == 2, na.rm = TRUE),
+    sum(x == 3, na.rm = TRUE), sum(x == 4, na.rm = TRUE),
+    sum(x == 5, na.rm = TRUE)
+  ) / ncol(items)
+})
+
+# Keep responses with fewer than 95% of the same values
+# Rough equivalence to straight line responding
+keep <- zero_sd & max_straight < 0.95
+
+# Final data
+final <- ordinal[keep,]
+```
+
+## Unique Variable Analysis
+
+```{r, echo = TRUE, eval = FALSE, comment = NA, warning = FALSE, message = FALSE}
+UVA(final, key = labels)
+```
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+chunk_size("tiny")
+
+cat(
+"Variable pairs with wTO > 0.30 (large-to-very large redundancy)
+
+                                       node_i                                            node_j   wto
+ I pay close attention to details in my work. I make sure to double-check my work for accuracy. 0.344
+        I follow a disciplined routine daily.                I make a schedule and stick to it. 0.308
+
+----
+
+Variable pairs with wTO > 0.25 (moderate-to-large redundancy)
+
+                                                         node_i                                   node_j   wto
+ I feel energized when interacting with large groups of people. I have a lot of energy at social events. 0.278
+        I always plan my day in advance to ensure productivity.       I make a schedule and stick to it. 0.277
+
+----
+
+Variable pairs with wTO > 0.20 (small-to-moderate redundancy)
+
+                                                         node_i                                                  node_j   wto
+ I feel energized when interacting with large groups of people.      I feel excited and energized in busy environments. 0.249
+                       I am drawn to philosophical discussions.    I spend a lot of time thinking about abstract ideas. 0.247
+       I find it easy to make new friends at social gatherings.                I have a lot of energy at social events. 0.227
+                          I follow a disciplined routine daily. I always plan my day in advance to ensure productivity. 0.227
+                   I pay close attention to details in my work.                 I strive to complete tasks efficiently. 0.224
+                   I frequently experience sudden mood changes.   I frequently feel sad or down for no specific reason. 0.215
+                                  I am quick to forgive others.    I am kind to people even if they are not kind to me. 0.206
+           I feel empathy towards those who are less fortunate.                    I feel a strong need to help others. 0.202"
+)
+```
+
+## Bootstrap Exploratory Graph Analysis
+
+```{r, echo = FALSE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+chunk_size("normalsize")
+```
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE, fig.height = 6, fig.width = 12, fig.align = "center", fig.pos = "H", dpi = 600}
+# Perform Bootstrap Exploratory Graph Analysis
+boot_gpt4o <- bootEGA(
+  final, type = "resampling", seed = 42,
+  legend.names = c(
+    "Agreeableness", "Conscientiousness",
+    "Extraversion", "Neuroticism",
+    "Openness to\nExperience"
+  ), node.size = 6, label.size = 4
+)
+
+# Save results
+save(boot_gpt4o, file = "./boot_gpt4o.RData")
+
+# Print results
+boot_gpt4o
+```
+
+
+\large
+
+Walktrap and Louvain produces the solution.
+
+## Normalized Mutual Information
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load in surveys
+survey <- read.csv("./gpt-4o_big-five.csv")
+
+# Print NMIs
+c(
+  theoretical = compare(
+    as.numeric(factor(survey$characteristic)),
+    boot_gpt4o$EGA$wc, method = "nmi"
+  ),
+  ai_genie = compare(
+    as.numeric(factor(survey$empirical)),
+    boot_gpt4o$EGA$wc, method = "nmi"
+  )
+)
+```

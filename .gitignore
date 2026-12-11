@@ -1,0 +1,29 @@
+# Python environments & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# R artifacts
+.Rhistory
+.RData
+.Rproj.user/
+*.Rcheck/
+
+# Local skill license notices & OS junk
+.licenses/
+.DS_Store
+*.tmp
+
+# LaTeX intermediate build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/irt_genie_manuscript.pdf
+paper/swarm_drafts/
