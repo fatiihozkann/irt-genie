@@ -53,7 +53,7 @@ p1 <- ggplot(tif_df, aes(x = theta, y = info_per_item, color = model, linetype =
   scale_linewidth_manual(values = c("Human Benchmark (BFI)" = 1.05, "AI-GENIE LLM Scales" = 0.80)) +
   labs(
     title = "Empirical GRM Per-Item Information Across Big Five Traits (N = 4,979 AI-GENIE vs. N = 2,794 Human BFI)",
-    subtitle = "AI-GENIE scales peak sharply near trait centroids but show asymmetric upper- and lower-tail information collapse",
+    subtitle = "AI-GENIE scales peak near the center on Extraversion and Neuroticism, with lower information in the tails",
     x = expression(paste("Latent Trait Continuum (", theta, ")")),
     y = expression(paste("Mean Information per Item  ", I(theta), " / K")),
     color = "Scale Source",
@@ -124,8 +124,8 @@ p2_c <- ggplot(ai_it, aes(x = net_loading, y = b_span, color = trait_label)) +
 p2 <- (p2_a + p2_b + p2_c) +
   plot_layout(guides = "collect") +
   plot_annotation(
-    title = "Structural-Parametric Paradox Across AI-GENIE Empirical Items (K = 156)",
-    subtitle = "Network loadings strongly track item discrimination but miss threshold location and trade off against threshold breadth",
+    title = "Associations Between Empirical EGA Loadings and GRM Item Parameters (K = 156)",
+    subtitle = "Empirical network loadings correlated strongly with discrimination (r = .816), weakly with location (r = .311), and negatively with span (r = -.589)",
     theme = theme(
       legend.position = "bottom",
       legend.direction = "horizontal",
@@ -176,8 +176,8 @@ p3_b <- ggplot(loso_df, aes(x = pred_M5_b_mean, y = emp_b_mean, color = trait_la
 p3 <- (p3_a + p3_b) +
   plot_layout(guides = "collect") +
   plot_annotation(
-    title = "Study 2A: 5-Fold Leave-One-LLM-Out Cross-Validation (Hybrid M5: BGE-768 + Cues + Local LLM Judge, K = 156)",
-    subtitle = "Strict out-of-LLM predictions from text alone recover empirical human GRM discrimination and threshold location",
+    title = "Study 2A: Five-Fold Leave-One-LLM-Out Cross-Validation for Model M5 (K = 156)",
+    subtitle = "Out-of-LLM predictions from text embeddings, lexical cues, and local LLM judges compared with empirical GRM estimates",
     theme = theme(
       legend.position = "bottom",
       legend.direction = "horizontal",
@@ -248,7 +248,7 @@ p4 <- (p4_a + p4_b) +
   plot_layout(guides = "collect") +
   plot_annotation(
     title = "Study 2B: Held-Out Prolific Short-Form Assembly Evaluated on Empirical Human Responses",
-    subtitle = "Joint MILP assembly cuts real-human redundancy nearly in half while unstratified pools cap absolute tail gains",
+    subtitle = "MILP selected fewer item pairs with high overlap in held-out responses",
     theme = theme(
       legend.position = "bottom",
       legend.direction = "horizontal",
@@ -317,7 +317,7 @@ p5 <- (p5_a + p5_b + p5_c) +
   plot_layout(guides = "collect") +
   plot_annotation(
     title = "Study 3: Monte Carlo Evaluation Across Candidate Pool Regimes (R = 100 Replications, N = 1,000)",
-    subtitle = "Continuum-stratified generation paired with IRT-GENIE MILP nearly doubles minimax information and cuts upper-tail RMSE",
+    subtitle = "Minimum information on [-2, +2], high-cutoff information on [1.25, 2.50], and upper-tail EAP RMSE across pool regimes",
     theme = theme(
       legend.position = "bottom",
       legend.direction = "horizontal",
@@ -362,8 +362,8 @@ p6 <- ggplot(s4_tif, aes(x = theta, y = mean_subscale_info, color = label_short,
     "Stratified -> IRT-GENIE High-Cutoff" = 1.05
   )) +
   labs(
-    title = "Study 4: End-to-End Live Llama-3.1 Generation and In-Silico Scale Assembly (K = 5 / Subscale)",
-    subtitle = "In-silico surrogate TIFs (Model M4) without new human data; MILP raises broadband minimax floor (+67.3% Big Five, +46.9% AI Anxiety)",
+    title = "Study 4: Predicted Test Information for Llama 3.1 Candidate Pools (K = 5 / Subscale)",
+    subtitle = "Model M4 predicted test information functions without new human responses (minimax: 2.05 to 3.43 Big Five; 2.07 to 3.04 AI Anxiety)",
     x = expression(paste("Latent Trait Continuum (", theta, ")")),
     y = expression(paste("Predicted Mean Subscale Info  ", hat(I)(theta))),
     color = "Prompt -> Assembly Pipeline",
