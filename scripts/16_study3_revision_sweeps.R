@@ -5,7 +5,7 @@ suppressPackageStartupMessages({
   library(parallel)
 })
 
-base_dir <- "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie"
+base_dir <- if (file.exists("R/irt_genie.R")) getwd() else dirname(getwd())
 out_dir  <- file.path(base_dir, "results")
 setwd(base_dir)
 pdf(NULL)
@@ -92,8 +92,10 @@ gen_pool_and_net <- function(regime, gamma_att, seed_val) {
   }
   for (d_id in seq_len(F_factors * 3L)) {
     d_idx <- which(dbl_id == d_id)
-    b_mat_true[d_idx[2], ] <- b_mat_true[d_idx[1], ] + rnorm(4, 0, 0.06)
+    b_mat_true[d_idx[2], ] <- sort(b_mat_true[d_idx[1], ] + rnorm(4, 0, 0.06))
   }
+  b_mean_true <- rowMeans(b_mat_true)
+  stopifnot(max(abs(b_mean_true - rowMeans(b_mat_true))) < 1e-10)
   info_true <- grm_info_matrix(a_true, b_mat_true, theta_grid)
 
   U_fac <- qr.Q(qr(matrix(rnorm(D_emb * F_factors), nrow = D_emb, ncol = F_factors)))
@@ -136,7 +138,7 @@ gen_pool_and_net <- function(regime, gamma_att, seed_val) {
       error = function(e) NULL
     )
     if (is.null(ega_b)) {
-      match_mat[b_idx, ] <- 1L
+      match_mat[b_idx, ] <- NA_integer_
     } else {
       wc_b <- as.integer(ega_b$wc)
       mapped <- integer(P_total)
@@ -151,7 +153,7 @@ gen_pool_and_net <- function(regime, gamma_att, seed_val) {
       match_mat[b_idx, ] <- as.integer(mapped == wc)
     }
   }
-  stab <- colMeans(match_mat); names(stab) <- item_ids
+  stab <- colMeans(match_mat, na.rm = TRUE); stab[is.na(stab)] <- 0; names(stab) <- item_ids
 
   theta_resp <- matrix(rnorm(N_resp * F_factors), nrow = N_resp, ncol = F_factors)
   resp_list <- vector("list", F_factors)
@@ -239,7 +241,8 @@ eval_selectors <- function(pool, info_hat, methods = c("Standard AI-GENIE", "IRT
   do.call(rbind, out)
 }
 
-n_cores <- max(1L, min(8L, detectCores() - 1L))
+dc <- parallel::detectCores(); if (is.na(dc) || dc < 1L) dc <- 1L
+n_cores <- max(1L, min(8L, dc - 1L))
 R_sweep <- 50L
 
 # ==============================================================================

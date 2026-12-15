@@ -10,7 +10,7 @@ import struct
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-PAPER_DIR = Path("/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie/paper")
+PAPER_DIR = Path(__file__).resolve().parent.parent / "paper"
 FIG_DIR = PAPER_DIR / "figures"
 
 GREEK_MAP = {

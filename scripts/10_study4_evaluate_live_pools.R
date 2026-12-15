@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
   library(Rglpk)
 })
 
-base_dir <- "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie"
+base_dir <- if (file.exists("R/irt_genie.R")) getwd() else dirname(getwd())
 out_dir  <- file.path(base_dir, "results")
 emb_dir  <- file.path(base_dir, "data", "embeddings")
 setwd(base_dir)

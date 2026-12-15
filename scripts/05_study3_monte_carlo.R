@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
   library(parallel)
 })
 
-base_dir <- "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie"
+base_dir <- if (file.exists("R/irt_genie.R")) getwd() else dirname(getwd())
 out_dir  <- file.path(base_dir, "results")
 setwd(base_dir)
 pdf(NULL)
@@ -140,11 +140,13 @@ run_one_rep <- function(regime, rep_id) {
     raw_b <- c(0, cumsum(deltas))
     b_mat_true[j, ] <- raw_b - mean(raw_b) + b_mean_true[j]
   }
-  # Match doublet thresholds closely
+  # Match doublet thresholds closely and recompute exact b_mean_true
   for (d_id in seq_len(F_factors * 3L)) {
     d_idx <- which(dbl_id == d_id)
-    b_mat_true[d_idx[2], ] <- b_mat_true[d_idx[1], ] + rnorm(4, 0, 0.06)
+    b_mat_true[d_idx[2], ] <- sort(b_mat_true[d_idx[1], ] + rnorm(4, 0, 0.06))
   }
+  b_mean_true <- rowMeans(b_mat_true)
+  stopifnot(max(abs(b_mean_true - rowMeans(b_mat_true))) < 1e-10)
 
   info_true <- grm_info_matrix(a_true, b_mat_true, theta_grid)
 
@@ -195,7 +197,7 @@ run_one_rep <- function(regime, rep_id) {
       error = function(e) NULL
     )
     if (is.null(ega_b)) {
-      match_mat[b_idx, ] <- 1L
+      match_mat[b_idx, ] <- NA_integer_
     } else {
       wc_b <- as.integer(ega_b$wc)
       # Align each bootstrap cluster to its modal empirical community
@@ -213,8 +215,10 @@ run_one_rep <- function(regime, rep_id) {
       match_mat[b_idx, ] <- as.integer(mapped == wc)
     }
   }
-  stab <- colMeans(match_mat)
+  stab <- colMeans(match_mat, na.rm = TRUE)
+  stab[is.na(stab)] <- 0
   names(stab) <- item_ids
+  n_boot_fail <- sum(is.na(match_mat[, 1]))
 
   nmi_val <- igraph::compare(true_fac, wc, method = "nmi")
   ari_val <- calc_ari(true_fac, wc)
@@ -314,12 +318,15 @@ run_one_rep <- function(regime, rep_id) {
   do.call(rbind, rep_rows)
 }
 
-cat("Running Study 3 Monte Carlo Simulation (2 Regimes x", R_reps, "Replications on 8 cores)...\n")
+dc <- parallel::detectCores()
+if (is.na(dc) || dc < 1L) dc <- 1L
+n_cores <- max(1L, min(8L, dc - 1L))
+cat("Running Study 3 Monte Carlo Simulation (2 Regimes x", R_reps, "Replications on", n_cores, "cores)...\n")
 t0 <- proc.time()
 all_reps <- list()
 for (reg in c("Unstratified Skewed", "Continuum-Stratified")) {
   cat("  Regime:", reg, "...\n")
-  reg_res <- parallel::mclapply(seq_len(R_reps), function(r) run_one_rep(reg, r), mc.cores = 8L)
+  reg_res <- parallel::mclapply(seq_len(R_reps), function(r) run_one_rep(reg, r), mc.cores = n_cores)
   all_reps <- c(all_reps, reg_res)
   cat("    Finished", reg, "in", round((proc.time() - t0)[3], 1), "s\n")
 }

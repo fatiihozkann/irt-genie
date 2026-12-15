@@ -2,9 +2,9 @@ suppressPackageStartupMessages({
   library(mirt)
 })
 
-base_dir <- "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie"
+base_dir <- if (file.exists("R/irt_genie.R")) getwd() else dirname(getwd())
 out_dir  <- file.path(base_dir, "results")
-art_dir  <- "/Users/fatihozkan/.gemini/antigravity/brain/5c1f7af3-e249-443c-916e-874c2053e3f0"
+art_dir  <- Sys.getenv("IRTGENIE_ARTIFACT_DIR", "")
 
 tif_df   <- read.csv(file.path(out_dir, "irt_tif_curves.csv"), stringsAsFactors = FALSE)
 items_df <- read.csv(file.path(out_dir, "irt_item_parameters.csv"), stringsAsFactors = FALSE)

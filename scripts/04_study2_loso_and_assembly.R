@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
   library(readxl)
 })
 
-base_dir <- "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie"
+base_dir <- if (file.exists("R/irt_genie.R")) getwd() else dirname(getwd())
 emp_dir  <- file.path(base_dir, "data", "empirical")
 emb_dir  <- file.path(base_dir, "data", "embeddings")
 out_dir  <- file.path(base_dir, "results")

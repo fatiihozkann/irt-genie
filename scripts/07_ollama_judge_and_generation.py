@@ -7,7 +7,7 @@ import urllib.request
 import urllib.error
 import pandas as pd
 
-BASE_DIR = "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ITEMS_CSV = os.path.join(BASE_DIR, "data", "all_181_items.csv")
 JUDGE_OUT = os.path.join(BASE_DIR, "data", "embeddings", "ollama_item_judgments.csv")
 STUDY4_OUT = os.path.join(BASE_DIR, "data", "study4_live_generated_items.csv")

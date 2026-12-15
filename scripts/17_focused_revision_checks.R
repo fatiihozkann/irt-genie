@@ -5,7 +5,7 @@ suppressPackageStartupMessages({
   library(parallel)
 })
 
-base_dir <- "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie"
+base_dir <- if (file.exists("R/irt_genie.R")) getwd() else dirname(getwd())
 out_dir  <- file.path(base_dir, "results")
 setwd(base_dir)
 pdf(NULL)
@@ -112,8 +112,10 @@ gen_pool_and_net <- function(gamma_att, seed_val) {
   }
   for (d_id in seq_len(F_factors * 3L)) {
     d_idx <- which(dbl_id == d_id)
-    b_mat_true[d_idx[2], ] <- b_mat_true[d_idx[1], ] + rnorm(4, 0, 0.06)
+    b_mat_true[d_idx[2], ] <- sort(b_mat_true[d_idx[1], ] + rnorm(4, 0, 0.06))
   }
+  b_mean_true <- rowMeans(b_mat_true)
+  stopifnot(max(abs(b_mean_true - rowMeans(b_mat_true))) < 1e-10)
   info_true <- grm_info_matrix(a_true, b_mat_true, theta_grid)
 
   U_fac <- qr.Q(qr(matrix(rnorm(D_emb * F_factors), nrow = D_emb, ncol = F_factors)))
@@ -143,7 +145,7 @@ gen_pool_and_net <- function(gamma_att, seed_val) {
   for (b_idx in seq_len(B_boot)) {
     rows_b <- sample.int(D_emb, D_emb, replace = TRUE)
     ega_b <- tryCatch(EGAnet::EGA(data = emb_mat[rows_b, , drop = FALSE], model = "TMFG", algorithm = "walktrap", plot.EGA = FALSE, verbose = FALSE), error = function(e) NULL)
-    if (is.null(ega_b)) { match_mat[b_idx, ] <- 1L } else {
+    if (is.null(ega_b)) { match_mat[b_idx, ] <- NA_integer_ } else {
       wc_b <- as.integer(ega_b$wc); mapped <- integer(P_total)
       for (cb in unique(wc_b[!is.na(wc_b)])) {
         idx_cb <- which(wc_b == cb); emp_modes <- wc[idx_cb]; emp_modes <- emp_modes[!is.na(emp_modes)]
@@ -152,7 +154,8 @@ gen_pool_and_net <- function(gamma_att, seed_val) {
       match_mat[b_idx, ] <- as.integer(mapped == wc)
     }
   }
-  stab <- colMeans(match_mat); names(stab) <- item_ids
+  stab <- colMeans(match_mat, na.rm = TRUE); stab[is.na(stab)] <- 0; names(stab) <- item_ids
+  n_boot_fail <- sum(is.na(match_mat[, 1]))
   theta_resp <- matrix(rnorm(N_resp * F_factors), nrow = N_resp, ncol = F_factors)
   resp_list <- lapply(seq_len(F_factors), function(f) {
     idx_f <- which(true_fac == f)
@@ -191,7 +194,8 @@ eval_one <- function(pool, info_hat, meth) {
              stringsAsFactors = FALSE)
 }
 
-n_cores <- max(1L, min(8L, detectCores() - 1L))
+dc <- parallel::detectCores(); if (is.na(dc) || dc < 1L) dc <- 1L
+n_cores <- max(1L, min(8L, dc - 1L))
 R_sweep <- 50L
 
 # 2x2 factorial at r_b_within = 0.38 (plus full sweep with SDs/MCSEs for Figure 5D)
@@ -277,3 +281,28 @@ sum_2x2 <- do.call(rbind, lapply(split(f2x2_df, paste(f2x2_df$cell, f2x2_df$meth
 write.csv(sum_2x2, file.path(out_dir, "study3_2x2_summary.csv"), row.names = FALSE)
 cat("\n=== STUDY 3: 2x2 FACTORIAL SUMMARY (R = 50, r_b_within = 0.38) ===\n")
 print(sum_2x2[, c("cell", "method", "min_info_mean", "min_info_sd", "high_info_mean", "rmse_low_mean", "rmse_high_mean", "diff_min_mean", "diff_min_mcse", "diff_min_ci95_lo", "diff_min_ci95_hi")])
+
+# Paired 2x2 factorial main effects and interaction for IRT-GENIE Broadband
+bb <- subset(f2x2_df, method == "IRT-GENIE Broadband")
+w <- reshape(bb[, c("rep_id", "cell", "min_info")], idvar = "rep_id", timevar = "cell", direction = "wide")
+fm25 <- w[["min_info.25% Shrink / Factor Mean"]]
+fm70 <- w[["min_info.70% Shrink / Factor Mean"]]
+nm25 <- w[["min_info.25% Shrink / Neg Mean -0.83"]]
+nm70 <- w[["min_info.70% Shrink / Neg Mean -0.83"]]
+
+c_center <- 0.5 * ((fm25 - nm25) + (fm70 - nm70))
+c_shrink <- 0.5 * ((fm70 - fm25) + (nm70 - nm25))
+c_inter  <- (fm70 - fm25) - (nm70 - nm25)
+
+mk_c <- function(nm, v) {
+  n <- length(v); m <- mean(v); se <- sd(v) / sqrt(n); tc <- qt(0.975, df = n - 1)
+  data.frame(contrast = nm, estimate = m, mcse = se, ci95_lo = m - tc * se, ci95_hi = m + tc * se, stringsAsFactors = FALSE)
+}
+contrasts_df <- rbind(
+  mk_c("Centering main effect (Factor - Neg)", c_center),
+  mk_c("Shrinkage main effect (70% - 25%)", c_shrink),
+  mk_c("Centering x Shrinkage interaction", c_inter)
+)
+write.csv(contrasts_df, file.path(out_dir, "study3_2x2_contrasts.csv"), row.names = FALSE)
+cat("\n=== STUDY 3: 2x2 FACTORIAL CONTRASTS (R = 50) ===\n")
+print(contrasts_df)

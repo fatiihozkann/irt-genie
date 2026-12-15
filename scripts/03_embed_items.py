@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
-BASE_DIR = "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ITEMS_CSV = os.path.join(BASE_DIR, "data", "all_181_items.csv")
 OUT_DIR = os.path.join(BASE_DIR, "data", "embeddings")
 os.makedirs(OUT_DIR, exist_ok=True)

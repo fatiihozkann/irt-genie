@@ -2,7 +2,7 @@ import json
 import os
 import urllib.request
 
-BASE_DIR = "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie/data"
+BASE_DIR = str(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data"))
 EMP_URL = "https://api.osf.io/v2/nodes/zcytb/files/osfstorage/68b12fee8fdb03009a780af0/"
 SIM_URL = "https://api.osf.io/v2/nodes/zcytb/files/osfstorage/68acdd564cf6df5dadbcbcf9/"
 

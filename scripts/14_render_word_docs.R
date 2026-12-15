@@ -5,7 +5,7 @@ suppressPackageStartupMessages({
   library(flextable)
 })
 
-PAPER_DIR <- "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie/paper"
+PAPER_DIR <- file.path(if (dir.exists("paper")) getwd() else dirname(getwd()), "paper")
 
 make_ftext <- function(run, base_size = 11, base_family = "Times New Roman",
                        code_family = "Courier New", force_bold = FALSE,

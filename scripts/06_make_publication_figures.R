@@ -3,10 +3,10 @@ suppressPackageStartupMessages({
   library(patchwork)
 })
 
-base_dir <- "/Users/fatihozkan/.gemini/antigravity/scratch/irt-genie"
+base_dir <- if (file.exists("R/irt_genie.R")) getwd() else dirname(getwd())
 out_dir  <- file.path(base_dir, "results")
 fig_dir  <- file.path(base_dir, "paper", "figures")
-art_dir  <- "/Users/fatihozkan/.gemini/antigravity/brain/5c1f7af3-e249-443c-916e-874c2053e3f0"
+art_dir  <- Sys.getenv("IRTGENIE_ARTIFACT_DIR", "")
 dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 setwd(base_dir)
 
@@ -15,7 +15,7 @@ save_both <- function(plot_obj, name_stem, width, height) {
   png_p <- file.path(fig_dir, paste0(name_stem, ".png"))
   ggsave(pdf_p, plot_obj, width = width, height = height)
   ggsave(png_p, plot_obj, width = width, height = height, dpi = 300)
-  file.copy(png_p, file.path(art_dir, paste0(name_stem, ".png")), overwrite = TRUE)
+  if (nzchar(art_dir) && dir.exists(art_dir)) file.copy(png_p, file.path(art_dir, paste0(name_stem, ".png")), overwrite = TRUE)
   cat("Saved:", name_stem, "\n")
 }
 
