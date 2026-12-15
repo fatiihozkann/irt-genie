@@ -1,0 +1,7 @@
+"model","k_items","n_consented_finished","n_orig_script","n_repaired","delta_n","n_gained","n_lost","gained_fail_zero_sd","gained_fail_modal95","recovered_cat1_final","recovered_cat1_all"
+"Gemma-2",28,1000,992,995,3,3,0,3,0,2203,2203
+"GPT-3.5",31,1000,991,995,4,4,0,4,0,2157,2157
+"GPT-4o",35,999,995,997,2,2,0,2,0,2872,2872
+"Llama-3",30,1001,997,1000,3,3,0,3,0,2031,2031
+"Mixtral",32,998,989,992,3,3,0,3,0,1491,1492
+"Total",156,4998,4964,4979,15,15,0,15,0,10754,10755

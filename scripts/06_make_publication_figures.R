@@ -21,7 +21,7 @@ save_both <- function(plot_obj, name_stem, width, height) {
 
 # Okabe-Ito colorblind-safe palette
 oi_models <- c(
-  "Human-BFI" = "#111111",
+  "IPIP-25"   = "#111111",
   "GPT-4o"    = "#D55E00",
   "Gemma-2"   = "#0072B2",
   "GPT-3.5"   = "#009E73",
@@ -41,18 +41,19 @@ oi_traits <- c(
 # Figure 1: Study 1 Empirical GRM Per-Item Information Across Big Five
 # -------------------------------------------------------------------------
 tif_df <- read.csv(file.path(out_dir, "irt_tif_curves.csv"), stringsAsFactors = FALSE)
+tif_df$model[tif_df$model == "Human-BFI"] <- "IPIP-25"
 tif_df$trait_label <- tools::toTitleCase(tif_df$trait)
-tif_df$is_human <- ifelse(tif_df$model == "Human-BFI", "Human Benchmark (BFI)", "AI-GENIE LLM Scales")
+tif_df$is_human <- ifelse(tif_df$model == "IPIP-25", "IPIP-25 Benchmark", "AI-GENIE LLM Scales")
 
 p1 <- ggplot(tif_df, aes(x = theta, y = info_per_item, color = model, linetype = is_human, linewidth = is_human)) +
   geom_vline(xintercept = c(-1.5, 1.5), linetype = "dotted", color = "grey60") +
   geom_line() +
   facet_wrap(~ trait_label, nrow = 1) +
   scale_color_manual(values = oi_models) +
-  scale_linetype_manual(values = c("Human Benchmark (BFI)" = "dashed", "AI-GENIE LLM Scales" = "solid")) +
-  scale_linewidth_manual(values = c("Human Benchmark (BFI)" = 1.05, "AI-GENIE LLM Scales" = 0.80)) +
+  scale_linetype_manual(values = c("IPIP-25 Benchmark" = "dashed", "AI-GENIE LLM Scales" = "solid")) +
+  scale_linewidth_manual(values = c("IPIP-25 Benchmark" = 1.05, "AI-GENIE LLM Scales" = 0.80)) +
   labs(
-    title = "Empirical GRM Per-Item Information Across Big Five Traits (N = 4,979 AI-GENIE vs. N = 2,794 Human BFI)",
+    title = "Empirical GRM Per-Item Information Across Big Five Traits (N = 4,979 AI-GENIE vs. N = 2,794 IPIP-25)",
     subtitle = "AI-GENIE scales peak near the center on Extraversion and Neuroticism, with lower information in the tails",
     x = expression(paste("Latent Trait Continuum (", theta, ")")),
     y = expression(paste("Mean Information per Item  ", I(theta), " / K")),
@@ -220,7 +221,7 @@ p4_a <- ggplot(asm_plot_df, aes(x = k_label, y = emp_info_min_m2p2, fill = metho
   ) +
   scale_fill_manual(values = meth_cols) +
   labs(
-    title = "A. Minimax Empirical Information on [-2, +2]",
+    title = "A. Maximin Empirical Information on [-2, +2]",
     x = NULL,
     y = expression(paste("Mean ", min[group("|", theta, "|") <= 2], " ", I[emp](theta))),
     fill = "Assembly Method"
@@ -281,7 +282,7 @@ p5_a <- ggplot(mc_df, aes(x = regime, y = min_info_m2p2, fill = method)) +
   geom_boxplot(outlier.size = 0.9, outlier.alpha = 0.5, position = position_dodge(0.8)) +
   scale_fill_manual(values = mc_cols) +
   labs(
-    title = "A. Broadband Minimax Information on [-2, +2]",
+    title = "A. Broadband Maximin Information on [-2, +2]",
     x = "Candidate Pool Regime",
     y = expression(paste(min[group("|", theta, "|") <= 2], " ", I(theta))),
     fill = "Selection Method"
@@ -313,19 +314,75 @@ p5_c <- ggplot(mc_df, aes(x = regime, y = rmse_theta_high, fill = method)) +
   theme_bw(base_size = 10) +
   theme(plot.title = element_text(face = "bold", size = 10.5))
 
-p5 <- (p5_a + p5_b + p5_c) +
-  plot_layout(guides = "collect") +
+# Panel D: 2x2 Shrinkage x Centering Factorial at Empirical Within-Trait Accuracy (r_b,w = 0.38, R = 50) with 95% MCSE bars
+f2x2_df <- read.csv(file.path(out_dir, "study3_2x2_summary.csv"), stringsAsFactors = FALSE)
+f2x2_bb <- subset(f2x2_df, method == "IRT-GENIE Broadband" & cell != "Baseline")
+f2x2_base <- subset(f2x2_df, method == "Standard AI-GENIE")$min_info_mean
+f2x2_bb$shrink_lbl <- ifelse(grepl("^25%", f2x2_bb$cell), "25% Shrinkage", "70% Shrinkage")
+f2x2_bb$center_lbl <- ifelse(grepl("Factor Mean", f2x2_bb$cell), "Factor-Specific Mean", "Negative Grand Mean (-0.83)")
+f2x2_bb$mcse_y <- f2x2_bb$min_info_sd / sqrt(f2x2_bb$R)
+f2x2_bb$ci95_y <- qt(0.975, df = f2x2_bb$R - 1) * f2x2_bb$mcse_y
+
+p5_d <- ggplot(f2x2_bb, aes(x = shrink_lbl, y = min_info_mean, color = center_lbl, group = center_lbl)) +
+  geom_hline(yintercept = f2x2_base, linetype = "dashed", color = "#E69F00", linewidth = 0.9) +
+  annotate("text", x = Inf, y = f2x2_base + 0.04, label = "Standard AI-GENIE (2.65)", hjust = 1.05, size = 3.0, color = "#B57800", fontface = "bold") +
+  geom_line(linewidth = 0.95, position = position_dodge(0.18)) +
+  geom_point(size = 2.6, position = position_dodge(0.18)) +
+  geom_errorbar(
+    aes(ymin = min_info_mean - ci95_y, ymax = min_info_mean + ci95_y),
+    width = 0.12, linewidth = 0.7, position = position_dodge(0.18)
+  ) +
+  scale_color_manual(values = c(
+    "Factor-Specific Mean"        = "#0072B2",
+    "Negative Grand Mean (-0.83)" = "#D55E00"
+  )) +
+  labs(
+    title = expression(paste("D. 2x2 Shrinkage x Centering Factorial (", r[bar(b) * ",within"], " = 0.38; 95% MC CI)")),
+    x = "Ridge Shrinkage Level",
+    y = expression(paste(min[group("|", theta, "|") <= 2], " ", I(theta))),
+    color = "Centering Target"
+  ) +
+  theme_bw(base_size = 9.5) +
+  theme(
+    plot.title = element_text(face = "bold", size = 10.0),
+    legend.position = "bottom"
+  )
+
+att_df <- read.csv(file.path(out_dir, "study3_attenuation_sweep.csv"), stringsAsFactors = FALSE)
+att_sub <- subset(att_df, method %in% c("Standard AI-GENIE", "IRT-GENIE Broadband", "Oracle IRT-GENIE"))
+att_sub$method <- factor(att_sub$method, levels = c("Standard AI-GENIE", "IRT-GENIE Broadband", "Oracle IRT-GENIE"))
+
+p5_e <- ggplot(att_sub, aes(x = gamma_att, y = min_info, color = method)) +
+  geom_line(linewidth = 1.0) +
+  geom_point(size = 2.2) +
+  scale_color_manual(values = mc_cols[c("Standard AI-GENIE", "IRT-GENIE Broadband", "Oracle IRT-GENIE")]) +
+  scale_x_continuous(breaks = c(0.00, 0.04, 0.08, 0.12)) +
+  labs(
+    title = "E. Extremity Attenuation Sweep (Stratified Pool, R = 50)",
+    x = expression(paste("Extremity Attenuation Coefficient (", gamma[att], ")")),
+    y = expression(paste(min[group("|", theta, "|") <= 2], " ", I(theta))),
+    color = NULL
+  ) +
+  theme_bw(base_size = 9.5) +
+  theme(
+    plot.title = element_text(face = "bold", size = 10.0),
+    legend.position = "bottom"
+  )
+
+p5_top <- (p5_a + p5_b + p5_c) + plot_layout(guides = "collect") &
+  theme(legend.position = "bottom") & guides(fill = guide_legend(nrow = 1))
+p5_bot <- (p5_d + p5_e)
+p5 <- (p5_top / p5_bot) +
+  plot_layout(heights = c(1.05, 1.0)) +
   plot_annotation(
-    title = "Study 3: Monte Carlo Evaluation Across Candidate Pool Regimes (R = 100 Replications, N = 1,000)",
-    subtitle = "Minimum information on [-2, +2], high-cutoff information on [1.25, 2.50], and upper-tail EAP RMSE across pool regimes",
+    title = "Study 3: Monte Carlo Evaluation Across Pool Regimes, Shrinkage x Centering, and Extremity Attenuation",
+    subtitle = "Top (R = 100): Pool regimes under primary calibration. Bottom (R = 50, stratified): 2x2 shrinkage x centering factorial (95% MC CIs) and attenuation sweep.",
     theme = theme(
-      legend.position = "bottom",
-      legend.direction = "horizontal",
       plot.title = element_text(face = "bold", size = 11.5),
-      plot.subtitle = element_text(size = 9.2, color = "grey25")
+      plot.subtitle = element_text(size = 9.0, color = "grey25")
     )
-  ) & guides(fill = guide_legend(nrow = 1))
-save_both(p5, "fig5_monte_carlo_performance", width = 13.0, height = 4.3)
+  )
+save_both(p5, "fig5_monte_carlo_performance", width = 13.0, height = 7.8)
 
 # -------------------------------------------------------------------------
 # Figure 6: Study 4 Live Ollama Generation & Assembly (Big Five & AI Anxiety)
@@ -363,7 +420,7 @@ p6 <- ggplot(s4_tif, aes(x = theta, y = mean_subscale_info, color = label_short,
   )) +
   labs(
     title = "Study 4: Predicted Test Information for Llama 3.1 Candidate Pools (K = 5 / Subscale)",
-    subtitle = "Model M4 predicted test information functions without new human responses (minimax: 2.05 to 3.43 Big Five; 2.07 to 3.04 AI Anxiety)",
+    subtitle = "Model M4 predicted test information functions without new human responses (maximin: 2.05 to 3.43 Big Five; 2.07 to 3.05 AI Anxiety)",
     x = expression(paste("Latent Trait Continuum (", theta, ")")),
     y = expression(paste("Predicted Mean Subscale Info  ", hat(I)(theta))),
     color = "Prompt -> Assembly Pipeline",
