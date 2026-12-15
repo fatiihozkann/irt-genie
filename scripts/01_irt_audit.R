@@ -56,7 +56,10 @@ all_item_rows <- list()
 all_trait_rows <- list()
 tif_rows <- list()
 
-fit_trait_grm <- function(mat, model_name, trait_name, item_texts, net_load_vec = NULL, stab_vec = NULL, max_cat = 5) {
+fit_trait_grm <- function(mat, model_name, trait_name, item_texts,
+                          net_load_vec = NULL, stab_vec = NULL,
+                          net_load_osf_vec = NULL, stab_osf_vec = NULL,
+                          max_cat = 5) {
   mod <- mirt(mat, 1, itemtype = "graded", verbose = FALSE, technical = list(NCYCLES = 2000))
   cf <- coef(mod, IRTpars = TRUE, simplify = TRUE)$items
   a_vec <- cf[, "a"]
@@ -122,6 +125,8 @@ fit_trait_grm <- function(mat, model_name, trait_name, item_texts, net_load_vec 
       b_span = max(bj, na.rm = TRUE) - min(bj, na.rm = TRUE),
       net_loading = if (!is.null(net_load_vec)) net_load_vec[j] else NA_real_,
       boot_stability = if (!is.null(stab_vec)) stab_vec[j] else NA_real_,
+      net_loading_osf = if (!is.null(net_load_osf_vec)) net_load_osf_vec[j] else NA_real_,
+      boot_stability_osf = if (!is.null(stab_osf_vec)) stab_osf_vec[j] else NA_real_,
       stringsAsFactors = FALSE
     )
   }
@@ -137,21 +142,41 @@ for (cfg in models_cfg) {
   survey <- read.csv(csv_path, stringsAsFactors = FALSE)
   cat("  Cleaned N =", nrow(df_clean), "| Items =", ncol(df_clean), "\n")
 
-  # Load bootEGA object to extract empirical network loadings & item stabilities
+  # 1. Preserve original OSF bootEGA network loadings & item stabilities
   env <- new.env()
   load(rdata_path, envir = env)
-  boot_obj <- env[[ls(env)[1]]]
-  nl_obj <- tryCatch(net.loads(boot_obj$EGA)$std, error = function(e) NULL)
-  dom_nl <- rep(NA_real_, ncol(df_clean))
-  if (!is.null(nl_obj)) {
-    nl_mat <- as.matrix(nl_obj)
-    nl_mat <- nl_mat[colnames(df_clean), , drop = FALSE]
-    dom_nl <- apply(abs(nl_mat), 1, max, na.rm = TRUE)
+  boot_obj_osf <- env[[ls(env)[1]]]
+  nl_osf_obj <- tryCatch(net.loads(boot_obj_osf$EGA)$std, error = function(e) NULL)
+  dom_nl_osf <- rep(NA_real_, ncol(df_clean))
+  if (!is.null(nl_osf_obj)) {
+    nl_osf_mat <- as.matrix(nl_osf_obj)
+    nl_osf_mat <- nl_osf_mat[colnames(df_clean), , drop = FALSE]
+    dom_nl_osf <- apply(abs(nl_osf_mat), 1, max, na.rm = TRUE)
   }
-  stab_vec <- tryCatch({
-    st <- boot_obj$stability$item.stability$item.stability$empirical.dimensions
+  stab_osf_vec <- tryCatch({
+    st <- boot_obj_osf$stability$item.stability$item.stability$empirical.dimensions
     as.numeric(st[colnames(df_clean)])
   }, error = function(e) rep(NA_real_, ncol(df_clean)))
+
+  # 2. Recompute empirical EGA and 500-bootstrap bootEGA on the repaired N = 4,979 sample
+  alg_m <- if (cfg$name == "GPT-3.5") "louvain" else "walktrap"
+  set.seed(42L)
+  boot_rep <- EGAnet::bootEGA(
+    data = df_clean,
+    algorithm = alg_m,
+    iter = 500,
+    type = "resampling",
+    ncores = 1,
+    plot.typicalStructure = FALSE,
+    verbose = FALSE,
+    seed = 42
+  )
+  nl_rep_mat <- as.matrix(EGAnet::net.loads(boot_rep$EGA)$std)
+  nl_rep_mat <- nl_rep_mat[colnames(df_clean), , drop = FALSE]
+  dom_nl <- apply(abs(nl_rep_mat), 1, max, na.rm = TRUE)
+  st_rep_raw <- boot_rep$stability$item.stability$item.stability$empirical.dimensions
+  stab_vec <- as.numeric(st_rep_raw[colnames(df_clean)])
+  stopifnot(length(stab_vec) == ncol(df_clean), all(is.finite(stab_vec)))
 
   for (tr in c("agreeableness", "conscientiousness", "extraversion", "neuroticism", "openness")) {
     idx <- which(tolower(survey$characteristic) == tr)
@@ -163,6 +188,8 @@ for (cfg in models_cfg) {
       item_texts = survey$item_content[idx],
       net_load_vec = dom_nl[idx],
       stab_vec = stab_vec[idx],
+      net_load_osf_vec = dom_nl_osf[idx],
+      stab_osf_vec = stab_osf_vec[idx],
       max_cat = 5
     )
   }
@@ -209,6 +236,17 @@ tif_df    <- do.call(rbind, tif_rows)
 write.csv(items_df,  file.path(out_dir, "irt_item_parameters.csv"), row.names = FALSE)
 write.csv(traits_df, file.path(out_dir, "irt_trait_summary.csv"),   row.names = FALSE)
 write.csv(tif_df,    file.path(out_dir, "irt_tif_curves.csv"),      row.names = FALSE)
+
+ai_only_chk <- subset(items_df, model != "Human-BFI")
+osf_vs_rep <- data.frame(
+  cor_netload_osf_vs_repaired = cor(ai_only_chk$net_loading_osf, ai_only_chk$net_loading, use = "complete.obs"),
+  max_abs_diff_netload = max(abs(ai_only_chk$net_loading_osf - ai_only_chk$net_loading), na.rm = TRUE),
+  cor_stab_osf_vs_repaired = cor(ai_only_chk$boot_stability_osf, ai_only_chk$boot_stability, use = "complete.obs"),
+  max_abs_diff_stab = max(abs(ai_only_chk$boot_stability_osf - ai_only_chk$boot_stability), na.rm = TRUE),
+  mean_netload_osf = mean(ai_only_chk$net_loading_osf, na.rm = TRUE),
+  mean_netload_rep = mean(ai_only_chk$net_loading, na.rm = TRUE)
+)
+write.csv(osf_vs_rep, file.path(out_dir, "study1_repaired_vs_osf_ega_check.csv"), row.names = FALSE)
 
 cat("\n=== GRAND SUMMARY BY MODEL (ACROSS BIG FIVE) ===\n")
 agg <- aggregate(

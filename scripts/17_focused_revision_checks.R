@@ -163,7 +163,7 @@ gen_pool_and_net <- function(gamma_att, seed_val) {
   })
   list(true_fac = true_fac, role = role, dbl_id = dbl_id, a_true = a_true, b_mean_true = b_mean_true,
        b_mat_true = b_mat_true, info_true = info_true, emb_mat = emb_mat, nl = nl, wto_mat = wto_mat,
-       stab = stab, theta_resp = theta_resp, resp_list = resp_list)
+       stab = stab, n_boot_fail = n_boot_fail, theta_resp = theta_resp, resp_list = resp_list)
 }
 
 eval_one <- function(pool, info_hat, meth) {
@@ -191,6 +191,7 @@ eval_one <- function(pool, info_hat, meth) {
   }
   data.frame(method = meth, min_info = mean(min_info_v), high_info = mean(hi_info_v), b_range = mean(b_span_v),
              unstable = sum(unstab_v), rmse_low = mean(rmse_low_v), rmse_mid = mean(rmse_mid_v), rmse_high = mean(rmse_high_v),
+             n_boot_fail = pool$n_boot_fail,
              stringsAsFactors = FALSE)
 }
 

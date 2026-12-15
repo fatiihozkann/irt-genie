@@ -234,6 +234,18 @@ run_one_rep <- function(regime, rep_id) {
   }
   info_hat <- grm_info_matrix(a_hat, b_mat_hat, theta_grid)
 
+  # Realized calibration correlations directly from primary simulation draws
+  a_tr_w <- a_true - ave(a_true, true_fac)
+  a_ht_w <- a_hat  - ave(a_hat,  true_fac)
+  b_tr_w <- b_mean_true - ave(b_mean_true, true_fac)
+  b_ht_w <- b_mean_hat  - ave(b_mean_hat,  true_fac)
+  realized_r_a        <- cor(a_true, a_hat)
+  realized_r_a_within <- cor(a_tr_w, a_ht_w)
+  realized_r_b        <- cor(b_mean_true, b_mean_hat)
+  realized_r_b_within <- cor(b_tr_w, b_ht_w)
+  realized_sd_b_true  <- sd(b_mean_true)
+  realized_sd_b_hat   <- sd(b_mean_hat)
+
   # Simulate N = 1,000 human respondents per replication (independent factor scores N(0,1))
   theta_resp <- matrix(rnorm(N_resp * F_factors), nrow = N_resp, ncol = F_factors)
 
@@ -312,6 +324,13 @@ run_one_rep <- function(regime, rep_id) {
       rmse_theta_low = mean(rmse_low_v),
       rmse_theta_mid = mean(rmse_mid_v),
       rmse_theta_high = mean(rmse_high_v),
+      n_boot_fail = n_boot_fail,
+      r_a = realized_r_a,
+      r_a_within = realized_r_a_within,
+      r_b = realized_r_b,
+      r_b_within = realized_r_b_within,
+      sd_b_true = realized_sd_b_true,
+      sd_b_hat = realized_sd_b_hat,
       stringsAsFactors = FALSE
     )
   }
@@ -333,6 +352,15 @@ for (reg in c("Unstratified Skewed", "Continuum-Stratified")) {
 
 mc_df <- do.call(rbind, all_reps)
 write.csv(mc_df, file.path(out_dir, "study3_mc_replications.csv"), row.names = FALSE)
+
+# Export realized calibration correlations & bootstrap failure counts directly from primary MC
+mc_one <- subset(mc_df, method == "Standard AI-GENIE")
+realized_corrs <- aggregate(
+  cbind(r_a, r_a_within, r_b, r_b_within, sd_b_true, sd_b_hat, n_boot_fail) ~ regime,
+  data = mc_one,
+  FUN = mean
+)
+write.csv(realized_corrs, file.path(out_dir, "study3_realized_corrs.csv"), row.names = FALSE)
 
 mc_mean <- aggregate(
   cbind(ega_nmi, ega_ari, min_info_m2p2, high_cut_info, b_mean_range, doublet_pairs_retained, unstable_items_retained, rmse_theta_low, rmse_theta_mid, rmse_theta_high) ~ regime + method,

@@ -420,7 +420,7 @@ p6 <- ggplot(s4_tif, aes(x = theta, y = mean_subscale_info, color = label_short,
   )) +
   labs(
     title = "Study 4: Predicted Test Information for Llama 3.1 Candidate Pools (K = 5 / Subscale)",
-    subtitle = "Model M4 predicted test information functions without new human responses (maximin: 2.05 to 3.43 Big Five; 2.07 to 3.05 AI Anxiety)",
+    subtitle = "Model M4 predicted test information functions across prompting and assembly conditions without new human-response data",
     x = expression(paste("Latent Trait Continuum (", theta, ")")),
     y = expression(paste("Predicted Mean Subscale Info  ", hat(I)(theta))),
     color = "Prompt -> Assembly Pipeline",
