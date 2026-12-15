@@ -325,7 +325,7 @@ f2x2_bb$ci95_y <- qt(0.975, df = f2x2_bb$R - 1) * f2x2_bb$mcse_y
 
 p5_d <- ggplot(f2x2_bb, aes(x = shrink_lbl, y = min_info_mean, color = center_lbl, group = center_lbl)) +
   geom_hline(yintercept = f2x2_base, linetype = "dashed", color = "#E69F00", linewidth = 0.9) +
-  annotate("text", x = Inf, y = f2x2_base + 0.04, label = "Standard AI-GENIE (2.65)", hjust = 1.05, size = 3.0, color = "#B57800", fontface = "bold") +
+  annotate("text", x = Inf, y = f2x2_base + 0.04, label = sprintf("Standard AI-GENIE (%.2f)", f2x2_base), hjust = 1.05, size = 3.0, color = "#B57800", fontface = "bold") +
   geom_line(linewidth = 0.95, position = position_dodge(0.18)) +
   geom_point(size = 2.6, position = position_dodge(0.18)) +
   geom_errorbar(

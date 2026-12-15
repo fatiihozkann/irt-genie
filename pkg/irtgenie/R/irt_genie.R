@@ -190,34 +190,50 @@ compute_embedding_network_features <- function(emb_matrix,
     }
   }
 
-  set.seed(seed)
+  boot_iter_num <- as.numeric(boot_iter)
+  seed_num <- as.numeric(seed)
+  if (length(boot_iter_num) != 1L || !is.finite(boot_iter_num) || boot_iter_num < 1) {
+    stop("boot_iter must be a finite positive scalar.")
+  }
+  if (length(seed_num) != 1L || !is.finite(seed_num)) {
+    stop("seed must be a finite scalar.")
+  }
+  set.seed(as.integer(seed_num))
   boot_obj <- tryCatch({
     EGAnet::bootEGA(
       data = emb_matrix,
       model = ega_model,
       algorithm = "walktrap",
-      iter = boot_iter,
+      iter = boot_iter_num,
       type = "resampling",
-      ncores = 1L,
+      ncores = 1,
       plot.typicalStructure = FALSE,
       verbose = FALSE,
-      seed = seed
+      seed = seed_num
     )
-  }, error = function(e) NULL)
+  }, error = function(e) {
+    stop("EGAnet::bootEGA() failed in compute_embedding_network_features(): ",
+         conditionMessage(e), call. = FALSE)
+  })
 
-  stab <- rep(1.0, P)
-  names(stab) <- item_ids
-  if (!is.null(boot_obj)) {
-    st_raw <- tryCatch(
-      boot_obj$stability$item.stability$item.stability$empirical.dimensions,
-      error = function(e) NULL
-    )
-    if (!is.null(st_raw)) {
-      stab <- as.numeric(st_raw[item_ids])
-      stab[is.na(stab)] <- 0.5
-      names(stab) <- item_ids
-    }
+  st_raw <- tryCatch(
+    boot_obj$stability$item.stability$item.stability$empirical.dimensions,
+    error = function(e) NULL
+  )
+  if (is.null(st_raw) || length(st_raw) == 0L) {
+    stop("Failed to extract item stability vector from EGAnet::bootEGA() output.",
+         call. = FALSE)
   }
+  if (is.null(names(st_raw)) || !all(item_ids %in% names(st_raw))) {
+    stop("Extracted bootEGA item stability names do not cover all item_ids.",
+         call. = FALSE)
+  }
+  stab <- as.numeric(st_raw[item_ids])
+  if (length(stab) != P || any(!is.finite(stab)) || any(stab < 0 | stab > 1)) {
+    stop("Extracted bootEGA item stability contains invalid or out-of-range values.",
+         call. = FALSE)
+  }
+  names(stab) <- item_ids
 
   list(
     ega = ega_obj,

@@ -84,3 +84,44 @@ test_that("block-weighted ridge cue_cols and within-subscale SD restoration beha
   expect_true(all(apply(pr_sd$b_mat_hat, 1, function(r) all(diff(r) > 0))))
   expect_gt(stats::sd(pr_sd$b_mean_hat[1:5]), 0.1)
 })
+
+test_that("compute_embedding_network_features handles integer boot_iter/seed and errors on bootEGA failure", {
+  skip_if_not_installed("EGAnet")
+  set.seed(101)
+  D <- 120L
+  f1 <- rnorm(D)
+  f2 <- rnorm(D)
+  emb <- cbind(
+    replicate(6L, f1 + rnorm(D, sd = 0.6)),
+    replicate(6L, f2 + rnorm(D, sd = 0.6))
+  )
+  colnames(emb) <- paste0("Item_", seq_len(ncol(emb)))
+  res <- compute_embedding_network_features(
+    emb_matrix = emb,
+    ega_model = "TMFG",
+    uva_cutoff = 0.20,
+    boot_iter = 10L,
+    seed = 42L
+  )
+  expect_equal(names(res$stability), colnames(emb))
+  expect_true(all(is.finite(res$stability)))
+  expect_true(all(res$stability >= 0 & res$stability <= 1))
+
+  expect_error(
+    compute_embedding_network_features(
+      emb_matrix = emb,
+      ega_model = "TMFG",
+      boot_iter = -5L,
+      seed = 42L
+    ),
+    "boot_iter"
+  )
+  expect_error(
+    compute_embedding_network_features(
+      emb_matrix = emb,
+      ega_model = "NOT_A_MODEL",
+      boot_iter = 5L,
+      seed = 42L
+    )
+  )
+})

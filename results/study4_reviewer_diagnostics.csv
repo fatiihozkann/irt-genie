@@ -1,11 +1,11 @@
 "domain","prompt_condition","selector","k_total","post_n_dims","post_ega_nmi","post_ega_ari"
-"BigFive","Standard AI-GENIE","Standard AI-GENIE",25,3,0.578185433941977,0.385964912280702
-"BigFive","Standard AI-GENIE","IRT-GENIE Broadband",25,5,0.810473085773375,0.702380952380952
-"BigFive","Continuum-Stratified","Standard AI-GENIE",25,3,0.286099951392346,0.101604278074866
-"BigFive","Continuum-Stratified","IRT-GENIE Broadband",25,3,0.427029745630665,0.258720930232558
-"BigFive","Continuum-Stratified","IRT-GENIE High-Cutoff",25,3,0.470936945213661,0.271186440677966
-"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE",20,1,0,0
+"BigFive","Standard AI-GENIE","Standard AI-GENIE",25,4,0.827245219527305,0.677083333333333
+"BigFive","Standard AI-GENIE","IRT-GENIE Broadband",25,4,0.846290208433803,0.702054794520548
+"BigFive","Continuum-Stratified","Standard AI-GENIE",25,4,0.827245219527305,0.677083333333333
+"BigFive","Continuum-Stratified","IRT-GENIE Broadband",25,3,0.714817594749363,0.497159090909091
+"BigFive","Continuum-Stratified","IRT-GENIE High-Cutoff",25,5,0.846007128237587,0.73046875
+"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE",20,3,0.476595816600472,0.265762711864407
 "AIAnxiety","Standard AI-GENIE","IRT-GENIE Broadband",20,1,0,0
-"AIAnxiety","Continuum-Stratified","Standard AI-GENIE",20,2,0.542835714989217,0.363429869392391
-"AIAnxiety","Continuum-Stratified","IRT-GENIE Broadband",20,3,0.435356012610897,0.2583392476934
-"AIAnxiety","Continuum-Stratified","IRT-GENIE High-Cutoff",20,1,0,0
+"AIAnxiety","Continuum-Stratified","Standard AI-GENIE",20,2,0.339015962986792,0.190800681431005
+"AIAnxiety","Continuum-Stratified","IRT-GENIE Broadband",20,3,0.536782549675265,0.366217175301632
+"AIAnxiety","Continuum-Stratified","IRT-GENIE High-Cutoff",20,3,0.450315581777122,0.236998025016458

@@ -1,41 +1,41 @@
 "domain","prompt_condition","selector","trait","target_tier","item_text","pred_a","pred_b_mean"
-"BigFive","Standard AI-GENIE","Standard AI-GENIE","extraversion","unstratified","I find it easy to make friends and connect with others.",2.13528124268445,-0.614248727812239
-"BigFive","Standard AI-GENIE","Standard AI-GENIE","extraversion","unstratified","I am very motivated to try new and exciting things.",1.95716859632073,-1.03562125889407
+"BigFive","Standard AI-GENIE","Standard AI-GENIE","extraversion","unstratified","I tend to be very talkative and like to engage in lively conversations.",1.74215195467568,-0.312276822410009
 "BigFive","Standard AI-GENIE","Standard AI-GENIE","extraversion","unstratified","Others often describe me as warm and approachable.",2.1472826206641,-0.668045684503967
-"BigFive","Standard AI-GENIE","Standard AI-GENIE","extraversion","unstratified","I have a natural talent for making others feel at ease in social situations.",2.44267310282681,-0.503899088734017
+"BigFive","Standard AI-GENIE","Standard AI-GENIE","extraversion","unstratified","I have a tendency to be the one who starts conversations with strangers.",1.85550735354291,-0.0554746976015019
+"BigFive","Standard AI-GENIE","Standard AI-GENIE","extraversion","unstratified","I am generally a very relaxed and easy-going person.",1.87116186390608,-0.551904392882117
 "BigFive","Standard AI-GENIE","Standard AI-GENIE","extraversion","unstratified","I tend to be more outgoing and sociable than most people.",2.0705781943337,-0.0981915789775129
 "BigFive","Standard AI-GENIE","IRT-GENIE Broadband","extraversion","unstratified","I tend to be very outgoing and enjoy being around people.",2.42841683047338,-0.0171399096572983
-"BigFive","Standard AI-GENIE","IRT-GENIE Broadband","extraversion","unstratified","I am often the center of attention in social situations.",1.97990173224157,0.0980093371889521
-"BigFive","Standard AI-GENIE","IRT-GENIE Broadband","extraversion","unstratified","I am naturally drawn to social situations where I can meet new people.",2.38645024413979,0.0100864569952643
-"BigFive","Standard AI-GENIE","IRT-GENIE Broadband","extraversion","unstratified","I have a tendency to be the one who starts conversations with strangers.",1.85550735354291,-0.0554746976015019
-"BigFive","Standard AI-GENIE","IRT-GENIE Broadband","extraversion","unstratified","When I'm in a group, I often take the lead and set the pace.",2.01586002066469,-0.0959728554213225
+"BigFive","Standard AI-GENIE","IRT-GENIE Broadband","extraversion","unstratified","I tend to be very talkative and like to engage in lively conversations.",1.74215195467568,-0.312276822410009
+"BigFive","Standard AI-GENIE","IRT-GENIE Broadband","extraversion","unstratified","Others often describe me as warm and approachable.",2.1472826206641,-0.668045684503967
+"BigFive","Standard AI-GENIE","IRT-GENIE Broadband","extraversion","unstratified","I am generally a very relaxed and easy-going person.",1.87116186390608,-0.551904392882117
+"BigFive","Standard AI-GENIE","IRT-GENIE Broadband","extraversion","unstratified","I tend to be more outgoing and sociable than most people.",2.0705781943337,-0.0981915789775129
 "BigFive","Continuum-Stratified","Standard AI-GENIE","extraversion","low_theta","I usually speak up in small group discussions.",1.77768386736772,-0.375735864705064
-"BigFive","Continuum-Stratified","Standard AI-GENIE","extraversion","low_theta","Most days, I feel motivated to do things.",2.44226836020916,-0.444285648069251
-"BigFive","Continuum-Stratified","Standard AI-GENIE","extraversion","low_theta","I tend to be open with my thoughts and feelings.",1.85206437821773,-1.07897962176962
 "BigFive","Continuum-Stratified","Standard AI-GENIE","extraversion","low_theta","I usually enjoy trying new activities with friends.",1.74522832997781,-0.629415781412544
+"BigFive","Continuum-Stratified","Standard AI-GENIE","extraversion","mid_theta","I frequently suggest outings to friends.",1.90299368137882,-0.370399515161768
 "BigFive","Continuum-Stratified","Standard AI-GENIE","extraversion","mid_theta","I tend to initiate plans with my social group.",2.21205924551299,0.164228201046433
+"BigFive","Continuum-Stratified","Standard AI-GENIE","extraversion","mid_theta","I often volunteer for group projects at school.",1.78137010761053,-0.91190421318534
 "BigFive","Continuum-Stratified","IRT-GENIE Broadband","extraversion","low_theta","I often initiate conversations with strangers.",1.90794084992785,-0.146826806398304
+"BigFive","Continuum-Stratified","IRT-GENIE Broadband","extraversion","mid_theta","I frequently suggest outings to friends.",1.90299368137882,-0.370399515161768
 "BigFive","Continuum-Stratified","IRT-GENIE Broadband","extraversion","mid_theta","I usually enjoy meeting new people.",2.20750911508855,0.0130123066602549
 "BigFive","Continuum-Stratified","IRT-GENIE Broadband","extraversion","mid_theta","I tend to initiate plans with my social group.",2.21205924551299,0.164228201046433
-"BigFive","Continuum-Stratified","IRT-GENIE Broadband","extraversion","mid_theta","I often feel invigorated when interacting with others.",2.50999619054924,-0.236803064107302
-"BigFive","Continuum-Stratified","IRT-GENIE Broadband","extraversion","high_theta","Most days, I feel energized by the prospect of public speaking.",2.49557861500833,-0.0138083086238552
-"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE","learning_anxiety","unstratified","I worry that my existing knowledge is no match for the demands of AI.",1.82836155868943,-1.10304299185421
-"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE","learning_anxiety","unstratified","The complexity of AI concepts leaves me feeling anxious and uncertain.",2.29378590794412,-0.36003393602614
+"BigFive","Continuum-Stratified","IRT-GENIE Broadband","extraversion","mid_theta","I usually have a good time attending parties.",1.98500136717226,-0.354542076005566
+"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE","learning_anxiety","unstratified","When learning about AI, I feel like I'm constantly falling behind.",2.41769451984722,-0.273656923614291
+"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE","learning_anxiety","unstratified","The pace of AI progress makes me feel like I'm drowning in unfamiliar waters.",2.25282812910558,-0.113314977556343
+"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE","learning_anxiety","unstratified","I'm intimidated by the sheer scale of AI's potential impact on my profession.",2.08946903164601,-0.502199590326566
 "AIAnxiety","Standard AI-GENIE","Standard AI-GENIE","learning_anxiety","unstratified","AI's rapid evolution makes me feel like I'm stuck in a perpetual state of ignorance.",2.06050275847459,-0.40938948888244
-"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE","learning_anxiety","unstratified","The intricacies of AI systems make me question my own analytical abilities.",1.73500774137049,-0.924695947196229
-"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE","learning_anxiety","unstratified","The more I learn about AI, the more I feel like I'm just scratching the surface.",2.0769340229321,-0.546810212292074
+"AIAnxiety","Standard AI-GENIE","Standard AI-GENIE","learning_anxiety","unstratified","The pace of AI change makes me feel like I'm constantly struggling to keep up.",2.39166437402601,0.171576164322182
 "AIAnxiety","Standard AI-GENIE","IRT-GENIE Broadband","learning_anxiety","unstratified","When learning about AI, I feel like I'm constantly falling behind.",2.41769451984722,-0.273656923614291
 "AIAnxiety","Standard AI-GENIE","IRT-GENIE Broadband","learning_anxiety","unstratified","The pace of AI progress makes me feel like I'm drowning in unfamiliar waters.",2.25282812910558,-0.113314977556343
-"AIAnxiety","Standard AI-GENIE","IRT-GENIE Broadband","learning_anxiety","unstratified","When I'm exposed to new AI concepts, I feel a sense of panic.",2.58434812220784,-0.157705043300676
+"AIAnxiety","Standard AI-GENIE","IRT-GENIE Broadband","learning_anxiety","unstratified","I struggle to keep up with the latest AI breakthroughs and innovations.",2.03099871929659,-0.332561374599772
 "AIAnxiety","Standard AI-GENIE","IRT-GENIE Broadband","learning_anxiety","unstratified","The AI field is advancing at a rate that leaves me feeling completely lost.",2.18404535427275,-0.257592723765859
 "AIAnxiety","Standard AI-GENIE","IRT-GENIE Broadband","learning_anxiety","unstratified","The pace of AI change makes me feel like I'm constantly struggling to keep up.",2.39166437402601,0.171576164322182
 "AIAnxiety","Continuum-Stratified","Standard AI-GENIE","learning_anxiety","low_theta","When working with AI, I often feel overwhelmed by the complexity of the systems.",1.96772349258887,-0.542538919402671
 "AIAnxiety","Continuum-Stratified","Standard AI-GENIE","learning_anxiety","low_theta","I feel a bit intimidated when interacting with AI-powered systems.",2.26985202745528,-0.358809274339599
+"AIAnxiety","Continuum-Stratified","Standard AI-GENIE","learning_anxiety","low_theta","Sometimes I feel like I'm just scratching the surface when it comes to understanding AI concepts.",1.96051158005307,-0.811628759297211
 "AIAnxiety","Continuum-Stratified","Standard AI-GENIE","learning_anxiety","mid_theta","Using AI tools for complex tasks makes me feel like I'm in over my head.",2.12550902635047,-0.415401567740491
 "AIAnxiety","Continuum-Stratified","Standard AI-GENIE","learning_anxiety","mid_theta","When faced with AI-related decisions, I often feel like I'm just guessing.",1.92885510075391,-0.721795313528623
-"AIAnxiety","Continuum-Stratified","Standard AI-GENIE","learning_anxiety","high_theta","I'm not confident in my ability to decipher the technical nuances underlying AI system design.",1.78759496089131,-0.743223292995406
+"AIAnxiety","Continuum-Stratified","IRT-GENIE Broadband","learning_anxiety","low_theta","I sometimes feel anxious when using AI tools for tasks that require a high level of technical knowledge.",2.1664143697958,-0.533657701690693
 "AIAnxiety","Continuum-Stratified","IRT-GENIE Broadband","learning_anxiety","low_theta","I feel a bit intimidated when interacting with AI-powered systems.",2.26985202745528,-0.358809274339599
 "AIAnxiety","Continuum-Stratified","IRT-GENIE Broadband","learning_anxiety","mid_theta","Using AI tools for complex tasks makes me feel like I'm in over my head.",2.12550902635047,-0.415401567740491
-"AIAnxiety","Continuum-Stratified","IRT-GENIE Broadband","learning_anxiety","mid_theta","I feel like I'm constantly playing catch-up when it comes to AI developments.",2.14213490374526,-0.490428837980372
 "AIAnxiety","Continuum-Stratified","IRT-GENIE Broadband","learning_anxiety","mid_theta","Sometimes I'm hesitant to try new AI-powered tools due to fear of being overwhelmed.",2.11723464912801,-0.427652865746401
 "AIAnxiety","Continuum-Stratified","IRT-GENIE Broadband","learning_anxiety","high_theta","Using AI tools to automate complex tasks can be a source of existential dread for me.",1.96577810610981,-0.28153988117426

@@ -307,9 +307,17 @@ idx_m2p2 <- which(theta_grid >= -2.0 & theta_grid <= 2.0)
 idx_low  <- which(theta_grid >= -2.5 & theta_grid <= -1.0)
 idx_high <- which(theta_grid >= 1.0 & theta_grid <= 2.5)
 
-evaluate_selection <- function(sel_idx, emp_info_sub, emp_wto_sub, trait_name) {
+if (!exists("low_tail_traits", inherits = FALSE)) {
+  low_tail_traits <- c("extraversion", "neuroticism")
+}
+stopifnot(is.character(low_tail_traits))
+if (!exists("study2_assembly_prefix", inherits = FALSE)) {
+  study2_assembly_prefix <- "study2_shortform_assembly"
+}
+
+evaluate_selection <- function(sel_idx, emp_info_sub, emp_wto_sub, trait_name, low_traits = low_tail_traits) {
   sel_info <- colSums(emp_info_sub[sel_idx, , drop = FALSE])
-  def_idx <- if (trait_name %in% c("extraversion", "neuroticism")) idx_low else idx_high
+  def_idx <- if (trait_name %in% low_traits) idx_low else idx_high
   max_wto <- if (length(sel_idx) >= 2) {
     m <- emp_wto_sub[sel_idx, sel_idx, drop = FALSE]
     diag(m) <- 0
@@ -397,7 +405,7 @@ for (k_target in c(3L, 4L)) {
       m_bb <- evaluate_selection(sol_bb$selected_idx, emp_info_sub, emp_wto_sub, tr)
 
       # 4. IRT-GENIE Tail-Targeted (targeting empirically deficient tail)
-      tail_mode <- if (tr %in% c("extraversion", "neuroticism")) "low_cutoff" else "high_cutoff"
+      tail_mode <- if (tr %in% low_tail_traits) "low_cutoff" else "high_cutoff"
       sol_tail <- irt_genie_select_subscale(
         info_mat = pred_info_sub,
         target_k = k_target,
@@ -445,7 +453,7 @@ for (k_target in c(3L, 4L)) {
 }
 
 assembly_df <- do.call(rbind, assembly_rows)
-write.csv(assembly_df, file.path(out_dir, "study2_shortform_assembly_detailed.csv"), row.names = FALSE)
+write.csv(assembly_df, file.path(out_dir, paste0(study2_assembly_prefix, "_detailed.csv")), row.names = FALSE)
 
 agg_k3 <- aggregate(
   cbind(emp_info_min_m2p2, emp_info_def_tail, emp_info_pop_int, emp_max_se_m2p2, emp_se_def_tail, emp_max_wto, emp_n_wto_25) ~ method,
@@ -460,7 +468,7 @@ agg_k4 <- aggregate(
 agg_k3$k_target <- 3L
 agg_k4$k_target <- 4L
 assembly_summary <- rbind(agg_k3, agg_k4)
-write.csv(assembly_summary, file.path(out_dir, "study2_shortform_assembly_summary.csv"), row.names = FALSE)
+write.csv(assembly_summary, file.path(out_dir, paste0(study2_assembly_prefix, "_summary.csv")), row.names = FALSE)
 
 cat("\n=== STUDY 2B: HELD-OUT PROLIFIC SHORT-FORM ASSEMBLY (K_c = 3, ALL 25 SUBSCALES) ===\n")
 print(agg_k3, digits = 3)
