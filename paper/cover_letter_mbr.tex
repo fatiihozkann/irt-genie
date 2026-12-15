@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{parskip}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\begin{document}
+
+\noindent Fatih Ozkan, Ph.D.\\
+Department of Behavioral and Social Sciences\\
+Tilman J.\ Fertitta Family College of Medicine\\
+University of Houston\\
+Houston, TX, USA\\
+Email: \texttt{fozkan@uh.edu}
+
+\vspace{0.8em}
+\noindent December 15, 2026
+
+\vspace{0.8em}
+\noindent Editor-in-Chief\\
+\textit{Multivariate Behavioral Research}\\
+Society of Multivariate Experimental Psychology / Taylor \& Francis
+
+\vspace{0.8em}
+\noindent RE: Manuscript Submission: \textit{From Structural Validity to Continuum Precision in Generative Psychometrics: Network-Constrained In-Silico Item Response Theory and Optimal Scale Assembly (IRT-GENIE)}
+
+\vspace{0.6em}
+\noindent Dear Editor-in-Chief,
+
+Please accept the enclosed manuscript, \textit{``From Structural Validity to Continuum Precision in Generative Psychometrics: Network-Constrained In-Silico Item Response Theory and Optimal Scale Assembly (IRT-GENIE),''} for consideration as an original quantitative methodological article in \textit{Multivariate Behavioral Research}.
+
+Automated scale-development pipelines such as AI-GENIE (Russell-Lasalandra et al., 2026a) combine large language models with Exploratory Graph Analysis (EGA), Unique Variable Analysis (UVA), and bootstrapped EGA (bootEGA) to screen candidate items for structural coherence and redundancy before pilot testing. Although network-based screening targets dimensional structure, it does not directly evaluate measurement precision across the latent trait continuum ($\theta$). In this article, we analyze why correlation-based embedding networks capture item discrimination more closely than item location, introduce a regularized monotonic in-silico Graded Response Model (GRM) calibrator paired with $0$-$1$ mixed-integer linear programming (MILP) under EGA/UVA/bootEGA constraints (IRT-GENIE), and examine empirically and via simulation when text-based IRT predictions improve pre-piloting scale assembly.
+
+Across $156$ AI-GENIE Big Five items administered to $4{,}979$ respondents (after repairing a capitalization mismatch in the published recoding script that dropped $10{,}755$ ``Strongly Disagree'' responses) evaluated alongside \texttt{psych::bfi} ($N = 2{,}794$), Study~1 shows that empirical EGA network loadings correlate strongly with GRM discrimination ($r = 0.816$), weakly with mean threshold location ($r = 0.311$), and negatively with threshold span ($r = -0.589$), accompanied by asymmetric tail information losses. In five-fold leave-one-LLM-out cross-validation (Study~2A), ridge regression on open-weight \texttt{BGE-base} embeddings and lexical cues predicts mean threshold locations at $r = 0.765$ overall ($r = 0.778$ with optional local LLM ratings), while trait-centered within-trait accuracy is substantially more modest ($r_{\bar{b},\text{within}} = 0.367$ to $0.395$; within-subscale pairwise ordering accuracy $62.3\%$ to $64.0\%$). In Study~2B, evaluating short forms on held-out human responses from these already-screened pools shows slightly fewer high-overlap item pairs ($\mathrm{wTO}_{\text{emp}} \ge 0.25$) under MILP selection whose paired-difference confidence intervals cross zero, and essentially no maximin information gain over standard selection---highlighting both narrow pre-pruned pools and stability-eligibility constraints.
+
+Study~3 uses Monte Carlo simulations to disentangle pool coverage, within-trait prediction accuracy, ridge shrinkage, location centering, and embedding extremity attenuation. Stratifying candidate pools raises maximin information from $1.70$ to $2.66$ under standard selection ($3.40$ under high-fidelity Broadband MILP). Crucially, a $2 \times 2$ shrinkage-by-centering factorial at empirical within-trait accuracy ($r_{\bar{b},\text{within}} = 0.38$) demonstrates that factor-specific centering increases maximin information by $+0.394$ relative to negative grand-mean centering ($\mathrm{MCSE} = 0.046$, $95\%$ Monte Carlo CI $[+0.301, +0.487]$), raising Broadband performance to $2.90$ and $2.89$ vs.\ $2.66$, whereas negative grand-mean centering ($-0.83$) lowers it to $2.53$ and $2.48$. Study~4 illustrates the workflow and its calibration sensitivities on $432$ newly generated \texttt{Llama 3.1 8B} items across the Big Five and AI Anxiety. All methods are implemented in the open-source R package \texttt{irtgenie} (v0.1.0; $25$ test expectations passing across six \texttt{testthat} blocks), accompanied by a fully anonymized replication archive verified from raw empirical inputs and an empty \texttt{results/} directory.
+
+This manuscript is original, unpublished, and not under consideration elsewhere. In accordance with \textit{Multivariate Behavioral Research}'s double-anonymous review policy, the submission includes a separate unblinded Title Page (with all Taylor \& Francis disclosures), a double-spaced blinded main manuscript (APA 7th style, abstract $\le 250$ words), and an anonymized replication archive stripped of identifying metadata. Thank you for considering this work for \textit{Multivariate Behavioral Research}.
+
+\vspace{0.8em}
+\noindent Sincerely,
+
+\vspace{1.2em}
+\noindent Fatih Ozkan, Ph.D.\\
+Department of Behavioral and Social Sciences\\
+Tilman J.\ Fertitta Family College of Medicine\\
+University of Houston
+
+\end{document}
