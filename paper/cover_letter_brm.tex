@@ -10,13 +10,13 @@
 
 \noindent Fatih Ozkan, Ph.D.\\
 Department of Behavioral and Social Sciences\\
-Tilman J. Fertitta Family College of Medicine\\
+Tilman J.\ Fertitta Family College of Medicine\\
 University of Houston\\
 Houston, TX, USA\\
 Email: \texttt{fozkan@uh.edu}
 
 \vspace{0.8em}
-\noindent December 3, 2026
+\noindent December 17, 2026
 
 \vspace{0.8em}
 \noindent Dr.\ Erin M.\ Buchanan and Dr.\ Dora Matzke\\
@@ -32,13 +32,13 @@ Psychonomic Society / Springer Nature
 
 Please accept the enclosed manuscript, \textit{``From Structural Validity to Continuum Precision in Generative Psychometrics: Network-Constrained In-Silico Item Response Theory and Optimal Scale Assembly (IRT-GENIE),''} for consideration as an original methodological article and software contribution in \textit{Behavior Research Methods}.
 
-Building on Russell-Lasalandra, Christensen, and Golino (2026) in \textit{Behavior Research Methods}, this paper examines how embedding-based network pipelines (EGA, UVA, and bootEGA) behave across the latent trait continuum. Because correlation networks standardize item vectors and attenuate extreme items relative to the cluster centroid, structurally coherent scales can still lose substantial precision in the trait tails.
+Building directly on Russell-Lasalandra, Christensen, and Golino (2026a) in \textit{Behavior Research Methods}, this paper examines how embedding-based network screening pipelines (EGA, UVA, and bootEGA) behave across the latent trait continuum ($\theta$). Because correlation networks standardize item vectors and can attenuate extreme items relative to cluster centroids, scales that satisfy structural coherence checks can still lose substantial measurement precision in the trait tails. We introduce IRT-GENIE, an open-source R package (\texttt{irtgenie} v0.1.0) and methodological framework that pairs regularized monotonic in-silico Graded Response Model (GRM) parameter calibration with $0$-$1$ mixed-integer linear programming (MILP) subject to EGA, UVA, and bootEGA constraints, and we examine both where pre-piloting IRT optimization succeeds and where its empirical limits lie.
 
-Auditing Graded Response Model (GRM) parameters across AI-GENIE's Big Five datasets ($N = 4{,}979$ after fixing a case-sensitivity script bug that dropped $10{,}755$ ``Strongly Disagree'' responses) against \texttt{psych::bfi} ($N = 2{,}794$), Study~1 shows that empirical EGA loadings track discrimination ($r = 0.816$) rather than location ($r = 0.311$) and correlate negatively with threshold span ($r = -0.589$). Study~2 predicts item discrimination and category thresholds from open-weight \texttt{BAAI/bge-base-en-v1.5} embeddings, VIF-screened lexical cues, and optional temperature-zero local \texttt{Llama 3.1} and \texttt{Mistral} ratings, constraining discrimination to be positive and thresholds to remain ordered. In five-fold leave-one-LLM-out cross-validation ($K = 156$, checked on $K = 154$ un-imputed items), predicted locations correlate at $r = 0.765$ ($\rho = 0.805$; $r = 0.778$ with LLM judges), while $0$-$1$ mixed-integer linear programming (MILP) nearly halves empirical redundancy pairs ($\mathrm{wTO} \ge 0.25$) on held-out short forms relative to greedy UVA.
+Across $156$ AI-GENIE Big Five items administered to $4{,}979$ respondents (after repairing a capitalization mismatch in the published recoding script that dropped $10{,}755$ ``Strongly Disagree'' responses) evaluated alongside the $25$-item IPIP benchmark in \texttt{psych::bfi} ($N = 2{,}794$), Study~1 shows that empirical EGA loadings track GRM discrimination ($r = 0.816$) far more closely than mean threshold location ($r = 0.311$) and correlate negatively with threshold span ($r = -0.589$). In five-fold leave-one-LLM-out cross-validation (Study~2A; checked on $K = 154$ un-imputed items), ridge regression on open-weight \texttt{BAAI/bge-base-en-v1.5} embeddings and lexical cues predicts mean locations at $r = 0.765$ overall ($r = 0.778$ with optional temperature-zero local \texttt{Llama 3.1} and \texttt{Mistral} ratings), while within-trait accuracy is more modest ($r_{\bar{b},\text{within}} = 0.367$ to $0.395$; within-subscale pairwise ordering accuracy $62.3\%$--$64.0\%$). On held-out human responses from these previously screened pools (Study~2B), MILP selection yields slightly fewer high-overlap item pairs ($\mathrm{wTO}_{\text{emp}} \ge 0.25$) whose paired-difference confidence intervals cross zero, and similar maximin information to standard selection---illustrating the ceiling imposed by pre-pruned pools and stability-eligibility constraints.
 
-Across $100$ Monte Carlo replications (Study~3), pairing continuum-stratified pools with MILP raises broadband minimax information over $[-2, +2]$ from $1.70$ to $3.38$ and cuts upper-tail RMSE from $0.633$ to $0.511$ ($0.442$ under cutoff targeting). Study~4 evaluates $432$ \texttt{Llama 3.1 8B} candidate items generated locally across the Big Five and four-factor AI Anxiety, confirming lower mean embedding-network loadings for high-$\theta$ prompts and smaller but positive predicted minimum-information gains when rescored with \texttt{MiniLM-384} ($2.01$ to $2.27$ on Big Five; $1.88$ to $2.08$ on AI Anxiety). All methods are implemented in the open-source R package \texttt{irtgenie} (v0.1.0; $20/20$ tests passing) with full reproduction scripts.
+Study~3 uses Monte Carlo simulations to isolate pool coverage, within-trait prediction accuracy, ridge shrinkage, location centering, and embedding extremity attenuation. Stratifying candidate pools raises standard maximin information from $1.70$ to $2.66$ ($3.40$ under high-fidelity Broadband MILP). Crucially, a $2 \times 2$ shrinkage-by-centering factorial at empirical within-trait accuracy ($r_{\bar{b},\text{within}} = 0.38$) shows that factor-specific centering increases maximin information by $+0.394$ relative to negative grand-mean centering ($\mathrm{MCSE} = 0.046$, $95\%$ Monte Carlo CI $[+0.301, +0.487]$), raising Broadband performance to $2.90$ and $2.89$ vs.\ $2.66$, whereas negative grand-mean centering ($-0.83$) lowers it to $2.53$ and $2.48$. Study~4 illustrates the workflow and encoder sensitivity on $432$ locally generated \texttt{Llama 3.1 8B} items across the Big Five and AI Anxiety. All methods are implemented in \texttt{irtgenie} (v0.1.0; $25$ test expectations passing across six \texttt{testthat} blocks) with a complete replication archive verified from raw empirical inputs and an empty \texttt{results/} directory.
 
-This manuscript is original, unpublished, and not under consideration elsewhere. Blinded peer-review materials (manuscript and anonymized code archive) and unblinded declarations accompany the submission. Thank you for considering this submission for \textit{Behavior Research Methods}.
+This manuscript is original, unpublished, and not under consideration elsewhere. All Springer Nature declarations (Open Practices, Data and Code Availability, Funding, Competing Interests, Ethics, and Generative AI Disclosure) are included in the manuscript, and the replication archive accompanies the submission. Thank you for considering this work for \textit{Behavior Research Methods}.
 
 \vspace{0.8em}
 \noindent Sincerely,
@@ -46,7 +46,7 @@ This manuscript is original, unpublished, and not under consideration elsewhere.
 \vspace{1.2em}
 \noindent Fatih Ozkan, Ph.D.\\
 Department of Behavioral and Social Sciences\\
-Tilman J. Fertitta Family College of Medicine\\
+Tilman J.\ Fertitta Family College of Medicine\\
 University of Houston
 
 \end{document}
